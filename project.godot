@@ -11,13 +11,17 @@ config_version=5
 [application]
 
 config/name="GameOff2026GameJam"
+config/description="2026 Game Off Game Jam with BagelBox and CatGaming"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/use_filter=false
+boot_splash/image="uid://b8n4nrfnbjmua"
 config/icon="res://icon.svg"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/vsync/vsync_mode=0
 
 [dotnet]
 
