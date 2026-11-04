@@ -12,7 +12,8 @@ config_version=5
 
 config/name="GameOff2026GameJam"
 config/description="2026 Game Off Game Jam with BagelBox and CatGaming"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+run/main_scene="uid://cvyj7sqi6k6xt"
+config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 boot_splash/use_filter=false
 boot_splash/image="uid://b8n4nrfnbjmua"
 config/icon="res://icon.svg"
@@ -27,12 +28,17 @@ window/vsync/vsync_mode=0
 
 project/assembly_name="GameOff2026GameJam"
 
+[layer_names]
+
+2d_physics/layer_2="Floor"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
