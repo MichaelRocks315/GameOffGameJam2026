@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dj0i5qisx0dcj"]
+
+[ext_resource type="Script" uid="uid://o3nh5bd5akf3" path="res://ui/user_interface/UserInterface.cs" id="1_pjpiv"]
+[ext_resource type="PackedScene" uid="uid://cyyo3d8dlhuro" path="res://ui/pause_menu/pause_menu.tscn" id="2_h1gkh"]
+
+[node name="UserInterface" type="CanvasLayer" unique_id=274768516]
+script = ExtResource("1_pjpiv")
+
+[node name="Hud" type="Control" parent="." unique_id=641667832]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PauseMenu" parent="." unique_id=1831185099 instance=ExtResource("2_h1gkh")]
+unique_name_in_owner = true

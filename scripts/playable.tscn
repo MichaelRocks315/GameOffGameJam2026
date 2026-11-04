@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c7s00kadrobeq"]
+
+[ext_resource type="Texture2D" uid="uid://b8n4nrfnbjmua" path="res://bagel_box/BagelBox.png" id="1_1wijl"]
+
+[node name="Playable" type="Node2D" unique_id=322562878]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=391836178]
+texture = ExtResource("1_1wijl")

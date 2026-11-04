@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cyyo3d8dlhuro"]
+
+[ext_resource type="Script" uid="uid://crkm2jl2nprj5" path="res://ui/pause_menu/Unpause.cs" id="1_mnjdh"]
+
+[node name="PauseMenu" type="Control" unique_id=1028359007]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=305488755]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 0
+offset_left = 476.0
+offset_top = 174.0
+offset_right = 676.0
+offset_bottom = 474.0
+
+[node name="Unpause" type="Button" parent="VBoxContainer2" unique_id=939302437]
+layout_mode = 2
+text = "Resume"
+script = ExtResource("1_mnjdh")

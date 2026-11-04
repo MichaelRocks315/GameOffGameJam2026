@@ -12,11 +12,16 @@ config_version=5
 
 config/name="GameOff2026GameJam"
 config/description="2026 Game Off Game Jam with BagelBox and CatGaming"
-run/main_scene="uid://cvyj7sqi6k6xt"
+run/main_scene="uid://cdusw6cqnhuvq"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 boot_splash/use_filter=false
 boot_splash/image="uid://b8n4nrfnbjmua"
 config/icon="res://icon.svg"
+
+[autoload]
+
+Global="*uid://c8npdwmnumrec"
+UserInterface="*uid://dj0i5qisx0dcj"
 
 [display]
 
