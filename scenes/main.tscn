@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://btqlkiuxa6fdl" path="res://scripts/Main.cs" id="1_sugp2"]
 [ext_resource type="Texture2D" uid="uid://c18hgaynnsnad" path="res://assets/sprites/TangerineTavernPNG_PetricakeGames.png" id="3_sugp2"]
 [ext_resource type="Texture2D" uid="uid://t3dfgpwih1l0" path="res://assets/sprites/TileMapSmall.png" id="3_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://c7s00kadrobeq" path="res://scripts/player/player.tscn" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://by8arto0suxki" path="res://scripts/npc/playable.tscn" id="5_tbgi4"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_jyhfs"]
 tile_data = PackedInt32Array(0, 524291, 2, 65536, 458755, 2, 1, 524291, 3, 65537, 327683, 2)
@@ -223,5 +225,16 @@ use_parent_material = true
 tile_map_data = PackedByteArray("AADy//n/AwAQAAIAAADz//n/AwARAAIAAAD7/wYAAwALAAIAAAACAAYAAwAMAAIAAAAIAPn/AwALAAEAAAD7/wIAAwAMAAEAAAA=")
 tile_set = SubResource("TileSet_qq81q")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1683215850]
-zoom = Vector2(2, 2)
+[node name="Playable2" parent="." unique_id=408153760 instance=ExtResource("5_tbgi4")]
+position = Vector2(166, 88)
+
+[node name="Playable3" parent="." unique_id=501423951 instance=ExtResource("5_tbgi4")]
+position = Vector2(100, 118)
+
+[node name="Playable" parent="." unique_id=774209612 instance=ExtResource("5_tbgi4")]
+position = Vector2(107, 54)
+
+[node name="Player" parent="." unique_id=322562878 instance=ExtResource("4_jyhfs")]
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1983381330]
+zoom = Vector2(2.5, 2.5)

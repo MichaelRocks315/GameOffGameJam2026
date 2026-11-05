@@ -1,0 +1,85 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Arch.Core;
+using Arch.Core.Extensions;
+using Godot;
+
+public partial class Player : CharacterBody2D
+{
+	[Export] public float speed = 200f;
+	[Export] public float acceleration = 1000f;
+	[Export] public float friction = 2000f;
+
+	public Entity Entity { get; set; }
+	public Sprite2D sprite;
+
+	// possession
+	public Area2D PossessionArea { get; private set; }
+
+	private readonly List<Playable> possesionCandidates = [];
+
+	// Called when the node enters the scene tree for the first time.
+	public override void _Ready()
+	{
+		base._Ready();
+		ProcessPriority = 0;
+		var entity = Global.Instance.World.Create(
+			new NodeRef { Node = this },
+			new Behavior { Team = Team.Player },
+			new Health { Value = 100 }
+		);
+		Entity = entity;
+
+		sprite = GetNode<Sprite2D>("%Sprite");
+		PossessionArea = GetNode<Area2D>("%PossessionArea");
+		PossessionArea.AreaEntered += OnAreaEntered;
+		PossessionArea.AreaExited += OnAreaExited;
+	}
+
+	public override void _PhysicsProcess(double delta)
+	{
+		// movement
+		Vector2 input_dir = Input.GetVector(
+			Global.UserControls.MoveDown.ToString(),
+		 	Global.UserControls.MoveRight.ToString(),
+			Global.UserControls.MoveUp.ToString(),
+			Global.UserControls.MoveLeft.ToString()
+		);
+
+		if (input_dir != Vector2.Zero)
+			this.Velocity = this.Velocity.MoveToward(input_dir * speed, acceleration * (float)delta);
+		else
+			this.Velocity = this.Velocity.MoveToward(Vector2.Zero, friction * (float)delta);
+
+		this.MoveAndSlide();
+
+		// possession
+		if (Input.IsActionJustPressed(Global.UserControls.Possess.ToString()))
+		{
+			if (possesionCandidates.Count > 0)
+			{
+				var closest = possesionCandidates.MinBy(x => GlobalPosition.DistanceSquaredTo(x.GlobalPosition));
+
+				// possess closest
+				GD.Print(closest.Entity.Id);
+			}
+		}
+	}
+
+	private void OnAreaEntered(Area2D area)
+	{
+		if (area.Owner is Playable character)
+		{
+			if (!possesionCandidates.Contains(character)) possesionCandidates.Add(character);
+		}
+	}
+
+	private void OnAreaExited(Area2D area)
+	{
+		if (area.Owner is Playable character)
+		{
+			if (possesionCandidates.Contains(character)) possesionCandidates.Remove(character);
+		}
+	}
+}

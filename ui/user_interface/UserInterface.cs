@@ -66,8 +66,6 @@ namespace ui.user_interface
 		// Called when the node enters the scene tree for the first time.
 		public override void _Ready()
 		{
-			// change this to whatever is gonna be the logic node
-			Logic = new();
 			Hud = this.GetNode<Control>("%Hud");
 			PauseMenu = this.GetNode<Control>("%PauseMenu");
 
@@ -95,13 +93,13 @@ namespace ui.user_interface
 		public void Pause()
 		{
 			InterfaceStateMachine.ChangeState(State.Pause);
-			Logic.ProcessMode = ProcessModeEnum.Disabled;
+			if (Logic != null) Logic.ProcessMode = ProcessModeEnum.Disabled;
 		}
 
 		public void Unpause()
 		{
 			InterfaceStateMachine.ChangeState(State.Play);
-			Logic.ProcessMode = ProcessModeEnum.Inherit;
+			if (Logic != null) Logic.ProcessMode = ProcessModeEnum.Inherit;
 		}
 	}
 }

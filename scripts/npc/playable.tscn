@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://by8arto0suxki"]
+
+[ext_resource type="Script" uid="uid://ci35oknlfbvrh" path="res://scripts/npc/Playable.cs" id="1_3rdpw"]
+[ext_resource type="Texture2D" uid="uid://bwpwd3xc43oxg" path="res://icon.svg" id="1_bs4k7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3rdpw"]
+size = Vector2(32.5, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3rdpw"]
+radius = 57.14018
+
+[node name="Playable" type="CharacterBody2D" unique_id=408153760]
+script = ExtResource("1_3rdpw")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1414285809]
+unique_name_in_owner = true
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_bs4k7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2008068879]
+shape = SubResource("RectangleShape2D_3rdpw")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1411137326]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2105361197]
+shape = SubResource("CircleShape2D_3rdpw")

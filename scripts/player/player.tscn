@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://c7s00kadrobeq"]
+
+[ext_resource type="Script" uid="uid://c4gkclbnbo1fc" path="res://scripts/player/Player.cs" id="1_enrq2"]
+[ext_resource type="Texture2D" uid="uid://b8n4nrfnbjmua" path="res://bagel_box/BagelBox.png" id="1_hmply"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3rdpw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_so2s4"]
+radius = 41.19466
+
+[node name="Player" type="CharacterBody2D" unique_id=941643559]
+script = ExtResource("1_enrq2")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=391836178]
+unique_name_in_owner = true
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_hmply")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=912958357]
+shape = SubResource("RectangleShape2D_3rdpw")
+disabled = true
+
+[node name="PossessionArea" type="Area2D" parent="." unique_id=1242699592]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PossessionArea" unique_id=549332143]
+shape = SubResource("CircleShape2D_so2s4")
