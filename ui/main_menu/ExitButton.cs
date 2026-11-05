@@ -11,7 +11,6 @@ public partial class ExitButton : Button
 
 	private void OnPressed()
 	{
-		Global.Instance.DestroyWorld();
 		GetTree().Quit();
 	}
 }

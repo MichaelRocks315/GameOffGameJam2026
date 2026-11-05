@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Arch.Core;
-using Arch.Core.Extensions;
 using Godot;
 
 public partial class Player : CharacterBody2D
@@ -11,7 +9,6 @@ public partial class Player : CharacterBody2D
 	[Export] public float acceleration = 1000f;
 	[Export] public float friction = 2000f;
 
-	public Entity Entity { get; set; }
 	public Sprite2D sprite;
 
 	// possession
@@ -24,12 +21,6 @@ public partial class Player : CharacterBody2D
 	{
 		base._Ready();
 		ProcessPriority = 0;
-		var entity = Global.Instance.World.Create(
-			new NodeRef { Node = this },
-			new Behavior { Team = Team.Player },
-			new Health { Value = 100 }
-		);
-		Entity = entity;
 
 		sprite = GetNode<Sprite2D>("%Sprite");
 		PossessionArea = GetNode<Area2D>("%PossessionArea");
