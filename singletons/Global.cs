@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Godot;
 
 public partial class Global : Node
@@ -16,6 +17,7 @@ public partial class Global : Node
 		Possess,
 	}
 	public static Global Instance { get; private set; }
+	public Player Player { get; private set; }
 
 	public override void _EnterTree()
 	{
@@ -26,9 +28,24 @@ public partial class Global : Node
 	{
 	}
 
-
-
 	public override void _Process(double delta)
 	{
+	}
+
+	public void AttachPlayer(Player p)
+	{
+		Player = p;
+	}
+
+	public static List<T> FindAllOfType<T>(Node root) where T : class
+	{
+		List<T> results = [];
+		foreach (Node child in root.GetChildren())
+		{
+			if (child is T match)
+				results.Add(match);
+			results.AddRange(FindAllOfType<T>(child) ?? []);
+		}
+		return results ?? [];
 	}
 }

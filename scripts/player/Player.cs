@@ -26,6 +26,8 @@ public partial class Player : CharacterBody2D
 		PossessionArea = GetNode<Area2D>("%PossessionArea");
 		PossessionArea.AreaEntered += OnAreaEntered;
 		PossessionArea.AreaExited += OnAreaExited;
+
+		Global.Instance.AttachPlayer(this);
 	}
 
 	public override void _PhysicsProcess(double delta)
