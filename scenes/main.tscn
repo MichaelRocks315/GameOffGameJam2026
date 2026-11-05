@@ -238,9 +238,10 @@ position = Vector2(166, 88)
 position = Vector2(100, 118)
 
 [node name="Playable" parent="." unique_id=774209612 instance=ExtResource("5_tbgi4")]
-position = Vector2(107, 54)
+position = Vector2(-222, 23)
 
 [node name="Player" parent="." unique_id=322562878 instance=ExtResource("4_jyhfs")]
+position = Vector2(-123, -56)
 collision_mask = 2
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1983381330]

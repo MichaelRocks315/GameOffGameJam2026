@@ -1,24 +1,28 @@
-using Godot;
 using System;
+using System.Collections.Generic;
+using Godot;
 
 
 public partial class Workstation : StaticBody2D
 {
 
-	public const int RATEOFLOSS = -1;
-	public const int RATEOFGAIN = 1;
+	public const int RATEOFLOSS = -10;
+	public const int RATEOFGAIN = 10;
 
 	public string stationName = "burgers";
 	//public double health = 50;
 	public int change;
 	public bool isEmpty = false;
+	public int MaxWorkers { get; private set; } = 2;
 	//public PlayerCharacter2D worker = null;
 
 	private TextureProgressBar progressBar;
 	private Area2D workArea;
 	private Timer timer;
 
-		public override void _EnterTree()
+	private readonly List<Playable> currentWorkers = [];
+
+	public override void _EnterTree()
 	{
 		GD.Print("Workstation entered tree!");
 	}
@@ -33,8 +37,8 @@ public partial class Workstation : StaticBody2D
 		change = RATEOFLOSS;
 
 		//health = (double)progressBar.Value;
-		workArea.BodyEntered += OnBodyEntered;
-		workArea.BodyExited += OnBodyExited;
+		workArea.AreaEntered += OnAreaEntered;
+		workArea.AreaExited += OnAreaExited;
 		timer.Start();
 		timer.Timeout += OnTimerTimeout;
 	}
@@ -47,23 +51,43 @@ public partial class Workstation : StaticBody2D
 
 	private void OnTimerTimeout()
 	{
-		progressBar.Value += change;
+		if (currentWorkers.Count == 0)
+		{
+			progressBar.Value += RATEOFLOSS;
+		}
+		else
+		{
+			progressBar.Value += RATEOFGAIN;
+		}
 		//GD.Print("Progress: " + progressBar.Value);
 	}
 
-	private void OnBodyEntered(Node2D body)
+	private void OnAreaEntered(Area2D area)
 	{
-	   
-		change = RATEOFGAIN;
-		GD.Print("entered");
-		
+		// currently set to possessionarea can change later if a different hitbox is needed
+		if (area is PossessionArea a && a.Owner is Playable character)
+		{
+			if (currentWorkers.Count < MaxWorkers)
+			{
+				GD.Print("Adding to Workstation");
+				if (!currentWorkers.Contains(character)) currentWorkers.Add(character);
+			}
+			else
+			{
+				GD.Print("Workstation is full");
+			}
+		}
 	}
 
-	private void OnBodyExited(Node2D body)
+	private void OnAreaExited(Area2D area)
 	{
-	   
-		change = RATEOFLOSS;
-		GD.Print("exited");
-		
+		if (area is PossessionArea a && a.Owner is Playable character)
+		{
+			if (currentWorkers.Contains(character))
+			{
+				currentWorkers.Remove(character);
+				GD.Print("Removing from Workstation");
+			}
+		}
 	}
 }

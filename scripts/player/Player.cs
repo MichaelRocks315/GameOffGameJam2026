@@ -87,15 +87,16 @@ public partial class Player : CharacterBody2D
 
 	private void OnAreaEntered(Area2D area)
 	{
-		if (area.Owner is Playable character)
+		if (area is PossessionArea a && a.Owner is Playable character)
 		{
+
 			if (!possesionCandidates.Contains(character)) possesionCandidates.Add(character);
 		}
 	}
 
 	private void OnAreaExited(Area2D area)
 	{
-		if (area.Owner is Playable character)
+		if (area is PossessionArea a && a.Owner is Playable character)
 		{
 			if (possesionCandidates.Contains(character)) possesionCandidates.Remove(character);
 		}

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ci35oknlfbvrh" path="res://scripts/npc/Playable.cs" id="1_3rdpw"]
 [ext_resource type="Texture2D" uid="uid://bwpwd3xc43oxg" path="res://icon.svg" id="1_bs4k7"]
+[ext_resource type="Script" uid="uid://dt531lh0642xj" path="res://scripts/npc/PossessionArea.cs" id="3_rg0n6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3rdpw"]
 size = Vector2(32.5, 32)
@@ -20,9 +21,10 @@ texture = ExtResource("1_bs4k7")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2008068879]
 shape = SubResource("RectangleShape2D_3rdpw")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1411137326]
+[node name="PossessionArea" type="Area2D" parent="." unique_id=1411137326]
+script = ExtResource("3_rg0n6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2105361197]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PossessionArea" unique_id=2105361197]
 shape = SubResource("CircleShape2D_3rdpw")
 
 [node name="PossessionIndicator" type="Control" parent="." unique_id=468580061]

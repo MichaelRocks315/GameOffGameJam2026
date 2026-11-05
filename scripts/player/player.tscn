@@ -18,7 +18,6 @@ texture = ExtResource("1_hmply")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=912958357]
 shape = SubResource("RectangleShape2D_3rdpw")
-disabled = true
 
 [node name="PossessionArea" type="Area2D" parent="." unique_id=1242699592]
 unique_name_in_owner = true
