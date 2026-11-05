@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dxbjpwjjv2d5p"]
+
+[ext_resource type="Script" uid="uid://dmgi4df48vyit" path="res://scripts/level/Workstation.cs" id="1_dn5qc"]
+[ext_resource type="Texture2D" uid="uid://c18hgaynnsnad" path="res://assets/sprites/TangerineTavernPNG_PetricakeGames.png" id="1_f6vdx"]
+[ext_resource type="Texture2D" uid="uid://l5lxatawunud" path="res://assets/sprites/Hud.png" id="3_10ak5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uuv0r"]
+atlas = ExtResource("1_f6vdx")
+region = Rect2(32, 64, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qq81q"]
+size = Vector2(16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qq81q"]
+radius = 20.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cclyl"]
+atlas = ExtResource("3_10ak5")
+region = Rect2(41, 20, 57, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_espe2"]
+atlas = ExtResource("3_10ak5")
+region = Rect2(298, 21, 55, 5)
+margin = Rect2(1, 1, 1, 1)
+
+[node name="Workstation" type="StaticBody2D" unique_id=1550235155]
+collision_layer = 2
+script = ExtResource("1_dn5qc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=23299619]
+texture = SubResource("AtlasTexture_uuv0r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=512731147]
+shape = SubResource("RectangleShape2D_qq81q")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1207198925]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1759040104]
+shape = SubResource("CircleShape2D_qq81q")
+debug_color = Color(0.5921237, 0.37612724, 1, 0.41960785)
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1942851336]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.0
+offset_top = -20.0
+offset_right = 29.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 70.0
+texture_under = SubResource("AtlasTexture_cclyl")
+texture_progress = SubResource("AtlasTexture_espe2")
+
+[node name="Timer" type="Timer" parent="." unique_id=585505793]

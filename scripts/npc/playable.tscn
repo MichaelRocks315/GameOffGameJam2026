@@ -50,4 +50,6 @@ offset_left = -7.0
 offset_top = -47.0
 offset_right = 7.0
 offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 0
 color = Color(0, 0.7153622, 0.019894943, 1)
