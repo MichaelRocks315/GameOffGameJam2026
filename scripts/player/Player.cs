@@ -15,8 +15,8 @@ public partial class Player : CharacterBody2D
 	public Sprite2D sprite;
 
 	// possession
+	public Playable Possessed { get; private set; }
 	public Area2D PossessionArea { get; private set; }
-
 	private readonly List<Playable> possesionCandidates = [];
 
 	// Called when the node enters the scene tree for the first time.
@@ -54,17 +54,42 @@ public partial class Player : CharacterBody2D
 
 		this.MoveAndSlide();
 
-		// possession
+		// possession 
 		if (Input.IsActionJustPressed(Global.UserControls.Possess.ToString()))
 		{
-			if (possesionCandidates.Count > 0)
+			if (IsPossessing())
 			{
-				var closest = possesionCandidates.MinBy(x => GlobalPosition.DistanceSquaredTo(x.GlobalPosition));
+				UnPossess();
+			}
+			else
+			{
+				if (possesionCandidates.Count > 0)
+				{
+					var closest = possesionCandidates.MinBy(x => GlobalPosition.DistanceSquaredTo(x.GlobalPosition));
 
-				// possess closest
-				GD.Print(closest.Entity.Id);
+					Possess(closest);
+				}
 			}
 		}
+
+		if (IsPossessing())
+		{
+			Possessed.Position = this.Position;
+		}
+	}
+
+	public bool IsPossessing() => Possessed is not null;
+	public void Possess(Playable character)
+	{
+		Possessed = character;
+		Possessed.PossessionIndicator.Visible = true;
+	}
+
+	public void UnPossess()
+	{
+		Possessed.PossessionIndicator.Visible = false;
+
+		Possessed = null;
 	}
 
 	private void OnAreaEntered(Area2D area)
