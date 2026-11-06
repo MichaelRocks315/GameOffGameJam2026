@@ -7,6 +7,8 @@ public partial class Global : Node
 	/*
 	global singleton autoloaded at game startup
 	*/
+	public static Global Instance { get; private set; }
+
 
 	public enum UserControls
 	{
@@ -16,8 +18,13 @@ public partial class Global : Node
 		MoveRight,
 		Possess,
 	}
-	public static Global Instance { get; private set; }
+
+	public static readonly Vector2I TILE_SIZE = new(16, 16);
+
+
+	public Main Main { get; private set; }
 	public Player Player { get; private set; }
+
 
 	public override void _EnterTree()
 	{
@@ -32,10 +39,16 @@ public partial class Global : Node
 	{
 	}
 
+	public void AttachMain(Main m)
+	{
+		Main = m;
+	}
+
 	public void AttachPlayer(Player p)
 	{
 		Player = p;
 	}
+
 
 	public static List<T> FindAllOfType<T>(Node root) where T : class
 	{
