@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://by8arto0suxki"]
 
 [ext_resource type="Script" uid="uid://ci35oknlfbvrh" path="res://scripts/npc/Playable.cs" id="1_3rdpw"]
-[ext_resource type="Texture2D" uid="uid://bwpwd3xc43oxg" path="res://icon.svg" id="1_bs4k7"]
+[ext_resource type="Texture2D" uid="uid://c0pq7jdgksrvl" path="res://assets/sprites/Goblin.png" id="2_rg0n6"]
 [ext_resource type="PackedScene" uid="uid://bu1365aljt3ax" path="res://scripts/possession_area.tscn" id="3_rg0n6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3rdpw"]
@@ -15,8 +15,7 @@ Speed = 20.0
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1414285809]
 unique_name_in_owner = true
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("1_bs4k7")
+texture = ExtResource("2_rg0n6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2008068879]
 shape = SubResource("RectangleShape2D_3rdpw")

@@ -34,6 +34,20 @@ public partial class Workstation : StaticBody2D
 	{
 	}
 
+	public void Init(Type workstationType)
+	{
+		WorkstationType = workstationType;
+
+		switch (WorkstationType)
+		{
+			case Type.Burgers:
+			break;
+
+			case Type.Fries:
+			break;
+		}
+	}
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{

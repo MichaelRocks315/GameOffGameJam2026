@@ -5,6 +5,8 @@ using Godot;
 public partial class PlayableLayer : TileMapLayer
 {
 	public AStarGrid2D AStar { get; private set; }
+	private PackedScene workstation_scene = GD.Load<PackedScene>("res://scenes/workstation.tscn");
+	
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -32,6 +34,8 @@ public partial class PlayableLayer : TileMapLayer
 				}
 			}
 		}
+
+		SpawnWorkstations();
 	}
 
 	public bool IsPlayable(Vector2I coordinate) => GetCellTileData(coordinate)?.GetCustomData("Playable").AsBool() ?? false;
@@ -53,4 +57,34 @@ public partial class PlayableLayer : TileMapLayer
 		return path;
 	}
 	public Vector2I TileAt(Vector2 global_position) => LocalToMap(ToLocal(global_position));
+
+	
+	public void SpawnWorkstations()
+	{
+		foreach (Vector2I cell in GetUsedCells())
+		{
+			 TileData tileData = GetCellTileData(cell);
+
+			 if (tileData == null)
+			{
+				GD.PrintErr($"TileData is null at cell {cell}");
+				continue;
+			}
+			
+			switch (tileData.GetCustomData("WorkstationType").AsString())
+			{
+				case "Burgers":
+					Workstation Burgers = workstation_scene.Instantiate<Workstation>();
+					Burgers.Init(Workstation.Type.Burgers);
+					Burgers.GlobalPosition = MapToLocal(cell); 
+					AddChild(Burgers);
+					GD.Print("hiya");
+					break;
+
+				default:
+					break;
+
+			}
+		}
+	}
 }
