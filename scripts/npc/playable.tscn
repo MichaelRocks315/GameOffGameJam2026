@@ -22,6 +22,7 @@ texture = ExtResource("1_bs4k7")
 shape = SubResource("RectangleShape2D_3rdpw")
 
 [node name="PossessionArea" parent="." unique_id=90696150 instance=ExtResource("3_rg0n6")]
+unique_name_in_owner = true
 
 [node name="PossessionIndicator" type="Control" parent="." unique_id=468580061]
 unique_name_in_owner = true

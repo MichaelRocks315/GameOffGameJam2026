@@ -13,9 +13,12 @@ public partial class Playable : CharacterBody2D
 		Skeleton
 	}
 	public Workstation Workstation { get; set; }
+	public Queue<Vector2I> NavigationPath { get; private set; } = [];
+
+	// nodes
 	public Sprite2D sprite;
 	public Control PossessionIndicator { get; private set; }
-	public Queue<Vector2I> NavigationPath { get; private set; } = [];
+	public PossessionArea PossessionArea { get; private set; }
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -25,6 +28,10 @@ public partial class Playable : CharacterBody2D
 		sprite = GetNode<Sprite2D>("%Sprite");
 		PossessionIndicator = GetNode<Control>("%PossessionIndicator");
 		PossessionIndicator.Visible = false;
+		PossessionArea = GetNode<PossessionArea>("%PossessionArea");
+
+		PossessionArea.AreaEntered += OnAreaEntered;
+		PossessionArea.AreaExited += OnAreaExited;
 	}
 
 
@@ -37,6 +44,7 @@ public partial class Playable : CharacterBody2D
 		{
 			Vector2 to = PlayableLayer.ToGlobal(PlayableLayer.MapToLocal(cell)) - GlobalPosition;
 
+			// in pixels
 			if (to.Length() <= Speed / 60)
 				NavigationPath.Dequeue();
 			else
@@ -47,6 +55,22 @@ public partial class Playable : CharacterBody2D
 		MoveAndSlide();
 	}
 
+	private void OnAreaEntered(Area2D area)
+	{
+		if (area is WorkstationArea a && a.Owner is Workstation workstation)
+		{
+			workstation.AddToCandidates(this);
+		}
+	}
+
+	private void OnAreaExited(Area2D area)
+	{
+		if (area is WorkstationArea a && a.Owner is Workstation workstation)
+		{
+			workstation.RemoveFromCandidates(this);
+		}
+	}
+
 	public void PathfindWorkstation()
 	{
 		if (Workstation is null) return;
@@ -54,4 +78,6 @@ public partial class Playable : CharacterBody2D
 		PlayableLayer layer = Global.Instance.Main.PlayableLayer;
 		NavigationPath = new Queue<Vector2I>(layer.FindPath(from: layer.TileAt(GlobalPosition), to: Workstation.GridCoordinate));
 	}
+
+	public bool IsPossessed() => Global.Instance.Player.Possessed == this;
 }

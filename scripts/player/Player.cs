@@ -82,6 +82,7 @@ public partial class Player : CharacterBody2D
 	{
 		Possessed = character;
 		Possessed.PossessionIndicator.Visible = true;
+		Possessed.NavigationPath.Clear();
 
 		// look for collision
 		SetCollisionMaskValue(1, true);

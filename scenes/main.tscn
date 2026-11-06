@@ -234,6 +234,7 @@ script = ExtResource("5_o6xl0")
 [node name="Workstation2" parent="PlayableLayer" unique_id=1550235155 instance=ExtResource("6_tefeu")]
 position = Vector2(-264, -72)
 MaxWorkers = 2
+AssignmentTime = 10.0
 
 [node name="TopDecor" type="TileMapLayer" parent="." unique_id=1412441108]
 z_index = -1
