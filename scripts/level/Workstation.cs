@@ -6,8 +6,14 @@ using Godot;
 public partial class Workstation : StaticBody2D
 {
 
+<<<<<<< Updated upstream
 	public const int RATEOFLOSS = -10;
 	public const int RATEOFGAIN = 10;
+=======
+	public const int RATEOFLOSS = -1;
+	public const int RATEOFGAIN = 1;
+	public const float FIREBURNRATE = 0.02f;
+>>>>>>> Stashed changes
 
 	public string stationName = "burgers";
 	//public double health = 50;
@@ -19,6 +25,7 @@ public partial class Workstation : StaticBody2D
 	private TextureProgressBar progressBar;
 	private Area2D workArea;
 	private Timer timer;
+	private GpuParticles2D fire;
 
 	private readonly List<Playable> currentWorkers = [];
 
@@ -33,6 +40,7 @@ public partial class Workstation : StaticBody2D
 		progressBar = GetNode<TextureProgressBar>("TextureProgressBar");
 		workArea = GetNode<Area2D>("Area2D");
 		timer = GetNode<Timer>("Timer");
+		fire = GetNode<GpuParticles2D>("FireParticle");
 
 		change = RATEOFLOSS;
 
@@ -60,10 +68,12 @@ public partial class Workstation : StaticBody2D
 			progressBar.Value += RATEOFGAIN;
 		}
 		//GD.Print("Progress: " + progressBar.Value);
+		fire.AmountRatio = (float)((progressBar.MaxValue/2 - progressBar.Value) / (progressBar.MaxValue/2));
 	}
 
 	private void OnAreaEntered(Area2D area)
 	{
+<<<<<<< Updated upstream
 		// currently set to possessionarea can change later if a different hitbox is needed
 		if (area is PossessionArea a && a.Owner is Playable character)
 		{
@@ -77,10 +87,17 @@ public partial class Workstation : StaticBody2D
 				GD.Print("Workstation is full");
 			}
 		}
+=======
+	   
+		change = RATEOFGAIN;
+		//GD.Print("entered");
+		
+>>>>>>> Stashed changes
 	}
 
 	private void OnAreaExited(Area2D area)
 	{
+<<<<<<< Updated upstream
 		if (area is PossessionArea a && a.Owner is Playable character)
 		{
 			if (currentWorkers.Contains(character))
@@ -89,5 +106,11 @@ public partial class Workstation : StaticBody2D
 				GD.Print("Removing from Workstation");
 			}
 		}
+=======
+	   
+		change = RATEOFLOSS;
+		//GD.Print("exited");
+		
+>>>>>>> Stashed changes
 	}
 }
