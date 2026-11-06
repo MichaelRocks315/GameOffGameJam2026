@@ -19,8 +19,6 @@ public partial class Workstation : StaticBody2D
 	[Export]
 	public int RateOfGain { get; private set; } = 10;
 	[Export]
-	public float FireBurnRate { get; private set; } = 0.02f;
-	[Export]
 	public int MaxWorkers { get; private set; } = 1;
 	[ExportGroup("Possession Settings")]
 	[Export]
@@ -38,7 +36,7 @@ public partial class Workstation : StaticBody2D
 		public Playable character = character;
 		public double assignTimer = 0f;
 	}
-	private List<Candidate> candidates = [];
+	private readonly List<Candidate> candidates = [];
 	public readonly List<Playable> currentWorkers = [];
 
 	public override void _EnterTree()
@@ -57,6 +55,8 @@ public partial class Workstation : StaticBody2D
 				break;
 
 			case Type.Fries:
+				RateOfLoss = -5;
+				RateOfGain = 5;
 				break;
 		}
 		GD.Print(GridCoordinate);
