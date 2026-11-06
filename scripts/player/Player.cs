@@ -48,6 +48,8 @@ public partial class Player : CharacterBody2D
 		this.MoveAndSlide();
 
 		// possession 
+
+		// todo, check if in playable area to allow picking up
 		if (Input.IsActionJustPressed(Global.UserControls.Possess.ToString()))
 		{
 			if (IsPossessing())
@@ -76,11 +78,16 @@ public partial class Player : CharacterBody2D
 	{
 		Possessed = character;
 		Possessed.PossessionIndicator.Visible = true;
+
+		// look for collision
+		SetCollisionMaskValue(1, true);
 	}
 
 	public void UnPossess()
 	{
 		Possessed.PossessionIndicator.Visible = false;
+		// look for collision
+		SetCollisionMaskValue(1, false);
 
 		Possessed = null;
 	}

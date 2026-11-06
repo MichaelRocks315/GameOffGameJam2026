@@ -50,7 +50,6 @@ region = Rect2(298, 21, 55, 5)
 margin = Rect2(1, 1, 1, 1)
 
 [node name="Workstation" type="StaticBody2D" unique_id=1550235155]
-collision_layer = 2
 script = ExtResource("1_dn5qc")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=23299619]
