@@ -6,16 +6,21 @@ public partial class Workstation : StaticBody2D
 {
 	public enum Type
 	{
-		burgers,
-		fries
+		Burgers,
+		Fries
 	}
-
-	public const int RATEOFLOSS = -1;
-	public const int RATEOFGAIN = 1;
-	public const float FIREBURNRATE = 0.02f;
-	public int change;
-	public bool isEmpty = false;
+	[Export]
+	public Type WorkstationType = Type.Burgers;
+	[ExportGroup("Settings")]
+	[Export]
+	public int RateOfLoss { get; private set; } = -10;
+	[Export]
+	public int RateOfGain { get; private set; } = 10;
+	[Export]
+	public float FireBurnRate { get; private set; } = 0.02f;
+	[Export]
 	public int MaxWorkers { get; private set; } = 1;
+
 	private TextureProgressBar progressBar;
 	private Area2D workArea;
 	private Timer timer;
@@ -25,7 +30,6 @@ public partial class Workstation : StaticBody2D
 
 	public override void _EnterTree()
 	{
-		GD.Print("Workstation entered tree!");
 	}
 
 	// Called when the node enters the scene tree for the first time.
@@ -36,32 +40,23 @@ public partial class Workstation : StaticBody2D
 		timer = GetNode<Timer>("Timer");
 		fire = GetNode<GpuParticles2D>("FireParticle");
 
-		change = RATEOFLOSS;
-
-		//health = (double)progressBar.Value;
 		workArea.AreaEntered += OnAreaEntered;
 		workArea.AreaExited += OnAreaExited;
 		timer.Start();
 		timer.Timeout += OnTimerTimeout;
 	}
 
-	// // Called every frame. 'delta' is the elapsed time since the previous frame.
-	// public override void _Process(double delta)
-	// {
-
-	// }
-
 	private void OnTimerTimeout()
 	{
-		if (currentWorkers.Count == 0)
+		if (IsEmpty())
 		{
-			progressBar.Value += RATEOFLOSS;
+			progressBar.Value += RateOfLoss;
 		}
 		else
 		{
-			progressBar.Value += RATEOFGAIN;
+			progressBar.Value += RateOfGain;
 		}
-		//GD.Print("Progress: " + progressBar.Value);
+
 		fire.AmountRatio = (float)((progressBar.MaxValue / 2 - progressBar.Value) / (progressBar.MaxValue / 2));
 	}
 
@@ -72,12 +67,12 @@ public partial class Workstation : StaticBody2D
 		{
 			if (currentWorkers.Count < MaxWorkers)
 			{
-				GD.Print("Adding to Workstation");
+				//GD.Print("Adding to Workstation");
 				if (!currentWorkers.Contains(character)) currentWorkers.Add(character);
 			}
 			else
 			{
-				GD.Print("Workstation is full");
+				//GD.Print("Workstation is full");
 			}
 		}
 	}
@@ -89,8 +84,10 @@ public partial class Workstation : StaticBody2D
 			if (currentWorkers.Contains(character))
 			{
 				currentWorkers.Remove(character);
-				GD.Print("Removing from Workstation");
+				//GD.Print("Removing from Workstation");
 			}
 		}
 	}
+
+	private bool IsEmpty() => currentWorkers.Count == 0;
 }
