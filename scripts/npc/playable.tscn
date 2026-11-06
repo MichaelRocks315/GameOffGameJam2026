@@ -7,6 +7,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3rdpw"]
 size = Vector2(32.5, 32)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_rg0n6"]
+radius = 23.194826
+
 [node name="Playable" type="CharacterBody2D" unique_id=408153760]
 collision_layer = 2
 collision_mask = 0
@@ -17,8 +20,10 @@ Speed = 20.0
 unique_name_in_owner = true
 texture = ExtResource("2_rg0n6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2008068879]
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=2008068879]
+unique_name_in_owner = true
 shape = SubResource("RectangleShape2D_3rdpw")
+debug_color = Color(0, 0, 0, 1)
 
 [node name="PossessionArea" parent="." unique_id=90696150 instance=ExtResource("3_rg0n6")]
 unique_name_in_owner = true
@@ -51,3 +56,10 @@ offset_bottom = -34.0
 grow_horizontal = 2
 grow_vertical = 0
 color = Color(0, 0.7153622, 0.019894943, 1)
+
+[node name="WorkArea" type="Area2D" parent="." unique_id=2074416574]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorkArea" unique_id=760585565]
+shape = SubResource("CircleShape2D_rg0n6")
+debug_color = Color(0.9570413, 0, 0.5277359, 0.41960785)

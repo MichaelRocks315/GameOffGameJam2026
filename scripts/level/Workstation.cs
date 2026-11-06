@@ -11,21 +11,13 @@ public partial class Workstation : StaticBody2D
 		Burgers,
 		Fries
 	}
-	[Export]
 	public Type WorkstationType = Type.Burgers;
-	[ExportGroup("WorkStation Settings")]
-	[Export]
 	public int RateOfLoss { get; private set; } = -10;
-	[Export]
 	public int RateOfGain { get; private set; } = 10;
-	[Export]
 	public int MaxWorkers { get; private set; } = 1;
-	[ExportGroup("Possession Settings")]
-	[Export]
 	public float AssignmentTime = 1f;
 
 	public WorkstationArea WorkstationArea { get; private set; }
-
 	public Vector2I GridCoordinate { get; private set; }
 
 	private TextureProgressBar progressBar;
@@ -60,7 +52,6 @@ public partial class Workstation : StaticBody2D
 				RateOfGain = 5;
 				break;
 		}
-		GD.Print(GridCoordinate);
 	}
 
 	// Called when the node enters the scene tree for the first time.
@@ -105,13 +96,20 @@ public partial class Workstation : StaticBody2D
 
 	private void OnTimerTimeout()
 	{
-		if (IsEmpty())
+		bool worked = false;
+		// check each worker to see if they are inside the station
+		foreach (Playable character in currentWorkers)
+		{
+			if (WorkstationArea.OverlapsArea(character.WorkArea))
+			{
+				progressBar.Value += RateOfGain;
+				worked = true;
+			}
+		}
+
+		if (!worked)
 		{
 			progressBar.Value += RateOfLoss;
-		}
-		else
-		{
-			progressBar.Value += RateOfGain;
 		}
 
 		fire.AmountRatio = (float)((progressBar.MaxValue / 2 - progressBar.Value) / (progressBar.MaxValue / 2));
@@ -121,7 +119,8 @@ public partial class Workstation : StaticBody2D
 
 	public void AddToStation(Playable character)
 	{
-		GD.Print("Adding to Workstation");
+		character.Workstation?.RemoveFromStation(character);
+
 		currentWorkers.Add(character);
 		RemoveFromCandidates(character);
 
@@ -141,13 +140,8 @@ public partial class Workstation : StaticBody2D
 			// if not already in, add
 			if (!candidates.Exists(x => x.character == character))
 			{
-				GD.Print("Adding Candidate");
 				candidates.Add(new Candidate(character));
 			}
-		}
-		else
-		{
-			GD.Print("Workstation is full");
 		}
 	}
 

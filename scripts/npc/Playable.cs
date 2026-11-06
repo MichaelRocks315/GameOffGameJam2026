@@ -17,8 +17,10 @@ public partial class Playable : CharacterBody2D
 
 	// nodes
 	public Sprite2D sprite;
+	public CollisionShape2D Hitbox { get; private set; }
 	public Control PossessionIndicator { get; private set; }
 	public PossessionArea PossessionArea { get; private set; }
+	public Area2D WorkArea { get; private set; }
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -26,9 +28,11 @@ public partial class Playable : CharacterBody2D
 		base._Ready();
 
 		sprite = GetNode<Sprite2D>("%Sprite");
+		Hitbox = GetNode<CollisionShape2D>("%Hitbox");
 		PossessionIndicator = GetNode<Control>("%PossessionIndicator");
 		PossessionIndicator.Visible = false;
 		PossessionArea = GetNode<PossessionArea>("%PossessionArea");
+		WorkArea = GetNode<Area2D>("%WorkArea");
 
 		PossessionArea.AreaEntered += OnAreaEntered;
 		PossessionArea.AreaExited += OnAreaExited;
@@ -81,7 +85,7 @@ public partial class Playable : CharacterBody2D
 
 		NavigationPath = new Queue<Vector2I>(layer.FindPath(from, to));
 
-		GD.Print($"{Name}: {from} -> {to} | Path ({NavigationPath.Count}): {string.Join(" -> ", NavigationPath)}");
+		// GD.Print($"{Name}: {from} -> {to} | Path ({NavigationPath.Count}): {string.Join(" -> ", NavigationPath)}");
 	}
 
 	public bool IsPossessed() => Global.Instance.Player.Possessed == this;
