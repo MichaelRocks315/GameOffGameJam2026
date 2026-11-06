@@ -1,7 +1,7 @@
 using System;
 using Godot;
 
-public partial class Navigation : CheckButton
+public partial class TileColliders : CheckButton
 {
 	public override void _Ready()
 	{

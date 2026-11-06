@@ -21,6 +21,8 @@ public partial class Workstation : StaticBody2D
 	[Export]
 	public int MaxWorkers { get; private set; } = 1;
 
+	public Vector2I GridCoordinate { get; private set; }
+
 	private TextureProgressBar progressBar;
 	private Area2D workArea;
 	private Timer timer;
@@ -35,6 +37,9 @@ public partial class Workstation : StaticBody2D
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		base._Ready();
+		GridCoordinate = GetParent<PlayableLayer>().TileAt(GlobalPosition);
+
 		progressBar = GetNode<TextureProgressBar>("TextureProgressBar");
 		workArea = GetNode<Area2D>("Area2D");
 		timer = GetNode<Timer>("Timer");
@@ -68,7 +73,7 @@ public partial class Workstation : StaticBody2D
 			if (currentWorkers.Count < MaxWorkers)
 			{
 				//GD.Print("Adding to Workstation");
-				if (!currentWorkers.Contains(character)) currentWorkers.Add(character);
+				if (!currentWorkers.Contains(character)) Add(character);
 			}
 			else
 			{
@@ -83,10 +88,21 @@ public partial class Workstation : StaticBody2D
 		{
 			if (currentWorkers.Contains(character))
 			{
-				currentWorkers.Remove(character);
+				Remove(character);
 				//GD.Print("Removing from Workstation");
 			}
 		}
+	}
+
+	public void Add(Playable character)
+	{
+		currentWorkers.Add(character);
+		character.Workstation = this;
+	}
+
+	public void Remove(Playable character)
+	{
+		currentWorkers.Remove(character);
 	}
 
 	private bool IsEmpty() => currentWorkers.Count == 0;

@@ -16,6 +16,12 @@ public partial class Player : CharacterBody2D
 	public Area2D PossessionArea { get; private set; }
 	private readonly List<Playable> possesionCandidates = [];
 
+	public override void _EnterTree()
+	{
+		base._EnterTree();
+		Global.Instance.AttachPlayer(this);
+	}
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -26,8 +32,6 @@ public partial class Player : CharacterBody2D
 		PossessionArea = GetNode<Area2D>("%PossessionArea");
 		PossessionArea.AreaEntered += OnAreaEntered;
 		PossessionArea.AreaExited += OnAreaExited;
-
-		Global.Instance.AttachPlayer(this);
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -86,8 +90,10 @@ public partial class Player : CharacterBody2D
 	public void UnPossess()
 	{
 		Possessed.PossessionIndicator.Visible = false;
-		// look for collision
+		// turn off collision
 		SetCollisionMaskValue(1, false);
+
+		Possessed.PathfindWorkstation();
 
 		Possessed = null;
 	}

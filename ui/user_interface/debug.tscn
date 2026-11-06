@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://b8akuhgmqkhgg" path="res://ui/Debug.cs" id="1_6uocp"]
 [ext_resource type="Theme" uid="uid://doewviiqgrdyt" path="res://themes/debug_font.tres" id="2_6dim7"]
 [ext_resource type="Script" uid="uid://demt0mx1x7yqh" path="res://ui/user_interface/PossessingStateLabel.cs" id="2_pr2xf"]
-[ext_resource type="Script" uid="uid://bpcdpk8034gnb" path="res://ui/user_interface/Colliders.cs" id="3_ktc0j"]
-[ext_resource type="Script" uid="uid://b42om5mb7gap3" path="res://ui/user_interface/Navigation.cs" id="5_r806p"]
+[ext_resource type="Script" uid="uid://dgcy36jybk4ep" path="res://ui/user_interface/EntityColliders.cs" id="4_ktc0j"]
+[ext_resource type="Script" uid="uid://c0iydjds6b5dw" path="res://ui/user_interface/TileColliders.cs" id="5_r806p"]
+[ext_resource type="Script" uid="uid://owtabjvbylcp" path="res://ui/user_interface/NavigationPaths.cs" id="6_250ii"]
 
 [node name="Debug" type="Control" unique_id=800142232]
 layout_mode = 3
@@ -50,21 +51,27 @@ title = "Game"
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 
-[node name="Colliders" type="CheckButton" parent="Foldable/HBoxContainer/FoldableContainer/VBoxContainer" unique_id=1105818804]
+[node name="EntityColliders" type="CheckButton" parent="Foldable/HBoxContainer/FoldableContainer/VBoxContainer" unique_id=1105818804]
 layout_mode = 2
 theme = ExtResource("2_6dim7")
-text = "Colliders"
-script = ExtResource("3_ktc0j")
+text = "EntityColliders"
+script = ExtResource("4_ktc0j")
 
-[node name="Navigation" type="CheckButton" parent="Foldable/HBoxContainer/FoldableContainer/VBoxContainer" unique_id=585554990]
+[node name="TileColliders" type="CheckButton" parent="Foldable/HBoxContainer/FoldableContainer/VBoxContainer" unique_id=585554990]
 layout_mode = 2
-text = "Navigation
+text = "TileColliders
 "
 script = ExtResource("5_r806p")
 
 [node name="FoldableContainer3" type="FoldableContainer" parent="Foldable/HBoxContainer" unique_id=922495576]
 layout_mode = 2
+title = "Entity"
 
 [node name="VBoxContainer3" type="VBoxContainer" parent="Foldable/HBoxContainer/FoldableContainer3" unique_id=1825947547]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
+
+[node name="NavigationPaths" type="CheckButton" parent="Foldable/HBoxContainer/FoldableContainer3/VBoxContainer3" unique_id=2000793380]
+layout_mode = 2
+text = "Navigation Paths"
+script = ExtResource("6_250ii")

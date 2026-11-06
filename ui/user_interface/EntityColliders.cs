@@ -1,7 +1,7 @@
 using System;
 using Godot;
 
-public partial class Colliders : CheckButton
+public partial class EntityColliders : CheckButton
 {
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -27,11 +27,6 @@ public partial class Colliders : CheckButton
 		{
 			case CollisionShape2D or CollisionPolygon2D:
 				((CanvasItem)node).QueueRedraw();
-				break;
-			case TileMap map:
-				map.CollisionVisibilityMode = on
-					? TileMap.VisibilityMode.ForceShow
-					: TileMap.VisibilityMode.ForceHide;
 				break;
 		}
 

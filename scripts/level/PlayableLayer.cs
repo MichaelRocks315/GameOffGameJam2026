@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Godot;
 
 public partial class PlayableLayer : TileMapLayer
@@ -34,4 +35,22 @@ public partial class PlayableLayer : TileMapLayer
 	}
 
 	public bool IsPlayable(Vector2I coordinate) => GetCellTileData(coordinate)?.GetCustomData("Playable").AsBool() ?? false;
+
+	public Queue<Vector2I> FindPath(Vector2I from, Vector2I to)
+	{
+		Queue<Vector2I> path = new();
+		// if not in bounds or playable, no path
+		if (!AStar.IsInBoundsv(from) || !AStar.IsInBoundsv(to) || !IsPlayable(to))
+		{
+			return path;
+		}
+
+		Godot.Collections.Array<Vector2I> idPath = AStar.GetIdPath(from, to);
+		for (int i = 0; i < idPath.Count; i++)
+		{
+			path.Enqueue(idPath[i]);
+		}
+		return path;
+	}
+	public Vector2I TileAt(Vector2 global_position) => LocalToMap(ToLocal(global_position));
 }
