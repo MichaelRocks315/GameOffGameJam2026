@@ -2,26 +2,20 @@ using System;
 using System.Collections.Generic;
 using Godot;
 
-
 public partial class Workstation : StaticBody2D
 {
+	public enum Type
+	{
+		burgers,
+		fries
+	}
 
-<<<<<<< Updated upstream
-	public const int RATEOFLOSS = -10;
-	public const int RATEOFGAIN = 10;
-=======
 	public const int RATEOFLOSS = -1;
 	public const int RATEOFGAIN = 1;
 	public const float FIREBURNRATE = 0.02f;
->>>>>>> Stashed changes
-
-	public string stationName = "burgers";
-	//public double health = 50;
 	public int change;
 	public bool isEmpty = false;
-	public int MaxWorkers { get; private set; } = 2;
-	//public PlayerCharacter2D worker = null;
-
+	public int MaxWorkers { get; private set; } = 1;
 	private TextureProgressBar progressBar;
 	private Area2D workArea;
 	private Timer timer;
@@ -68,12 +62,11 @@ public partial class Workstation : StaticBody2D
 			progressBar.Value += RATEOFGAIN;
 		}
 		//GD.Print("Progress: " + progressBar.Value);
-		fire.AmountRatio = (float)((progressBar.MaxValue/2 - progressBar.Value) / (progressBar.MaxValue/2));
+		fire.AmountRatio = (float)((progressBar.MaxValue / 2 - progressBar.Value) / (progressBar.MaxValue / 2));
 	}
 
 	private void OnAreaEntered(Area2D area)
 	{
-<<<<<<< Updated upstream
 		// currently set to possessionarea can change later if a different hitbox is needed
 		if (area is PossessionArea a && a.Owner is Playable character)
 		{
@@ -87,17 +80,10 @@ public partial class Workstation : StaticBody2D
 				GD.Print("Workstation is full");
 			}
 		}
-=======
-	   
-		change = RATEOFGAIN;
-		//GD.Print("entered");
-		
->>>>>>> Stashed changes
 	}
 
 	private void OnAreaExited(Area2D area)
 	{
-<<<<<<< Updated upstream
 		if (area is PossessionArea a && a.Owner is Playable character)
 		{
 			if (currentWorkers.Contains(character))
@@ -106,11 +92,5 @@ public partial class Workstation : StaticBody2D
 				GD.Print("Removing from Workstation");
 			}
 		}
-=======
-	   
-		change = RATEOFLOSS;
-		//GD.Print("exited");
-		
->>>>>>> Stashed changes
 	}
 }
