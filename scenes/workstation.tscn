@@ -1,19 +1,17 @@
 [gd_scene format=3 uid="uid://dxbjpwjjv2d5p"]
 
 [ext_resource type="Script" uid="uid://dmgi4df48vyit" path="res://scripts/level/Workstation.cs" id="1_dn5qc"]
-[ext_resource type="Texture2D" uid="uid://c18hgaynnsnad" path="res://assets/sprites/TangerineTavernPNG_PetricakeGames.png" id="1_f6vdx"]
+[ext_resource type="Texture2D" uid="uid://bdu7ntwyxyggd" path="res://resources/burgers.tres" id="2_10ak5"]
 [ext_resource type="Texture2D" uid="uid://l5lxatawunud" path="res://assets/sprites/Hud.png" id="3_10ak5"]
 [ext_resource type="Script" uid="uid://bgb6h7ctfxby2" path="res://scripts/level/WorkstationArea.cs" id="3_hs6r8"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_uuv0r"]
-atlas = ExtResource("1_f6vdx")
-region = Rect2(32, 64, 16, 16)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qq81q"]
+resource_local_to_scene = true
 size = Vector2(16, 16)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qq81q"]
-radius = 27.018513
+resource_local_to_scene = true
+radius = 25.0
 
 [sub_resource type="Gradient" id="Gradient_dn5qc"]
 offsets = PackedFloat32Array(0.004651163, 0.27906978, 0.51627904, 0.8372093)
@@ -42,10 +40,12 @@ scale_curve = SubResource("CurveTexture_uuv0r")
 color_ramp = SubResource("GradientTexture1D_espe2")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cclyl"]
+resource_local_to_scene = true
 atlas = ExtResource("3_10ak5")
 region = Rect2(41, 20, 57, 7)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_espe2"]
+resource_local_to_scene = true
 atlas = ExtResource("3_10ak5")
 region = Rect2(298, 21, 55, 5)
 margin = Rect2(1, 1, 1, 1)
@@ -54,8 +54,7 @@ margin = Rect2(1, 1, 1, 1)
 script = ExtResource("1_dn5qc")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=23299619]
-visible = false
-texture = SubResource("AtlasTexture_uuv0r")
+texture = ExtResource("2_10ak5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=512731147]
 shape = SubResource("RectangleShape2D_qq81q")

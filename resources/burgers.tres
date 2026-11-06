@@ -1,0 +1,8 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://bdu7ntwyxyggd"]
+
+[ext_resource type="Texture2D" uid="uid://c18hgaynnsnad" path="res://assets/sprites/TangerineTavernPNG_PetricakeGames.png" id="1_1bt3y"]
+
+[resource]
+resource_local_to_scene = true
+atlas = ExtResource("1_1bt3y")
+region = Rect2(32, 64, 16, 16)

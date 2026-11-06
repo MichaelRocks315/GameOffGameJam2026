@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://by8arto0suxki" path="res://scripts/npc/playable.tscn" id="5_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://d05wsopdrqo4t" path="res://assets/sprites/workstations.png" id="5_tipki"]
 [ext_resource type="PackedScene" uid="uid://dxbjpwjjv2d5p" path="res://scenes/workstation.tscn" id="6_tefeu"]
+[ext_resource type="Texture2D" uid="uid://bqk4cfvucbd5p" path="res://resources/fries.tres" id="7_85g3d"]
+[ext_resource type="Texture2D" uid="uid://l5lxatawunud" path="res://assets/sprites/Hud.png" id="7_choun"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_jyhfs"]
 tile_data = PackedInt32Array(0, 524291, 2, 65536, 458755, 2, 1, 524291, 3, 65537, 327683, 2)
@@ -224,6 +226,73 @@ pattern_1 = SubResource("TileMapPattern_sugp2")
 pattern_2 = SubResource("TileMapPattern_tbgi4")
 pattern_3 = SubResource("TileMapPattern_tefeu")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_choun"]
+resource_local_to_scene = true
+atlas = ExtResource("3_sugp2")
+region = Rect2(32, 64, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ya4ey"]
+resource_local_to_scene = true
+size = Vector2(16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eb6dy"]
+resource_local_to_scene = true
+radius = 25.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trceg"]
+resource_local_to_scene = true
+atlas = ExtResource("7_choun")
+region = Rect2(41, 20, 57, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8y0u"]
+resource_local_to_scene = true
+atlas = ExtResource("7_choun")
+region = Rect2(298, 21, 55, 5)
+margin = Rect2(1, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jkv2x"]
+resource_local_to_scene = true
+atlas = ExtResource("3_sugp2")
+region = Rect2(32, 64, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jbj1t"]
+resource_local_to_scene = true
+size = Vector2(16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_muem4"]
+resource_local_to_scene = true
+radius = 25.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dp3eg"]
+resource_local_to_scene = true
+atlas = ExtResource("7_choun")
+region = Rect2(41, 20, 57, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ld40"]
+resource_local_to_scene = true
+atlas = ExtResource("7_choun")
+region = Rect2(298, 21, 55, 5)
+margin = Rect2(1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gqmmt"]
+resource_local_to_scene = true
+size = Vector2(16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yc10j"]
+resource_local_to_scene = true
+radius = 25.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jscy8"]
+resource_local_to_scene = true
+atlas = ExtResource("7_choun")
+region = Rect2(41, 20, 57, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pm3ni"]
+resource_local_to_scene = true
+atlas = ExtResource("7_choun")
+region = Rect2(298, 21, 55, 5)
+margin = Rect2(1, 1, 1, 1)
+
 [node name="Main" type="Node2D" unique_id=917963583]
 z_as_relative = false
 script = ExtResource("1_sugp2")
@@ -246,11 +315,50 @@ script = ExtResource("5_o6xl0")
 [node name="Workstation" parent="PlayableLayer" unique_id=1550235155 instance=ExtResource("6_tefeu")]
 position = Vector2(-136, -73)
 
+[node name="Sprite2D" parent="PlayableLayer/Workstation" index="0" unique_id=23299619]
+texture = SubResource("AtlasTexture_choun")
+
+[node name="CollisionShape2D" parent="PlayableLayer/Workstation" index="1" unique_id=512731147]
+shape = SubResource("RectangleShape2D_ya4ey")
+
+[node name="CollisionShape2D" parent="PlayableLayer/Workstation/WorkstationArea" parent_id_path=PackedInt32Array(1550235155, 1207198925) index="0" unique_id=1759040104]
+shape = SubResource("CircleShape2D_eb6dy")
+
+[node name="TextureProgressBar" parent="PlayableLayer/Workstation" index="5" unique_id=1942851336]
+texture_under = SubResource("AtlasTexture_trceg")
+texture_progress = SubResource("AtlasTexture_a8y0u")
+
 [node name="Workstation2" parent="PlayableLayer" unique_id=1045232005 instance=ExtResource("6_tefeu")]
 position = Vector2(-24, -72)
 
+[node name="Sprite2D" parent="PlayableLayer/Workstation2" index="0" unique_id=23299619]
+texture = SubResource("AtlasTexture_jkv2x")
+
+[node name="CollisionShape2D" parent="PlayableLayer/Workstation2" index="1" unique_id=512731147]
+shape = SubResource("RectangleShape2D_jbj1t")
+
+[node name="CollisionShape2D" parent="PlayableLayer/Workstation2/WorkstationArea" parent_id_path=PackedInt32Array(1045232005, 1207198925) index="0" unique_id=1759040104]
+shape = SubResource("CircleShape2D_muem4")
+
+[node name="TextureProgressBar" parent="PlayableLayer/Workstation2" index="5" unique_id=1942851336]
+texture_under = SubResource("AtlasTexture_dp3eg")
+texture_progress = SubResource("AtlasTexture_0ld40")
+
 [node name="Workstation3" parent="PlayableLayer" unique_id=936897147 instance=ExtResource("6_tefeu")]
 position = Vector2(-248, -72)
+
+[node name="Sprite2D" parent="PlayableLayer/Workstation3" index="0" unique_id=23299619]
+texture = ExtResource("7_85g3d")
+
+[node name="CollisionShape2D" parent="PlayableLayer/Workstation3" index="1" unique_id=512731147]
+shape = SubResource("RectangleShape2D_gqmmt")
+
+[node name="CollisionShape2D" parent="PlayableLayer/Workstation3/WorkstationArea" parent_id_path=PackedInt32Array(936897147, 1207198925) index="0" unique_id=1759040104]
+shape = SubResource("CircleShape2D_yc10j")
+
+[node name="TextureProgressBar" parent="PlayableLayer/Workstation3" index="5" unique_id=1942851336]
+texture_under = SubResource("AtlasTexture_jscy8")
+texture_progress = SubResource("AtlasTexture_pm3ni")
 
 [node name="TopDecor" type="TileMapLayer" parent="." unique_id=1412441108]
 z_index = -1
@@ -276,3 +384,7 @@ position = Vector2(-66, -64)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1983381330]
 zoom = Vector2(2.5, 2.5)
+
+[editable path="PlayableLayer/Workstation"]
+[editable path="PlayableLayer/Workstation2"]
+[editable path="PlayableLayer/Workstation3"]
