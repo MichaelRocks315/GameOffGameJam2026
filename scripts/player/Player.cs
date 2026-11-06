@@ -9,7 +9,7 @@ public partial class Player : CharacterBody2D
 	[Export] public float acceleration = 1000f;
 	[Export] public float friction = 2000f;
 
-	public Sprite2D sprite;
+	public Sprite2D Sprite { get; private set; }
 
 	// possession
 	public Playable Possessed { get; private set; }
@@ -28,7 +28,7 @@ public partial class Player : CharacterBody2D
 		base._Ready();
 		ProcessPriority = 0;
 
-		sprite = GetNode<Sprite2D>("%Sprite");
+		Sprite = GetNode<Sprite2D>("%Sprite");
 		PossessionArea = GetNode<Area2D>("%PossessionArea");
 		PossessionArea.AreaEntered += OnAreaEntered;
 		PossessionArea.AreaExited += OnAreaExited;
@@ -81,7 +81,12 @@ public partial class Player : CharacterBody2D
 	public void Possess(Playable character)
 	{
 		Possessed = character;
+
+		// visuals
 		Possessed.PossessionIndicator.Visible = true;
+		Sprite.Visible = false;
+
+		// navigation
 		Possessed.NavigationPath.Clear();
 
 		// look for collision
@@ -90,11 +95,15 @@ public partial class Player : CharacterBody2D
 
 	public void UnPossess()
 	{
+		// visuals
 		Possessed.PossessionIndicator.Visible = false;
+		Sprite.Visible = true;
+
+		// navigation
+		Possessed.PathfindWorkstation();
+
 		// turn off collision
 		SetCollisionMaskValue(1, false);
-
-		Possessed.PathfindWorkstation();
 
 		Possessed = null;
 	}

@@ -23,7 +23,7 @@ texture = ExtResource("2_rg0n6")
 [node name="Hitbox" type="CollisionShape2D" parent="." unique_id=2008068879]
 unique_name_in_owner = true
 shape = SubResource("RectangleShape2D_3rdpw")
-debug_color = Color(0, 0, 0, 1)
+debug_color = Color(1, 1, 1, 0.54901963)
 
 [node name="PossessionArea" parent="." unique_id=90696150 instance=ExtResource("3_rg0n6")]
 unique_name_in_owner = true

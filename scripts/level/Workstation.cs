@@ -5,24 +5,25 @@ using Godot;
 
 public partial class Workstation : StaticBody2D
 {
-	public enum Type
-	{
-		None,
-		Burgers,
-		Fries
-	}
-	public Type WorkstationType = Type.Burgers;
-	public int RateOfLoss { get; private set; } = -10;
-	public int RateOfGain { get; private set; } = 10;
-	public int MaxWorkers { get; private set; } = 1;
-	public float AssignmentTime = 1f;
+	[ExportGroup("Workers")]
+	[Export]
+	public virtual int MaxWorkers { get; private set; } = 1;
+	[Export]
+	public virtual float AssignmentTime { get; private set; } = 1f;
+	[ExportGroup("Status")]
+	[Export]
+	public virtual int RateOfLoss { get; private set; } = -10;
+	[Export]
+	public virtual int RateOfGain { get; private set; } = 10;
+	[Export]
+	public virtual float FireBurnRate { get; private set; } = 0.02f;
 
 	public WorkstationArea WorkstationArea { get; private set; }
 	public Vector2I GridCoordinate { get; private set; }
 
-	private TextureProgressBar progressBar;
-	private Timer timer;
-	private GpuParticles2D fire;
+	protected TextureProgressBar progressBar;
+	protected Timer timer;
+	protected GpuParticles2D fire;
 	private class Candidate(Playable character)
 	{
 		public Playable character = character;
@@ -35,47 +36,28 @@ public partial class Workstation : StaticBody2D
 	{
 	}
 
-	public void Init(int number, Vector2 coordinate, Vector2 pos)
-	{
-		WorkstationType = (Type)number;
-		// tile below cause the workstation tile isn't playable
-		GridCoordinate = (Vector2I)coordinate + Vector2I.Down;
-		GlobalPosition = pos;
-
-		switch (WorkstationType)
-		{
-			case Type.Burgers:
-				break;
-
-			case Type.Fries:
-				RateOfLoss = -5;
-				RateOfGain = 5;
-				break;
-		}
-	}
-
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		base._Ready();
+		// tile below workstation bc itself is not playable
+		GridCoordinate = GetParent<PlayableLayer>().TileAt(GlobalPosition) + Vector2I.Down;
 
 		progressBar = GetNode<TextureProgressBar>("TextureProgressBar");
 		WorkstationArea = GetNode<WorkstationArea>("%WorkstationArea");
 		timer = GetNode<Timer>("Timer");
 		fire = GetNode<GpuParticles2D>("FireParticle");
 
-		timer.Start();
 		timer.Timeout += OnTimerTimeout;
+		timer.Start();
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
 		// update timers
-		for (int i = 0; i < candidates.Count; i++)
+		foreach (Candidate candidate in candidates)
 		{
-			var c = candidates[i];
-			c.assignTimer += (float)delta;
-			candidates[i] = c;
+			candidate.assignTimer += delta;
 		}
 
 		// iterate over a copy for safe removals
@@ -94,28 +76,31 @@ public partial class Workstation : StaticBody2D
 		}
 	}
 
+	// maybe protected virtual instead
 	private void OnTimerTimeout()
 	{
-		bool worked = false;
-		// check each worker to see if they are inside the station
-		foreach (Playable character in currentWorkers)
+		bool worked = currentWorkers.Any(w => WorkstationArea.OverlapsArea(w.WorkArea));
+		if (worked)
 		{
-			if (WorkstationArea.OverlapsArea(character.WorkArea))
-			{
-				progressBar.Value += RateOfGain;
-				worked = true;
-			}
+			StationWorked();
 		}
-
-		if (!worked)
+		else
 		{
-			progressBar.Value += RateOfLoss;
+			StationIdle();
 		}
 
 		fire.AmountRatio = (float)((progressBar.MaxValue / 2 - progressBar.Value) / (progressBar.MaxValue / 2));
 	}
 
+	protected virtual void StationWorked()
+	{
+		progressBar.Value += RateOfGain;
+	}
 
+	protected virtual void StationIdle()
+	{
+		progressBar.Value += RateOfLoss;
+	}
 
 	public void AddToStation(Playable character)
 	{
