@@ -77,6 +77,8 @@ public partial class Playable : CharacterBody2D
 
 		PlayableLayer layer = Global.Instance.Main.PlayableLayer;
 		NavigationPath = new Queue<Vector2I>(layer.FindPath(from: layer.TileAt(GlobalPosition), to: Workstation.GridCoordinate));
+
+		GD.Print($"Path ({NavigationPath.Count}): {string.Join(" -> ", NavigationPath)}");
 	}
 
 	public bool IsPossessed() => Global.Instance.Player.Possessed == this;

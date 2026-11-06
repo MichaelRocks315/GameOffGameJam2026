@@ -7,6 +7,7 @@ public partial class Workstation : StaticBody2D
 {
 	public enum Type
 	{
+		None,
 		Burgers,
 		Fries
 	}
@@ -44,11 +45,27 @@ public partial class Workstation : StaticBody2D
 	{
 	}
 
+	public void Init(int number, Vector2 coordinate, Vector2 pos)
+	{
+		WorkstationType = (Type)number;
+		GridCoordinate = (Vector2I)coordinate;
+		GlobalPosition = pos;
+
+		switch (WorkstationType)
+		{
+			case Type.Burgers:
+				break;
+
+			case Type.Fries:
+				break;
+		}
+		GD.Print(GridCoordinate);
+	}
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		base._Ready();
-		GridCoordinate = GetParent<PlayableLayer>().TileAt(GlobalPosition);
 
 		progressBar = GetNode<TextureProgressBar>("TextureProgressBar");
 		WorkstationArea = GetNode<WorkstationArea>("%WorkstationArea");
