@@ -14,6 +14,32 @@ size = Vector2(16, 16)
 [sub_resource type="CircleShape2D" id="CircleShape2D_qq81q"]
 radius = 20.0
 
+[sub_resource type="Gradient" id="Gradient_dn5qc"]
+offsets = PackedFloat32Array(0.004651163, 0.27906978, 0.51627904, 0.8372093)
+colors = PackedColorArray(0.79607844, 0.101960786, 0, 1, 1, 0.43529412, 0, 1, 1, 0.68235296, 0.29411766, 1, 1, 0.8901961, 0.7607843, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_espe2"]
+gradient = SubResource("Gradient_dn5qc")
+
+[sub_resource type="Curve" id="Curve_10ak5"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.4044944), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_uuv0r"]
+curve = SubResource("Curve_10ak5")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qq81q"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 8.26
+gravity = Vector3(0, -600, 0)
+radial_accel_min = -88.98
+radial_accel_max = -37.9
+scale_min = 0.5
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_uuv0r")
+color_ramp = SubResource("GradientTexture1D_espe2")
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_cclyl"]
 atlas = ExtResource("3_10ak5")
 region = Rect2(41, 20, 57, 7)
@@ -39,6 +65,15 @@ shape = SubResource("RectangleShape2D_qq81q")
 shape = SubResource("CircleShape2D_qq81q")
 debug_color = Color(0.5921237, 0.37612724, 1, 0.41960785)
 
+[node name="Timer" type="Timer" parent="." unique_id=585505793]
+
+[node name="FireParticle" type="GPUParticles2D" parent="." unique_id=1784615980]
+position = Vector2(0, -4)
+amount = 640
+amount_ratio = 0.0
+lifetime = 0.41
+process_material = SubResource("ParticleProcessMaterial_qq81q")
+
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1942851336]
 anchors_preset = 8
 anchor_left = 0.5
@@ -54,5 +89,3 @@ grow_vertical = 2
 value = 70.0
 texture_under = SubResource("AtlasTexture_cclyl")
 texture_progress = SubResource("AtlasTexture_espe2")
-
-[node name="Timer" type="Timer" parent="." unique_id=585505793]
