@@ -46,7 +46,8 @@ public partial class Workstation : StaticBody2D
 	public void Init(int number, Vector2 coordinate, Vector2 pos)
 	{
 		WorkstationType = (Type)number;
-		GridCoordinate = (Vector2I)coordinate;
+		// tile below cause the workstation tile isn't playable
+		GridCoordinate = (Vector2I)coordinate + Vector2I.Down;
 		GlobalPosition = pos;
 
 		switch (WorkstationType)
