@@ -17,8 +17,6 @@ public partial class Workstation : StaticBody2D
 	[Export]
 	public int RateOfGain { get; private set; } = 10;
 	[Export]
-	public float FireBurnRate { get; private set; } = 0.02f;
-	[Export]
 	public int MaxWorkers { get; private set; } = 1;
 
 	public Vector2I GridCoordinate { get; private set; }
@@ -30,10 +28,6 @@ public partial class Workstation : StaticBody2D
 
 	private readonly List<Playable> currentWorkers = [];
 
-	public override void _EnterTree()
-	{
-	}
-
 	public void Init(Type workstationType)
 	{
 		WorkstationType = workstationType;
@@ -41,9 +35,12 @@ public partial class Workstation : StaticBody2D
 		switch (WorkstationType)
 		{
 			case Type.Burgers:
+			//default
 			break;
 
 			case Type.Fries:
+			RateOfLoss = -5;
+			RateOfGain = 5;
 			break;
 		}
 	}

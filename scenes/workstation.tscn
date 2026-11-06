@@ -53,6 +53,7 @@ margin = Rect2(1, 1, 1, 1)
 script = ExtResource("1_dn5qc")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=23299619]
+visible = false
 texture = SubResource("AtlasTexture_uuv0r")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=512731147]
