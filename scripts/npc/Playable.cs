@@ -16,7 +16,7 @@ public partial class Playable : CharacterBody2D
 	public Queue<Vector2I> NavigationPath { get; private set; } = [];
 
 	// nodes
-	public Sprite2D sprite;
+	public AnimatedSprite2D Sprite;
 	public CollisionShape2D Hitbox { get; private set; }
 	public Control PossessionIndicator { get; private set; }
 	public PossessionArea PossessionArea { get; private set; }
@@ -27,7 +27,7 @@ public partial class Playable : CharacterBody2D
 	{
 		base._Ready();
 
-		sprite = GetNode<Sprite2D>("%Sprite");
+		Sprite = GetNode<AnimatedSprite2D>("%AnimatedSprite2D");
 		Hitbox = GetNode<CollisionShape2D>("%Hitbox");
 		PossessionIndicator = GetNode<Control>("%PossessionIndicator");
 		PossessionIndicator.Visible = false;

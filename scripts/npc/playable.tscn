@@ -3,9 +3,55 @@
 [ext_resource type="Script" uid="uid://ci35oknlfbvrh" path="res://scripts/npc/Playable.cs" id="1_3rdpw"]
 [ext_resource type="Texture2D" uid="uid://c0pq7jdgksrvl" path="res://assets/sprites/Goblin.png" id="2_rg0n6"]
 [ext_resource type="PackedScene" uid="uid://bu1365aljt3ax" path="res://scripts/possession_area.tscn" id="3_rg0n6"]
+[ext_resource type="Texture2D" uid="uid://cr04fakdih5o" path="res://assets/sprites/Icons.png" id="4_umxw7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rg0n6"]
+atlas = ExtResource("2_rg0n6")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_umxw7"]
+atlas = ExtResource("2_rg0n6")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f44bn"]
+atlas = ExtResource("2_rg0n6")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3x6vf"]
+atlas = ExtResource("2_rg0n6")
+region = Rect2(32, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qq81q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rg0n6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_umxw7")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f44bn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3x6vf")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3rdpw"]
-size = Vector2(32.5, 32)
+size = Vector2(11, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qq81q"]
+atlas = ExtResource("4_umxw7")
+region = Rect2(0, 0, 5, 5)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rg0n6"]
 radius = 23.194826
@@ -16,12 +62,14 @@ collision_mask = 0
 script = ExtResource("1_3rdpw")
 Speed = 20.0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1414285809]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1064881100]
 unique_name_in_owner = true
-texture = ExtResource("2_rg0n6")
+sprite_frames = SubResource("SpriteFrames_qq81q")
+animation = &"walk"
 
 [node name="Hitbox" type="CollisionShape2D" parent="." unique_id=2008068879]
 unique_name_in_owner = true
+position = Vector2(-0.5, 1.5)
 shape = SubResource("RectangleShape2D_3rdpw")
 debug_color = Color(1, 1, 1, 0.54901963)
 
@@ -42,20 +90,20 @@ offset_right = 20.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="ColorRect" type="ColorRect" parent="PossessionIndicator" unique_id=712483523]
+[node name="TextureRect" type="TextureRect" parent="PossessionIndicator" unique_id=1978338078]
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 1.0
+anchor_top = 0.437
 anchor_right = 0.5
-anchor_bottom = 1.0
+anchor_bottom = 0.437
 offset_left = -7.0
-offset_top = -47.0
+offset_top = -6.4799995
 offset_right = 7.0
-offset_bottom = -34.0
+offset_bottom = 6.5200005
 grow_horizontal = 2
-grow_vertical = 0
-color = Color(0, 0.7153622, 0.019894943, 1)
+grow_vertical = 2
+texture = SubResource("AtlasTexture_qq81q")
 
 [node name="WorkArea" type="Area2D" parent="." unique_id=2074416574]
 unique_name_in_owner = true

@@ -9,7 +9,7 @@ public partial class Player : CharacterBody2D
 	[Export] public float acceleration = 1000f;
 	[Export] public float friction = 2000f;
 
-	public Sprite2D Sprite { get; private set; }
+	public AnimatedSprite2D Sprite { get; private set; }
 
 	// possession
 	public Playable Possessed { get; private set; }
@@ -28,7 +28,7 @@ public partial class Player : CharacterBody2D
 		base._Ready();
 		ProcessPriority = 0;
 
-		Sprite = GetNode<Sprite2D>("%Sprite");
+		Sprite = GetNode<AnimatedSprite2D>("%AnimatedSprite2D");
 		PossessionArea = GetNode<Area2D>("%PossessionArea");
 		PossessionArea.AreaEntered += OnAreaEntered;
 		PossessionArea.AreaExited += OnAreaExited;

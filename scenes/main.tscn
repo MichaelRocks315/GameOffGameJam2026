@@ -316,6 +316,7 @@ script = ExtResource("5_o6xl0")
 position = Vector2(-136, -73)
 
 [node name="Sprite2D" parent="PlayableLayer/Workstation" index="0" unique_id=23299619]
+visible = false
 texture = SubResource("AtlasTexture_choun")
 
 [node name="CollisionShape2D" parent="PlayableLayer/Workstation" index="1" unique_id=512731147]
@@ -332,6 +333,7 @@ texture_progress = SubResource("AtlasTexture_a8y0u")
 position = Vector2(-24, -72)
 
 [node name="Sprite2D" parent="PlayableLayer/Workstation2" index="0" unique_id=23299619]
+visible = false
 texture = SubResource("AtlasTexture_jkv2x")
 
 [node name="CollisionShape2D" parent="PlayableLayer/Workstation2" index="1" unique_id=512731147]
@@ -348,6 +350,7 @@ texture_progress = SubResource("AtlasTexture_0ld40")
 position = Vector2(-248, -72)
 
 [node name="Sprite2D" parent="PlayableLayer/Workstation3" index="0" unique_id=23299619]
+visible = false
 texture = ExtResource("7_85g3d")
 
 [node name="CollisionShape2D" parent="PlayableLayer/Workstation3" index="1" unique_id=512731147]

@@ -1,22 +1,65 @@
 [gd_scene format=3 uid="uid://c7s00kadrobeq"]
 
 [ext_resource type="Script" uid="uid://c4gkclbnbo1fc" path="res://scripts/player/Player.cs" id="1_enrq2"]
-[ext_resource type="Texture2D" uid="uid://b8n4nrfnbjmua" path="res://bagel_box/BagelBox.png" id="1_hmply"]
+[ext_resource type="Texture2D" uid="uid://bc1isybb44gj5" path="res://assets/sprites/Ghost.png" id="2_so2s4"]
 [ext_resource type="PackedScene" uid="uid://bu1365aljt3ax" path="res://scripts/possession_area.tscn" id="3_so2s4"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_kai5h"]
+atlas = ExtResource("2_so2s4")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dolh7"]
+atlas = ExtResource("2_so2s4")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1fo2x"]
+atlas = ExtResource("2_so2s4")
+region = Rect2(32, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jft68"]
+atlas = ExtResource("2_so2s4")
+region = Rect2(48, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qq81q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kai5h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dolh7")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1fo2x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jft68")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3rdpw"]
+size = Vector2(16, 26)
 
 [node name="Player" type="CharacterBody2D" unique_id=941643559]
 collision_layer = 128
 collision_mask = 0
 script = ExtResource("1_enrq2")
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=391836178]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1445357767]
 unique_name_in_owner = true
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("1_hmply")
+sprite_frames = SubResource("SpriteFrames_qq81q")
+animation = &"walk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=912958357]
+position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_3rdpw")
 
 [node name="PossessionArea" parent="." unique_id=90696150 instance=ExtResource("3_so2s4")]
