@@ -13,6 +13,8 @@ public partial class Job : Node2D
 
 	[Export]
 	public double Duration { get; private set; } = 3.0;
+	[Export]
+	public bool Direction { get; private set; } = false;
 	public Path2D Path { get; private set; }
 
 	public override void _Ready()
@@ -24,7 +26,7 @@ public partial class Job : Node2D
 	{
 		var goToWorkstation = new GoToWorkstation(character);
 		var workAtStation = new WorkAtStation(character, Duration);
-		var walkLine = new WalkLine(character, Path);
+		var walkLine = new WalkLine(character, Path, Direction);
 
 		goToWorkstation.Next = workAtStation;
 		workAtStation.Next = walkLine;
@@ -68,7 +70,7 @@ public partial class Job : Node2D
 				// build path of tiles for each in between point
 				foreach (Vector2I tile in PlayableLayer.FindPath(from, to))
 				{
-					if (tiles.Count != 0 & tiles[tiles.Count - 1] != tile)
+					if (tiles.Count == 0 || tiles[tiles.Count - 1] != tile)
 					{
 						tiles.Add(tile);
 					}

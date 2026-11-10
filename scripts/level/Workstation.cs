@@ -41,6 +41,8 @@ public partial class Workstation : StaticBody2D
 	public override void _Ready()
 	{
 		base._Ready();
+		AddToGroup(Global.NodeGroup.Workstation.ToString());
+
 		// tile below workstation bc itself is not playable
 		GridCoordinate = GetParent<PlayableLayer>().TileAt(GlobalPosition) + Vector2I.Down;
 
@@ -118,6 +120,7 @@ public partial class Workstation : StaticBody2D
 	public void RemoveFromStation(Playable character)
 	{
 		currentWorkers.Remove(character);
+		character.QuitJob();
 	}
 
 	public void AddToCandidates(Playable character)

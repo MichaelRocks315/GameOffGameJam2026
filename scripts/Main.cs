@@ -9,9 +9,10 @@ public partial class Main : Node2D
 	public PlayableLayer PlayableLayer { get; private set; }
 	public bool DrawPlayableArea { get; set; } = false;
 	public bool DrawDebugNavigationPaths { get; set; } = false;
+	public bool DrawDebugJobPaths { get; set; } = false;
 	private bool needs_draw_update = true;
 	private readonly List<Vector2[]> debugNavigationPaths = [];
-
+	private readonly List<List<Vector2I>> debugJobPaths = [];
 
 	public override void _EnterTree()
 	{
@@ -65,7 +66,7 @@ public partial class Main : Node2D
 		{
 			debugNavigationPaths.Clear();
 
-			var playables = GetChildren().OfType<Playable>().ToList();
+			var playables = GetTree().GetNodesInGroup(Global.NodeGroup.Playable.ToString()).OfType<Playable>().ToList();
 			foreach (Playable character in playables)
 			{
 				if (character.NavigationPath.Count == 0) continue;
@@ -75,7 +76,7 @@ public partial class Main : Node2D
 			}
 
 			// mod list below so its kind of random
-			List<Color> colors = [Colors.Yellow, Colors.Blue, Colors.Green];
+			List<Color> colors = [Colors.Yellow, Colors.Orange, Colors.GreenYellow];
 			for (int i = 0; i < debugNavigationPaths.Count; i++)
 			{
 				Vector2[] path = debugNavigationPaths[i];
@@ -90,6 +91,66 @@ public partial class Main : Node2D
 				}
 			}
 
+			DrawUpdate();
+		}
+
+		if (DrawDebugJobPaths)
+		{
+			debugJobPaths.Clear();
+
+			var workstations = GetTree().GetNodesInGroup(Global.NodeGroup.Workstation.ToString()).OfType<Workstation>().ToList();
+			foreach (Workstation workstation in workstations)
+			{
+				if (workstation.Job.Path.Curve.PointCount == 0) continue;
+				List<Vector2I> tiles = [];
+
+				int count = workstation.Job.Path.Curve.PointCount;
+				for (int i = 0; i < count; i++)
+				{
+					if (i == 0) continue;
+
+					// transformation: Line local -> global -> PlayableLayer local
+					Vector2I from = PlayableLayer.TileAt(workstation.Job.Path.ToGlobal(workstation.Job.Path.Curve.GetPointPosition(i - 1)));
+					// transformation: Line local -> global -> PlayableLayer local
+					Vector2I to = PlayableLayer.TileAt(workstation.Job.Path.ToGlobal(workstation.Job.Path.Curve.GetPointPosition(i)));
+
+					// build path of tiles for each in between point
+					foreach (Vector2I tile in PlayableLayer.FindPath(from, to))
+					{
+						if (tiles.Count == 0 || tiles[tiles.Count - 1] != tile)
+						{
+							tiles.Add(tile);
+						}
+					}
+				}
+				debugJobPaths.Add(tiles);
+			}
+
+			// mod list below so its kind of random
+			List<Color> colors = [Colors.Blue, Colors.Teal, Colors.Turquoise];
+			for (int i = 0; i < debugJobPaths.Count; i++)
+			{
+				PlayableLayer layer = Global.Instance.Main.PlayableLayer;
+
+				List<Vector2I> path = debugJobPaths[i];
+				if (path.Count < 2) continue;
+
+				// convert from list to vector2[] for drawpolyline
+				Vector2[] points = new Vector2[path.Count];
+				for (int point = 0; point < path.Count; point++)
+				{
+					// transform is: PlayableLayer local -> Global -> Main local
+					points[point] = ToLocal(layer.ToGlobal(layer.MapToLocal(path[point])));
+				}
+
+				Color color = colors[i % colors.Count];
+				DrawPolyline(points, color, width: 2f);
+
+				foreach (Vector2 point in points)
+				{
+					DrawCircle(point, 3f, color);
+				}
+			}
 			DrawUpdate();
 		}
 	}

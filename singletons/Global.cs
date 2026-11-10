@@ -18,6 +18,12 @@ public partial class Global : Node
 		Possess,
 	}
 
+	public enum NodeGroup
+	{
+		Playable,
+		Workstation
+	}
+
 	public static readonly Vector2I TILE_SIZE = new(16, 16);
 
 

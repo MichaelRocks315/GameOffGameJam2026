@@ -30,6 +30,7 @@ public partial class Playable : CharacterBody2D
 	public override void _Ready()
 	{
 		base._Ready();
+		AddToGroup(Global.NodeGroup.Playable.ToString());
 
 		Sprite = GetNode<AnimatedSprite2D>("%AnimatedSprite2D");
 		Hitbox = GetNode<CollisionShape2D>("%Hitbox");

@@ -252,7 +252,7 @@ margin = Rect2(1, 1, 1, 1)
 
 [sub_resource type="Curve2D" id="Curve2D_2wyq8"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 2, 45, 0, 0, 0, 0, -49, 44, 0, 0, 0, 0, 0, 0)
+"points": PackedVector2Array(0, 0, 0, 0, 1, 100, 0, 0, 0, 0, -49, 44, 0, 0, 0, 0, 0, 14)
 }
 point_count = 3
 
@@ -381,7 +381,10 @@ shape = SubResource("CircleShape2D_jscy8")
 texture_under = SubResource("AtlasTexture_pm3ni")
 texture_progress = SubResource("AtlasTexture_y6deb")
 
-[node name="Path" parent="PlayableLayer/Workstation3/Job" parent_id_path=PackedInt32Array(936897147, 1046830467) index="0" unique_id=578692772]
+[node name="Job" parent="PlayableLayer/Workstation3" index="6" unique_id=1046830467]
+rotation = -0.00063357275
+
+[node name="Path" parent="PlayableLayer/Workstation3/Job" index="0" unique_id=578692772]
 curve = SubResource("Curve2D_og1vs")
 
 [node name="TopDecor" type="TileMapLayer" parent="." unique_id=1412441108]

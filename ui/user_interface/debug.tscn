@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dgcy36jybk4ep" path="res://ui/user_interface/EntityColliders.cs" id="4_ktc0j"]
 [ext_resource type="Script" uid="uid://c0iydjds6b5dw" path="res://ui/user_interface/TileColliders.cs" id="5_r806p"]
 [ext_resource type="Script" uid="uid://owtabjvbylcp" path="res://ui/user_interface/NavigationPaths.cs" id="6_250ii"]
+[ext_resource type="Script" uid="uid://uj6b1a867n1l" path="res://ui/user_interface/JobPaths.cs" id="7_pvtp3"]
 
 [node name="Debug" type="Control" unique_id=800142232]
 layout_mode = 3
@@ -75,3 +76,8 @@ layout_mode = 2
 layout_mode = 2
 text = "Navigation Paths"
 script = ExtResource("6_250ii")
+
+[node name="JobPaths" type="CheckButton" parent="Foldable/HBoxContainer/FoldableContainer3/VBoxContainer3" unique_id=1175905792]
+layout_mode = 2
+text = "Job Paths"
+script = ExtResource("7_pvtp3")
