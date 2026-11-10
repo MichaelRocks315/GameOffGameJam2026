@@ -62,38 +62,6 @@ public partial class Main : Node2D
 			}
 		}
 
-		if (DrawDebugNavigationPaths)
-		{
-			debugNavigationPaths.Clear();
-
-			var playables = GetTree().GetNodesInGroup(Global.NodeGroup.Playable.ToString()).OfType<Playable>().ToList();
-			foreach (Playable character in playables)
-			{
-				if (character.NavigationPath.Count == 0) continue;
-
-				// transform is: PlayableLayer local -> Global -> Main local
-				debugNavigationPaths.Add([.. character.NavigationPath.Select(tile => ToLocal(PlayableLayer.ToGlobal(PlayableLayer.MapToLocal(tile))))]);
-			}
-
-			// mod list below so its kind of random
-			List<Color> colors = [Colors.Yellow, Colors.Orange, Colors.GreenYellow];
-			for (int i = 0; i < debugNavigationPaths.Count; i++)
-			{
-				Vector2[] path = debugNavigationPaths[i];
-				if (path.Length < 2) continue;
-
-				Color color = colors[i % colors.Count];
-				DrawPolyline(path, color, width: 2f);
-
-				foreach (Vector2 point in path)
-				{
-					DrawCircle(point, 3f, color);
-				}
-			}
-
-			DrawUpdate();
-		}
-
 		if (DrawDebugJobPaths)
 		{
 			debugJobPaths.Clear();
@@ -123,8 +91,22 @@ public partial class Main : Node2D
 						}
 					}
 				}
+
+				// draw end of line to start
+				// transformation: Line local -> global -> PlayableLayer local
+				Vector2I ending_point = PlayableLayer.TileAt(workstation.Job.Path.ToGlobal(workstation.Job.Path.Curve.GetPointPosition(count - 1)));
+				// transformation: Line local -> global -> PlayableLayer local
+				Vector2I starting_point = PlayableLayer.TileAt(workstation.Job.Path.ToGlobal(workstation.Job.Path.Curve.GetPointPosition(0)));
+				foreach (Vector2I tile in PlayableLayer.FindPath(ending_point, starting_point))
+				{
+					if (tiles.Count == 0 || tiles[tiles.Count - 1] != tile)
+					{
+						tiles.Add(tile);
+					}
+				}
 				debugJobPaths.Add(tiles);
 			}
+
 
 			// mod list below so its kind of random
 			List<Color> colors = [Colors.Blue, Colors.Teal, Colors.Turquoise];
@@ -151,6 +133,38 @@ public partial class Main : Node2D
 					DrawCircle(point, 3f, color);
 				}
 			}
+			DrawUpdate();
+		}
+
+		if (DrawDebugNavigationPaths)
+		{
+			debugNavigationPaths.Clear();
+
+			var playables = GetTree().GetNodesInGroup(Global.NodeGroup.Playable.ToString()).OfType<Playable>().ToList();
+			foreach (Playable character in playables)
+			{
+				if (character.NavigationPath.Count == 0) continue;
+
+				// transform is: PlayableLayer local -> Global -> Main local
+				debugNavigationPaths.Add([.. character.NavigationPath.Select(tile => ToLocal(PlayableLayer.ToGlobal(PlayableLayer.MapToLocal(tile))))]);
+			}
+
+			// mod list below so its kind of random
+			List<Color> colors = [Colors.Yellow, Colors.Orange, Colors.GreenYellow];
+			for (int i = 0; i < debugNavigationPaths.Count; i++)
+			{
+				Vector2[] path = debugNavigationPaths[i];
+				if (path.Length < 2) continue;
+
+				Color color = colors[i % colors.Count];
+				DrawPolyline(path, color, width: 2f);
+
+				foreach (Vector2 point in path)
+				{
+					DrawCircle(point, 3f, color);
+				}
+			}
+
 			DrawUpdate();
 		}
 	}
