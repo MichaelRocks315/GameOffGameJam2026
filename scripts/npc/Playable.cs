@@ -20,6 +20,7 @@ public partial class Playable : CharacterBody2D
 	public Workstation Workstation { get; set; }
 	public Queue<Vector2I> NavigationPath { get; set; } = [];
 	public StateMachine<JobState> StateMachine { get; private set; }
+	public bool IsPossessed { get; set; } = false;
 
 	// nodes
 	public AnimatedSprite2D Sprite;
@@ -48,7 +49,7 @@ public partial class Playable : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
-		if (!IsPossessed())
+		if (!IsPossessed)
 		{
 			StateMachine?.Update(delta);
 		}
@@ -116,5 +117,25 @@ public partial class Playable : CharacterBody2D
 		NavigationPath.Clear();
 	}
 
-	public bool IsPossessed() => Global.Instance.Player.Possessed == this;
+	public void PossessMe()
+	{
+		// logic
+		IsPossessed = true;
+		StateMachine?.Reset();
+
+		// visuals
+		PossessionIndicator.Visible = true;
+	}
+
+	public void UnPossessMe()
+	{
+		// logic
+		IsPossessed = false;
+		StateMachine?.Reset();
+		// calculate path when dropped
+		PathfindWorkstation();
+
+		// visuals
+		PossessionIndicator.Visible = false;
+	}
 }

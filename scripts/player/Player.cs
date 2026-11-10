@@ -15,7 +15,7 @@ public partial class Player : CharacterBody2D
 	public AnimatedSprite2D Sprite { get; private set; }
 
 	// possession
-	public Playable Possessed { get; private set; }
+	public Playable Possessed { get; set; }
 	public Area2D PossessionArea { get; private set; }
 	private readonly List<Playable> possesionCandidates = [];
 
@@ -95,35 +95,28 @@ public partial class Player : CharacterBody2D
 	public bool IsPossessing() => Possessed is not null;
 	public void Possess(Playable character)
 	{
+		character.PossessMe();
+
+		// logic
 		Possessed = character;
-
-		// visuals
-		Possessed.PossessionIndicator.Visible = true;
-		Sprite.Visible = false;
-
-		// reset state machine
-		Possessed.StateMachine?.Reset();
-
 		// look for collision
 		SetCollisionMaskValue(1, true);
+
+		// visuals
+		Sprite.Visible = false;
 	}
 
 	public void UnPossess()
 	{
-		// visuals
-		Possessed.PossessionIndicator.Visible = false;
-		Sprite.Visible = true;
+		Possessed.UnPossessMe();
 
-		// navigation
-		Possessed.PathfindWorkstation();
-
-		// reset state machine
-		Possessed.StateMachine?.Reset();
-
+		// logic
+		Possessed = null;
 		// turn off collision
 		SetCollisionMaskValue(1, false);
 
-		Possessed = null;
+		// visuals
+		Sprite.Visible = true;
 	}
 
 	private void OnAreaEntered(Area2D area)

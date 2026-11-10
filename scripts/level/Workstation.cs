@@ -67,7 +67,7 @@ public partial class Workstation : StaticBody2D
 		// iterate over a copy for safe removals
 		foreach (Candidate candidate in candidates.ToList())
 		{
-			if (!candidate.character.IsPossessed())
+			if (!candidate.character.IsPossessed)
 			{
 				RemoveFromCandidates(candidate.character);
 			}
@@ -87,7 +87,7 @@ public partial class Workstation : StaticBody2D
 	// maybe protected virtual instead
 	private void OnTimerTimeout()
 	{
-		bool worked = currentWorkers.Any(w => !w.IsPossessed());
+		bool worked = currentWorkers.Any(w => !w.IsPossessed);
 		if (worked)
 		{
 			StationWorked();
