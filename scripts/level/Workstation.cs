@@ -67,7 +67,11 @@ public partial class Workstation : StaticBody2D
 		// iterate over a copy for safe removals
 		foreach (Candidate candidate in candidates.ToList())
 		{
-			if (candidate.assignTimer >= AssignmentTime && !IsFull())
+			if (!candidate.character.IsPossessed())
+			{
+				RemoveFromCandidates(candidate.character);
+			}
+			else if (candidate.assignTimer >= AssignmentTime && !IsFull())
 			{
 				AddToStation(candidate.character);
 			}
@@ -83,7 +87,7 @@ public partial class Workstation : StaticBody2D
 	// maybe protected virtual instead
 	private void OnTimerTimeout()
 	{
-		bool worked = currentWorkers.Any(w => WorkstationArea.OverlapsArea(w.WorkArea));
+		bool worked = currentWorkers.Any(w => !w.IsPossessed());
 		if (worked)
 		{
 			StationWorked();

@@ -16,10 +16,12 @@ namespace game.scripts.logic
             where ProvidedStateClass : State<ProvidedStateClass>
     {
         public ProvidedStateClass Current { get; private set; }
+        public ProvidedStateClass Initial { get; private set; }
         public event Action<ProvidedStateClass, ProvidedStateClass> StateChanged;
 
         public StateMachine(ProvidedStateClass initial)
         {
+            Initial = initial ?? throw new ArgumentNullException(nameof(initial));
             Current = initial ?? throw new ArgumentNullException(nameof(initial));
             Current.Enter();
         }
@@ -56,6 +58,11 @@ namespace game.scripts.logic
                 Current.Exit();
                 Current = null;
             }
+        }
+
+        public void Reset()
+        {
+            ChangeState(Initial);
         }
     }
 }

@@ -101,6 +101,9 @@ public partial class Player : CharacterBody2D
 		Possessed.PossessionIndicator.Visible = true;
 		Sprite.Visible = false;
 
+		// reset state machine
+		Possessed.StateMachine?.Reset();
+
 		// look for collision
 		SetCollisionMaskValue(1, true);
 	}
@@ -113,6 +116,9 @@ public partial class Player : CharacterBody2D
 
 		// navigation
 		Possessed.PathfindWorkstation();
+
+		// reset state machine
+		Possessed.StateMachine?.Reset();
 
 		// turn off collision
 		SetCollisionMaskValue(1, false);

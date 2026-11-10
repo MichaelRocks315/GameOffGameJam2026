@@ -252,9 +252,9 @@ margin = Rect2(1, 1, 1, 1)
 
 [sub_resource type="Curve2D" id="Curve2D_2wyq8"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -49, 49, 0, 0, 0, 0, -70, 0, 0, 0, 0, 0, 0, 14)
+"points": PackedVector2Array(0, 0, 0, 0, 0, 31, 0, 0, 0, 0, -130, 36, 0, 0, 0, 0, -130, 13, 0, 0, 0, 0, -1, 12)
 }
-point_count = 3
+point_count = 4
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jkv2x"]
 resource_local_to_scene = true

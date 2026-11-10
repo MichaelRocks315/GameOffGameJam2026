@@ -10,6 +10,7 @@ public partial class Main : Node2D
 	public bool DrawPlayableArea { get; set; } = false;
 	public bool DrawDebugNavigationPaths { get; set; } = false;
 	public bool DrawDebugJobPaths { get; set; } = false;
+	public bool DrawDebugJobStateInfo { get; set; } = false;
 	private bool needs_draw_update = true;
 	private readonly List<Vector2[]> debugNavigationPaths = [];
 	private readonly List<List<Vector2I>> debugJobPaths = [];
@@ -44,6 +45,10 @@ public partial class Main : Node2D
 
 	public override void _Draw()
 	{
+		var playables = GetTree().GetNodesInGroup(Global.NodeGroup.Playable.ToString()).OfType<Playable>().ToList();
+		var workstations = GetTree().GetNodesInGroup(Global.NodeGroup.Workstation.ToString()).OfType<Workstation>().ToList();
+
+		// draw order is top to bottom of func
 		if (DrawPlayableArea)
 		{
 			foreach (Vector2I coordinate in PlayableLayer.GetUsedCells())
@@ -66,7 +71,6 @@ public partial class Main : Node2D
 		{
 			debugJobPaths.Clear();
 
-			var workstations = GetTree().GetNodesInGroup(Global.NodeGroup.Workstation.ToString()).OfType<Workstation>().ToList();
 			foreach (Workstation workstation in workstations)
 			{
 				if (workstation.Job.Path.Curve.PointCount == 0) continue;
@@ -140,7 +144,6 @@ public partial class Main : Node2D
 		{
 			debugNavigationPaths.Clear();
 
-			var playables = GetTree().GetNodesInGroup(Global.NodeGroup.Playable.ToString()).OfType<Playable>().ToList();
 			foreach (Playable character in playables)
 			{
 				if (character.NavigationPath.Count == 0) continue;
@@ -165,6 +168,23 @@ public partial class Main : Node2D
 				}
 			}
 
+			DrawUpdate();
+		}
+		if (DrawDebugJobStateInfo)
+		{
+			Vector2 zoom = GetViewport().GetCamera2D()?.Zoom ?? Vector2.One;
+			int size = Mathf.RoundToInt(6 * zoom.X);
+
+			foreach (Playable character in playables)
+			{
+				string text = character.StateMachine?.Current?.GetType().Name ?? "Bum";
+
+				// shrink and draw below chracter
+				DrawSetTransform(ToLocal(character.GlobalPosition) + new Vector2(-10, 25), 0, Vector2.One / zoom);
+				DrawString(ThemeDB.FallbackFont, Vector2.Zero, text, HorizontalAlignment.Center, fontSize: size, modulate: Colors.White);
+			}
+			// reset shrink
+			DrawSetTransform(Vector2.Zero, 0, Vector2.One);
 			DrawUpdate();
 		}
 	}

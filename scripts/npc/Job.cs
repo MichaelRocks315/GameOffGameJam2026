@@ -12,7 +12,7 @@ public partial class Job : Node2D
 {
 
 	[Export]
-	public double Duration { get; private set; } = 3.0;
+	public double WorkDuration { get; private set; } = 3.0;
 	[Export]
 	public bool Direction { get; private set; } = false;
 	public Path2D Path { get; private set; }
@@ -25,7 +25,7 @@ public partial class Job : Node2D
 	public StateMachine<JobState> Init(Playable character)
 	{
 		var goToWorkstation = new GoToWorkstation(character);
-		var workAtStation = new WorkAtStation(character, Duration);
+		var workAtStation = new WorkAtStation(character, WorkDuration);
 		var walkLine = new WalkLine(character, Path, Direction);
 
 		goToWorkstation.Next = workAtStation;

@@ -60,7 +60,7 @@ public partial class Playable : CharacterBody2D
 		{
 			Vector2 to = PlayableLayer.ToGlobal(PlayableLayer.MapToLocal(cell)) - GlobalPosition;
 
-			// in pixels
+			// in pixels (leave like this as opposed to / 60 so it doesn't glitch out)
 			if (to.Length() <= Speed * (float)delta)
 			{
 				NavigationPath.Dequeue();
