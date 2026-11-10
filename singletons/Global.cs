@@ -16,6 +16,7 @@ public partial class Global : Node
 		MoveLeft,
 		MoveRight,
 		Possess,
+		Attack
 	}
 
 	public enum NodeGroup

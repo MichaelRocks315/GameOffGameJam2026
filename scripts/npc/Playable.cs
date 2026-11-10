@@ -10,10 +10,12 @@ public partial class Playable : CharacterBody2D
 	public float Speed { get; private set; } = 100f;
 	[Export]
 	public float Acceleration { get; private set; } = 1000f;
+	[Export]
+	public Type CharacterType { get; private set; } = Type.Goblin;
 	public enum Type
 	{
-		Zombie,
-		Skeleton
+		Goblin,
+		Guh
 	}
 	public Workstation Workstation { get; set; }
 	public Queue<Vector2I> NavigationPath { get; set; } = [];

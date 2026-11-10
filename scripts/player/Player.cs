@@ -77,6 +77,18 @@ public partial class Player : CharacterBody2D
 		if (IsPossessing())
 		{
 			Possessed.Position = this.Position;
+
+			if (Input.IsActionJustPressed(Global.UserControls.Attack.ToString()))
+			{
+				GD.Print("Attack");
+			}
+
+			// controls for specific possessed goes here
+			switch (Possessed.CharacterType)
+			{
+				case (Playable.Type.Goblin):
+					break;
+			}
 		}
 	}
 
