@@ -20,6 +20,7 @@ public partial class Workstation : StaticBody2D
 
 	public WorkstationArea WorkstationArea { get; private set; }
 	public Vector2I GridCoordinate { get; private set; }
+	public Job Job { get; private set; }
 
 	protected TextureProgressBar progressBar;
 	protected Timer timer;
@@ -43,6 +44,7 @@ public partial class Workstation : StaticBody2D
 		// tile below workstation bc itself is not playable
 		GridCoordinate = GetParent<PlayableLayer>().TileAt(GlobalPosition) + Vector2I.Down;
 
+		Job = GetNode<Job>("%Job");
 		progressBar = GetNode<TextureProgressBar>("TextureProgressBar");
 		WorkstationArea = GetNode<WorkstationArea>("%WorkstationArea");
 		timer = GetNode<Timer>("Timer");
@@ -110,7 +112,7 @@ public partial class Workstation : StaticBody2D
 		RemoveFromCandidates(character);
 
 		character.Workstation = this;
-		character.PathfindWorkstation();
+		character.GetJob(Job);
 	}
 
 	public void RemoveFromStation(Playable character)

@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://dt531lh0642xj" path="res://scripts/npc/PossessionArea.cs" id="1_31rwq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3rdpw"]
-radius = 57.14018
+resource_local_to_scene = true
+radius = 50.0
 
 [node name="PossessionArea" type="Area2D" unique_id=90696150]
 script = ExtResource("1_31rwq")

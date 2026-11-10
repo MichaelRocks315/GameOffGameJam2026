@@ -1,8 +1,7 @@
 using System;
-using System.Runtime.InteropServices;
 using Godot;
 
-namespace ui.user_interface
+namespace game.ui.user_interface
 {
 	public enum State
 	{

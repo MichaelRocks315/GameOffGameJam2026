@@ -5,9 +5,12 @@ using Godot;
 
 public partial class Player : CharacterBody2D
 {
-	[Export] public float speed = 200f;
-	[Export] public float acceleration = 1000f;
-	[Export] public float friction = 2000f;
+	[Export]
+	public float speed = 200f;
+	[Export]
+	public float acceleration = 1000f;
+	[Export]
+	public float friction = 2000f;
 
 	public AnimatedSprite2D Sprite { get; private set; }
 
@@ -85,9 +88,6 @@ public partial class Player : CharacterBody2D
 		// visuals
 		Possessed.PossessionIndicator.Visible = true;
 		Sprite.Visible = false;
-
-		// navigation
-		Possessed.NavigationPath.Clear();
 
 		// look for collision
 		SetCollisionMaskValue(1, true);

@@ -1,19 +1,23 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using game.scripts.logic;
 using Godot;
 
 public partial class Playable : CharacterBody2D
 {
-	[Export] public float Speed { get; private set; } = 100f;
-	[Export] public float Acceleration { get; private set; } = 1000f;
+	[Export]
+	public float Speed { get; private set; } = 100f;
+	[Export]
+	public float Acceleration { get; private set; } = 1000f;
 	public enum Type
 	{
 		Zombie,
 		Skeleton
 	}
 	public Workstation Workstation { get; set; }
-	public Queue<Vector2I> NavigationPath { get; private set; } = [];
+	public Queue<Vector2I> NavigationPath { get; set; } = [];
+	public StateMachine<JobState> StateMachine { get; private set; }
 
 	// nodes
 	public AnimatedSprite2D Sprite;
@@ -41,18 +45,28 @@ public partial class Playable : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		if (!IsPossessed())
+		{
+			StateMachine?.Update(delta);
+		}
+
 		PlayableLayer PlayableLayer = Global.Instance.Main.PlayableLayer;
 		Vector2 desired = Vector2.Zero;
 
-		if (Workstation is not null && NavigationPath.TryPeek(out Vector2I cell))
+		while (NavigationPath.TryPeek(out Vector2I cell))
 		{
 			Vector2 to = PlayableLayer.ToGlobal(PlayableLayer.MapToLocal(cell)) - GlobalPosition;
 
 			// in pixels
-			if (to.Length() <= Speed / 60)
+			if (to.Length() <= Speed * (float)delta)
+			{
 				NavigationPath.Dequeue();
+			}
 			else
+			{
 				desired = to.Normalized() * Speed;
+			}
+			break;
 		}
 
 		Velocity = Velocity.MoveToward(desired, Acceleration * (float)delta);
@@ -86,6 +100,17 @@ public partial class Playable : CharacterBody2D
 		NavigationPath = new Queue<Vector2I>(layer.FindPath(from, to));
 
 		// GD.Print($"{Name}: {from} -> {to} | Path ({NavigationPath.Count}): {string.Join(" -> ", NavigationPath)}");
+	}
+
+	public void GetJob(Job job)
+	{
+		StateMachine = job.Init(this);
+	}
+
+	public void QuitJob()
+	{
+		StateMachine = null;
+		NavigationPath.Clear();
 	}
 
 	public bool IsPossessed() => Global.Instance.Player.Possessed == this;

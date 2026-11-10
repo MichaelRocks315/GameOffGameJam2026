@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using game.ui.user_interface;
 using Godot;
-using ui.user_interface;
 
 public partial class Main : Node2D
 {
