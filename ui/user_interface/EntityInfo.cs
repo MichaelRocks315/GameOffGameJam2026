@@ -1,7 +1,7 @@
 using System;
 using Godot;
 
-public partial class JobStateInfo : CheckButton
+public partial class EntityInfo : CheckButton
 {
 	public override void _Ready()
 	{
@@ -11,7 +11,7 @@ public partial class JobStateInfo : CheckButton
 
 	private void OnToggled(bool toggled)
 	{
-		Global.Instance.Main.DrawDebugJobStateInfo = toggled;
+		Global.Instance.Main.DrawDebugEntityInfo = toggled;
 		Global.Instance.Main.DrawUpdate();
 	}
 }

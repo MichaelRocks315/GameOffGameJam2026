@@ -123,7 +123,7 @@ public partial class Player : CharacterBody2D
 	{
 		if (area is PossessionArea a && a.Owner is Playable character)
 		{
-
+			if (!character.Possessable) return;
 			if (!possesionCandidates.Contains(character)) possesionCandidates.Add(character);
 		}
 	}
@@ -132,6 +132,7 @@ public partial class Player : CharacterBody2D
 	{
 		if (area is PossessionArea a && a.Owner is Playable character)
 		{
+			if (!character.Possessable) return;
 			if (possesionCandidates.Contains(character)) possesionCandidates.Remove(character);
 		}
 	}

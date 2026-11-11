@@ -10,7 +10,7 @@ public partial class Main : Node2D
 	public bool DrawPlayableArea { get; set; } = false;
 	public bool DrawDebugNavigationPaths { get; set; } = false;
 	public bool DrawDebugJobPaths { get; set; } = false;
-	public bool DrawDebugJobStateInfo { get; set; } = false;
+	public bool DrawDebugEntityInfo { get; set; } = false;
 	private bool needs_draw_update = true;
 	private readonly List<Vector2[]> debugNavigationPaths = [];
 	private readonly List<List<Vector2I>> debugJobPaths = [];
@@ -170,18 +170,22 @@ public partial class Main : Node2D
 
 			DrawUpdate();
 		}
-		if (DrawDebugJobStateInfo)
+		if (DrawDebugEntityInfo)
 		{
 			Vector2 zoom = GetViewport().GetCamera2D()?.Zoom ?? Vector2.One;
-			int size = Mathf.RoundToInt(6 * zoom.X);
+			int size = Mathf.RoundToInt(5 * zoom.X);
 
 			foreach (Playable character in playables)
 			{
-				string text = character.StateMachine?.Current?.GetType().Name ?? "Bum";
+				string hp = $"HP: {character.Health}";
+				string chartype = $"Type: {character.CharacterType}";
+				string job = $"Job: {character.StateMachine?.Current?.GetType().Name ?? "Bum"}";
+
+				string text = hp + "\n" + chartype + "\n" + job;
 
 				// shrink and draw below chracter
-				DrawSetTransform(ToLocal(character.GlobalPosition) + new Vector2(-10, 25), 0, Vector2.One / zoom);
-				DrawString(ThemeDB.FallbackFont, Vector2.Zero, text, HorizontalAlignment.Center, fontSize: size, modulate: Colors.White);
+				DrawSetTransform(ToLocal(character.GlobalPosition) + new Vector2(-20, 25), 0, Vector2.One / zoom);
+				DrawMultilineString(ThemeDB.FallbackFont, Vector2.Zero, text, HorizontalAlignment.Center, fontSize: size, modulate: Colors.White);
 			}
 			// reset shrink
 			DrawSetTransform(Vector2.Zero, 0, Vector2.One);

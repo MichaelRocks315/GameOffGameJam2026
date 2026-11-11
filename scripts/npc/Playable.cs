@@ -6,21 +6,40 @@ using Godot;
 
 public partial class Playable : CharacterBody2D
 {
-	[Export]
-	public float Speed { get; private set; } = 100f;
-	[Export]
-	public float Acceleration { get; private set; } = 1000f;
-	[Export]
-	public Type CharacterType { get; private set; } = Type.Goblin;
 	public enum Type
 	{
 		Goblin,
 		Guh
 	}
+
+	// data (could convert back Arch ECS)
+	[ExportGroup("Movement")]
+	[Export]
+	public float Speed { get; private set; } = 100f;
+	[Export]
+	public float Acceleration { get; private set; } = 1000f;
+	[ExportGroup("Character")]
+	[Export]
+	public Type CharacterType { get; private set; } = Type.Goblin;
+	[Export]
+	public bool Possessable { get; set; } = true;
+	[Export]
+	public bool Workable { get; set; } = true;
+	[ExportGroup("Stats")]
+	[Export]
+	public int MaxHealth { get; private set; } = 100;
+	[Export]
+	public int Health { get; private set; } = 100;
+
+	// internal data
+	public bool IsPossessed { get; set; } = false;
+
+
+	// objects
 	public Workstation Workstation { get; set; }
 	public Queue<Vector2I> NavigationPath { get; set; } = [];
 	public StateMachine<JobState> StateMachine { get; private set; }
-	public bool IsPossessed { get; set; } = false;
+
 
 	// nodes
 	public AnimatedSprite2D Sprite;
@@ -40,10 +59,25 @@ public partial class Playable : CharacterBody2D
 		PossessionIndicator = GetNode<Control>("%PossessionIndicator");
 		PossessionIndicator.Visible = false;
 		PossessionArea = GetNode<PossessionArea>("%PossessionArea");
-		WorkArea = GetNode<Area2D>("%WorkArea");
-
 		PossessionArea.AreaEntered += OnAreaEntered;
 		PossessionArea.AreaExited += OnAreaExited;
+		WorkArea = GetNode<Area2D>("%WorkArea");
+
+		// type specific code goes here
+		switch (CharacterType)
+		{
+			case Type.Goblin:
+				Workable = true;
+				Possessable = true;
+				MaxHealth = 20;
+				break;
+			case Type.Guh:
+				Workable = false;
+				Possessable = false;
+				MaxHealth = 10;
+				break;
+		}
+		Health = MaxHealth;
 	}
 
 
@@ -79,6 +113,8 @@ public partial class Playable : CharacterBody2D
 
 	private void OnAreaEntered(Area2D area)
 	{
+		if (!Workable) return;
+
 		if (area is WorkstationArea a && a.Owner is Workstation workstation)
 		{
 			workstation.AddToCandidates(this);
@@ -87,6 +123,8 @@ public partial class Playable : CharacterBody2D
 
 	private void OnAreaExited(Area2D area)
 	{
+		if (!Workable) return;
+
 		if (area is WorkstationArea a && a.Owner is Workstation workstation)
 		{
 			workstation.RemoveFromCandidates(this);
@@ -137,5 +175,23 @@ public partial class Playable : CharacterBody2D
 
 		// visuals
 		PossessionIndicator.Visible = false;
+	}
+
+	public void Heal(int amount)
+	{
+		Health += amount;
+		if (Health > MaxHealth)
+		{
+			Health = MaxHealth;
+		}
+	}
+
+	public void Damage(int amount)
+	{
+		Health -= amount;
+		if (Health < 0)
+		{
+			// die
+		}
 	}
 }
