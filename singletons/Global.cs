@@ -67,4 +67,19 @@ public partial class Global : Node
 		}
 		return results ?? [];
 	}
+
+	public static void UpdateSpriteOnVelocity(AnimatedSprite2D Sprite, Vector2 Velocity, float speed)
+	{
+		// visuals
+		// don't swap when between 5% of speed
+		float swap = speed * .05f;
+		if (Velocity.X < swap)
+		{
+			Sprite.FlipH = true;
+		}
+		else if (Velocity.X > swap)
+		{
+			Sprite.FlipH = false;
+		}
+	}
 }

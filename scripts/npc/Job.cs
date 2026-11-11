@@ -10,7 +10,6 @@ public abstract class JobState(Playable character) : State<JobState>
 
 public partial class Job : Node2D
 {
-
 	[Export]
 	public double WorkDuration { get; private set; } = 3.0;
 	[Export]
@@ -38,13 +37,24 @@ public partial class Job : Node2D
 	public class GoToWorkstation(Playable character) : JobState(character)
 	{
 		public override void Enter() => Character.PathfindWorkstation();
+
+		public override void Update(double delta) { }
+
 		public override bool IsComplete => Character.NavigationPath.Count == 0;
 	}
 
 	public class WorkAtStation(Playable character, double duration) : JobState(character)
 	{
 		private double timer;
-		public override void Enter() => timer = 0;
+		public override void Enter()
+		{
+			// logic
+			timer = 0;
+
+			// visuals
+			Character.Sprite.Animation = "idle";
+			Character.Sprite.Play();
+		}
 		public override void Update(double delta) => timer += delta;
 		public override bool IsComplete => timer >= duration;
 	}
@@ -53,6 +63,7 @@ public partial class Job : Node2D
 	{
 		public override void Enter()
 		{
+			// logic
 			PlayableLayer PlayableLayer = Global.Instance.Main.PlayableLayer;
 			Vector2I from = PlayableLayer.TileAt(Character.GlobalPosition);
 
@@ -78,6 +89,19 @@ public partial class Job : Node2D
 				from = to;
 			}
 			Character.NavigationPath = new(tiles);
+
+			// visuals
+			Character.Sprite.Animation = "walk";
+			Character.Sprite.Play();
+		}
+
+		public override void Update(double delta) { }
+
+
+		public override void Exit()
+		{
+			// visuals
+			Character.Sprite.Stop();
 		}
 
 		public override bool IsComplete => Character.NavigationPath.Count == 0;

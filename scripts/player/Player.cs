@@ -35,6 +35,8 @@ public partial class Player : CharacterBody2D
 		PossessionArea = GetNode<Area2D>("%PossessionArea");
 		PossessionArea.AreaEntered += OnAreaEntered;
 		PossessionArea.AreaExited += OnAreaExited;
+
+
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -48,9 +50,19 @@ public partial class Player : CharacterBody2D
 		);
 
 		if (input_dir != Vector2.Zero)
+		{
 			this.Velocity = this.Velocity.MoveToward(input_dir * speed, acceleration * (float)delta);
+			Sprite.Animation = "walk";
+			Sprite.Play();
+		}
 		else
+		{
 			this.Velocity = this.Velocity.MoveToward(Vector2.Zero, friction * (float)delta);
+			Sprite.Animation = "idle";
+			Sprite.Play();
+		}
+		Global.UpdateSpriteOnVelocity(Sprite, this.Velocity, speed);
+
 
 		this.MoveAndSlide();
 
@@ -77,6 +89,7 @@ public partial class Player : CharacterBody2D
 		if (IsPossessing())
 		{
 			Possessed.Position = this.Position;
+			Possessed.Velocity = this.Velocity;
 
 			if (Input.IsActionJustPressed(Global.UserControls.Attack.ToString()))
 			{

@@ -252,7 +252,7 @@ margin = Rect2(1, 1, 1, 1)
 
 [sub_resource type="Curve2D" id="Curve2D_2wyq8"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 31, 0, 0, 0, 0, -130, 36, 0, 0, 0, 0, -130, 13, 0, 0, 0, 0, -1, 12)
+"points": PackedVector2Array(0, 0, 0, 0, 0, 36, 0, 0, 0, 0, -130, 36, 0, 0, 0, 0, -130, 13, 0, 0, 0, 0, -1, 12)
 }
 point_count = 4
 
@@ -330,6 +330,7 @@ script = ExtResource("5_o6xl0")
 
 [node name="Workstation" parent="PlayableLayer" unique_id=1550235155 instance=ExtResource("6_tefeu")]
 position = Vector2(-136, -73)
+MaxWorkers = 2
 
 [node name="Sprite2D" parent="PlayableLayer/Workstation" index="0" unique_id=23299619]
 visible = false
@@ -345,7 +346,10 @@ shape = SubResource("CircleShape2D_eb6dy")
 texture_under = SubResource("AtlasTexture_trceg")
 texture_progress = SubResource("AtlasTexture_a8y0u")
 
-[node name="Path" parent="PlayableLayer/Workstation/Job" parent_id_path=PackedInt32Array(1550235155, 1046830467) index="0" unique_id=578692772]
+[node name="Job" parent="PlayableLayer/Workstation" index="6" unique_id=1046830467]
+Direction = true
+
+[node name="Path" parent="PlayableLayer/Workstation/Job" index="0" unique_id=578692772]
 curve = SubResource("Curve2D_2wyq8")
 
 [node name="Workstation2" parent="PlayableLayer" unique_id=1045232005 instance=ExtResource("6_tefeu")]

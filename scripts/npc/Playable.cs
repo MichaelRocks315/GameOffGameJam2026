@@ -109,6 +109,23 @@ public partial class Playable : CharacterBody2D
 
 		Velocity = Velocity.MoveToward(desired, Acceleration * (float)delta);
 		MoveAndSlide();
+
+
+		// visuals
+		if (IsPossessed)
+		{
+			if (Velocity.X > 0.5 || Velocity.X < -0.5 || Velocity.Y > 0.5 || Velocity.Y < -0.5)
+			{
+				Sprite.Animation = "walk";
+				Sprite.Play();
+			}
+			else
+			{
+				Sprite.Animation = "idle";
+				Sprite.Play();
+			}
+		}
+		Global.UpdateSpriteOnVelocity(Sprite, this.Velocity, Speed);
 	}
 
 	private void OnAreaEntered(Area2D area)
@@ -172,6 +189,8 @@ public partial class Playable : CharacterBody2D
 		StateMachine?.Reset();
 		// calculate path when dropped
 		PathfindWorkstation();
+
+		// possibly prevent work progress until they return into station hitbox
 
 		// visuals
 		PossessionIndicator.Visible = false;

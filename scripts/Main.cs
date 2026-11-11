@@ -170,6 +170,7 @@ public partial class Main : Node2D
 
 			DrawUpdate();
 		}
+
 		if (DrawDebugEntityInfo)
 		{
 			Vector2 zoom = GetViewport().GetCamera2D()?.Zoom ?? Vector2.One;
