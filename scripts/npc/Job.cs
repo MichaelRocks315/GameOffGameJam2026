@@ -50,10 +50,6 @@ public partial class Job : Node2D
 		{
 			// logic
 			timer = 0;
-
-			// visuals
-			Character.Sprite.Animation = "idle";
-			Character.Sprite.Play();
 		}
 		public override void Update(double delta) => timer += delta;
 		public override bool IsComplete => timer >= duration;
@@ -89,20 +85,12 @@ public partial class Job : Node2D
 				from = to;
 			}
 			Character.NavigationPath = new(tiles);
-
-			// visuals
-			Character.Sprite.Animation = "walk";
-			Character.Sprite.Play();
 		}
 
 		public override void Update(double delta) { }
 
 
-		public override void Exit()
-		{
-			// visuals
-			Character.Sprite.Stop();
-		}
+		public override void Exit() { }
 
 		public override bool IsComplete => Character.NavigationPath.Count == 0;
 	}

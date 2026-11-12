@@ -22,7 +22,9 @@ public partial class Global : Node
 	public enum NodeGroup
 	{
 		Playable,
-		Workstation
+		Workstation,
+		CustomerStation,
+		CustomerSpawn,
 	}
 
 	public static readonly Vector2I TILE_SIZE = new(16, 16);

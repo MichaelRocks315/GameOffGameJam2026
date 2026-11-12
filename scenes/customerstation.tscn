@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bw15f7of8iv2k"]
+
+[ext_resource type="Texture2D" uid="uid://b8n4nrfnbjmua" path="res://bagel_box/BagelBox.png" id="1_3bguv"]
+[ext_resource type="Script" uid="uid://264wb1jqp6sr" path="res://scripts/level/CustomerStation.cs" id="1_4hv1h"]
+[ext_resource type="Script" uid="uid://cis8t1axj5avp" path="res://scripts/level/CustomerstationArea.cs" id="3_4hv1h"]
+[ext_resource type="Script" uid="uid://prbts40oo3ae" path="res://scripts/npc/CustomerAI.cs" id="4_syoav"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cyvy0"]
+size = Vector2(110, 113)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6pw32"]
+resource_local_to_scene = true
+radius = 240.0
+
+[node name="CustomerStation" type="StaticBody2D" unique_id=226217836]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_4hv1h")
+
+[node name="DebugSprite" type="Sprite2D" parent="." unique_id=1202660336]
+unique_name_in_owner = true
+texture = ExtResource("1_3bguv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1291681415]
+shape = SubResource("RectangleShape2D_cyvy0")
+
+[node name="CustomerstationArea" type="Area2D" parent="." unique_id=1082696183]
+unique_name_in_owner = true
+script = ExtResource("3_4hv1h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CustomerstationArea" unique_id=2028900605]
+shape = SubResource("CircleShape2D_6pw32")
+
+[node name="Pathfinder" type="Node2D" parent="." unique_id=791627996]
+unique_name_in_owner = true
+
+[node name="CustomerAI" type="Node2D" parent="." unique_id=2028262870]
+unique_name_in_owner = true
+script = ExtResource("4_syoav")

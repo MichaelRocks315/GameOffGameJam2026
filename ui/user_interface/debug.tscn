@@ -8,6 +8,9 @@
 [ext_resource type="Script" uid="uid://owtabjvbylcp" path="res://ui/user_interface/NavigationPaths.cs" id="6_250ii"]
 [ext_resource type="Script" uid="uid://uj6b1a867n1l" path="res://ui/user_interface/JobPaths.cs" id="7_pvtp3"]
 [ext_resource type="Script" uid="uid://b0xpsrk4ief0r" path="res://ui/user_interface/EntityInfo.cs" id="8_ejuuu"]
+[ext_resource type="Script" uid="uid://dd4iyiksc6oqy" path="res://ui/user_interface/CustomerInfo.cs" id="9_s11em"]
+[ext_resource type="Script" uid="uid://0j74tkepbqsa" path="res://ui/user_interface/SpawnCustomer.cs" id="10_rnus8"]
+[ext_resource type="Script" uid="uid://dxbbd3l72047x" path="res://ui/user_interface/ServerOrders.cs" id="11_t2ath"]
 
 [node name="Debug" type="Control" unique_id=800142232]
 layout_mode = 3
@@ -87,3 +90,26 @@ script = ExtResource("7_pvtp3")
 layout_mode = 2
 text = "Entity Info"
 script = ExtResource("8_ejuuu")
+
+[node name="FoldableContainer4" type="FoldableContainer" parent="Foldable/HBoxContainer" unique_id=1113698061]
+layout_mode = 2
+title = "Customer"
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="Foldable/HBoxContainer/FoldableContainer4" unique_id=358827771]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="CustomerInfo" type="CheckButton" parent="Foldable/HBoxContainer/FoldableContainer4/VBoxContainer3" unique_id=1191896237]
+layout_mode = 2
+text = "Customer Info"
+script = ExtResource("9_s11em")
+
+[node name="SpawnCustomer" type="Button" parent="Foldable/HBoxContainer/FoldableContainer4/VBoxContainer3" unique_id=298018668]
+layout_mode = 2
+text = "Spawn Customer"
+script = ExtResource("10_rnus8")
+
+[node name="ServerOrders" type="Button" parent="Foldable/HBoxContainer/FoldableContainer4/VBoxContainer3" unique_id=1952269793]
+layout_mode = 2
+text = "Serve Orders"
+script = ExtResource("11_t2ath")

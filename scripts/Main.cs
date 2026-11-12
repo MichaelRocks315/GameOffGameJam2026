@@ -1,12 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.AccessControl;
 using game.ui.user_interface;
 using Godot;
 
 public partial class Main : Node2D
 {
 	public PlayableLayer PlayableLayer { get; private set; }
+	public CustomerManager CustomerManager { get; private set; }
+
 	public bool DrawPlayableArea { get; set; } = false;
 	public bool DrawDebugNavigationPaths { get; set; } = false;
 	public bool DrawDebugJobPaths { get; set; } = false;
@@ -18,14 +21,16 @@ public partial class Main : Node2D
 	public override void _EnterTree()
 	{
 		Global.Instance.AttachMain(this);
+
+		UserInterface.Instance.Logic = this;
+
+		PlayableLayer = GetNode<PlayableLayer>("%PlayableLayer");
+		CustomerManager = GetNode<CustomerManager>("%CustomerManager");
 	}
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		UserInterface.Instance.Logic = this;
-
-		PlayableLayer = GetNode<PlayableLayer>("%PlayableLayer");
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -180,9 +185,10 @@ public partial class Main : Node2D
 			{
 				string hp = $"HP: {character.Health}";
 				string chartype = $"Type: {character.CharacterType}";
-				string job = $"Job: {character.StateMachine?.Current?.GetType().Name ?? "Bum"}";
+				string job = $"Job: {character.JobStateMachine?.Current?.GetType().Name ?? "None"}";
+				string customer = $"Customer: {character.CustomerStateMachine?.Current?.GetType().Name ?? "None"}";
 
-				string text = hp + "\n" + chartype + "\n" + job;
+				string text = hp + "\n" + chartype + "\n" + job + "\n" + customer;
 
 				// shrink and draw below chracter
 				DrawSetTransform(ToLocal(character.GlobalPosition) + new Vector2(-20, 25), 0, Vector2.One / zoom);

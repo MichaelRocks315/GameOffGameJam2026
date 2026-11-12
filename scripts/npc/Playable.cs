@@ -9,7 +9,8 @@ public partial class Playable : CharacterBody2D
 	public enum Type
 	{
 		Goblin,
-		Guh
+		Guh,
+		Customer
 	}
 
 	// data (could convert back Arch ECS)
@@ -20,7 +21,7 @@ public partial class Playable : CharacterBody2D
 	public float Acceleration { get; private set; } = 1000f;
 	[ExportGroup("Character")]
 	[Export]
-	public Type CharacterType { get; private set; } = Type.Goblin;
+	public Type CharacterType { get; set; } = Type.Goblin;
 	[Export]
 	public bool Possessable { get; set; } = true;
 	[Export]
@@ -34,11 +35,13 @@ public partial class Playable : CharacterBody2D
 	// internal data
 	public bool IsPossessed { get; set; } = false;
 
-
 	// objects
 	public Workstation Workstation { get; set; }
+	public CustomerStation CustomerStation { get; set; }
 	public Queue<Vector2I> NavigationPath { get; set; } = [];
-	public StateMachine<JobState> StateMachine { get; private set; }
+	public StateMachine<JobState> JobStateMachine { get; private set; }
+	public StateMachine<CustomerState> CustomerStateMachine { get; private set; }
+	public bool OrderServed { get; set; }
 
 
 	// nodes
@@ -76,6 +79,11 @@ public partial class Playable : CharacterBody2D
 				Possessable = false;
 				MaxHealth = 10;
 				break;
+			case Type.Customer:
+				Workable = false;
+				Possessable = false;
+				MaxHealth = 10;
+				break;
 		}
 		Health = MaxHealth;
 	}
@@ -85,31 +93,31 @@ public partial class Playable : CharacterBody2D
 	{
 		if (!IsPossessed)
 		{
-			StateMachine?.Update(delta);
-		}
+			JobStateMachine?.Update(delta);
+			CustomerStateMachine?.Update(delta);
 
-		PlayableLayer PlayableLayer = Global.Instance.Main.PlayableLayer;
-		Vector2 desired = Vector2.Zero;
+			PlayableLayer PlayableLayer = Global.Instance.Main.PlayableLayer;
+			Vector2 desired = Vector2.Zero;
 
-		while (NavigationPath.TryPeek(out Vector2I cell))
-		{
-			Vector2 to = PlayableLayer.ToGlobal(PlayableLayer.MapToLocal(cell)) - GlobalPosition;
-
-			// in pixels (leave like this as opposed to / 60 so it doesn't glitch out)
-			if (to.Length() <= Speed * (float)delta)
+			while (NavigationPath.TryPeek(out Vector2I cell))
 			{
-				NavigationPath.Dequeue();
+				Vector2 to = PlayableLayer.ToGlobal(PlayableLayer.MapToLocal(cell)) - GlobalPosition;
+
+				// in pixels (leave like this as opposed to / 60 so it doesn't glitch out)
+				if (to.Length() <= Speed * (float)delta)
+				{
+					NavigationPath.Dequeue();
+				}
+				else
+				{
+					desired = to.Normalized() * Speed;
+				}
+				break;
 			}
-			else
-			{
-				desired = to.Normalized() * Speed;
-			}
-			break;
+
+			Velocity = Velocity.MoveToward(desired, Acceleration * (float)delta);
+			MoveAndSlide();
 		}
-
-		Velocity = Velocity.MoveToward(desired, Acceleration * (float)delta);
-		MoveAndSlide();
-
 
 		// visuals
 		if (IsPossessed)
@@ -161,14 +169,38 @@ public partial class Playable : CharacterBody2D
 		// GD.Print($"{Name}: {from} -> {to} | Path ({NavigationPath.Count}): {string.Join(" -> ", NavigationPath)}");
 	}
 
+	public void PathfindCustomerStation()
+	{
+		if (CustomerStation is null) return;
+
+		PlayableLayer layer = Global.Instance.Main.PlayableLayer;
+		Vector2I from = layer.TileAt(GlobalPosition);
+		Vector2I to = CustomerStation.GridCoordinate;
+
+		NavigationPath = new Queue<Vector2I>(layer.FindPath(from, to));
+
+		// GD.Print($"{Name}: {from} -> {to} | Path ({NavigationPath.Count}): {string.Join(" -> ", NavigationPath)}");
+	}
+
 	public void GetJob(Job job)
 	{
-		StateMachine = job.Init(this);
+		JobStateMachine = job.Init(this);
 	}
 
 	public void QuitJob()
 	{
-		StateMachine = null;
+		JobStateMachine = null;
+		NavigationPath.Clear();
+	}
+
+	public void GetCustomerAI(CustomerAI ai)
+	{
+		CustomerStateMachine = ai.Init(this);
+	}
+
+	public void QuitCustomerAI()
+	{
+		CustomerStateMachine = null;
 		NavigationPath.Clear();
 	}
 
@@ -176,7 +208,7 @@ public partial class Playable : CharacterBody2D
 	{
 		// logic
 		IsPossessed = true;
-		StateMachine?.Reset();
+		JobStateMachine?.Reset();
 
 		// visuals
 		PossessionIndicator.Visible = true;
@@ -186,7 +218,7 @@ public partial class Playable : CharacterBody2D
 	{
 		// logic
 		IsPossessed = false;
-		StateMachine?.Reset();
+		JobStateMachine?.Reset();
 		// calculate path when dropped
 		PathfindWorkstation();
 
