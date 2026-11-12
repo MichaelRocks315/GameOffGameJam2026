@@ -89,7 +89,6 @@ public partial class Job : Node2D
 
 		public override void Update(double delta) { }
 
-
 		public override void Exit() { }
 
 		public override bool IsComplete => Character.NavigationPath.Count == 0;

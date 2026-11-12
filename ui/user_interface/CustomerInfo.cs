@@ -15,10 +15,5 @@ public partial class CustomerInfo : CheckButton
 		{
 			station.DebugSprite.Visible = toggled;
 		}
-
-		foreach (CustomerSpawn spawn in Global.Instance.Main.CustomerManager.Spawns)
-		{
-			spawn.DebugSprite.Visible = toggled;
-		}
 	}
 }

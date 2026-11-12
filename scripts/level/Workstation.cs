@@ -20,6 +20,7 @@ public partial class Workstation : StaticBody2D
 
 	public WorkstationArea WorkstationArea { get; private set; }
 	public Vector2I GridCoordinate { get; private set; }
+	public Node2D Pathfinder { get; private set; }
 	public Job Job { get; private set; }
 
 	protected TextureProgressBar progressBar;
@@ -43,17 +44,18 @@ public partial class Workstation : StaticBody2D
 		base._Ready();
 		AddToGroup(Global.NodeGroup.Workstation.ToString());
 
-		// tile below workstation bc itself is not playable
-		GridCoordinate = GetParent<PlayableLayer>().TileAt(GlobalPosition) + Vector2I.Down;
-
 		Job = GetNode<Job>("%Job");
 		progressBar = GetNode<TextureProgressBar>("TextureProgressBar");
 		WorkstationArea = GetNode<WorkstationArea>("%WorkstationArea");
 		timer = GetNode<Timer>("Timer");
 		fire = GetNode<GpuParticles2D>("FireParticle");
+		Pathfinder = GetNode<Node2D>("%Pathfinder");
 
 		timer.Timeout += OnTimerTimeout;
 		timer.Start();
+
+		// figure out how to get this stuff better
+		GridCoordinate = Global.Instance.Main.PlayableLayer.TileAt(Pathfinder.GlobalPosition);
 	}
 
 	public override void _PhysicsProcess(double delta)

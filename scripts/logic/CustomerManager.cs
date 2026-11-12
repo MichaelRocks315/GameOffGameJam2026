@@ -4,15 +4,15 @@ using Godot;
 
 public partial class CustomerManager : Node
 {
-    public List<CustomerSpawn> Spawns { get; private set; }
+    public List<Spawn> Spawns { get; private set; }
     public List<CustomerStation> Stations { get; private set; }
 
     private PackedScene playableScene = GD.Load<PackedScene>("res://scripts/npc/playable.tscn");
 
     public override void _Ready()
     {
-        // register spawnpoints and station
-        Spawns = Global.FindAllOfType<CustomerSpawn>(this);
+        // register
+        Spawns = Global.FindAllOfType<Spawn>(this);
         Stations = Global.FindAllOfType<CustomerStation>(this);
     }
 

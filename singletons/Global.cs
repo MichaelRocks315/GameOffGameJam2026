@@ -24,7 +24,7 @@ public partial class Global : Node
 		Playable,
 		Workstation,
 		CustomerStation,
-		CustomerSpawn,
+		Spawn,
 	}
 
 	public static readonly Vector2I TILE_SIZE = new(16, 16);

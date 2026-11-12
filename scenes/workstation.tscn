@@ -102,4 +102,7 @@ unique_name_in_owner = true
 [node name="Path" parent="Job" index="0" unique_id=578692772]
 curve = SubResource("Curve2D_hs6r8")
 
+[node name="Pathfinder" type="Node2D" parent="." unique_id=379674269]
+unique_name_in_owner = true
+
 [editable path="Job"]

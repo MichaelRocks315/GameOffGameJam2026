@@ -43,7 +43,6 @@ public partial class Playable : CharacterBody2D
 	public StateMachine<CustomerState> CustomerStateMachine { get; private set; }
 	public bool OrderServed { get; set; }
 
-
 	// nodes
 	public AnimatedSprite2D Sprite;
 	public CollisionShape2D Hitbox { get; private set; }
@@ -120,18 +119,15 @@ public partial class Playable : CharacterBody2D
 		}
 
 		// visuals
-		if (IsPossessed)
+		if (Velocity.X > 0.5 || Velocity.X < -0.5 || Velocity.Y > 0.5 || Velocity.Y < -0.5)
 		{
-			if (Velocity.X > 0.5 || Velocity.X < -0.5 || Velocity.Y > 0.5 || Velocity.Y < -0.5)
-			{
-				Sprite.Animation = "walk";
-				Sprite.Play();
-			}
-			else
-			{
-				Sprite.Animation = "idle";
-				Sprite.Play();
-			}
+			Sprite.Animation = "walk";
+			Sprite.Play();
+		}
+		else
+		{
+			Sprite.Animation = "idle";
+			Sprite.Play();
 		}
 		Global.UpdateSpriteOnVelocity(Sprite, this.Velocity, Speed);
 	}

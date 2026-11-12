@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cm735s7xu2q38"]
 
-[ext_resource type="Script" uid="uid://c3omkud58r673" path="res://scripts/npc/CustomerSpawn.cs" id="1_lludd"]
+[ext_resource type="Script" uid="uid://dji2i6igrn01m" path="res://scripts/npc/Spawn.cs" id="1_scl2i"]
 [ext_resource type="Texture2D" uid="uid://bwpwd3xc43oxg" path="res://icon.svg" id="2_scl2i"]
 
-[node name="CustomerSpawn" type="Node2D" unique_id=257847129]
-script = ExtResource("1_lludd")
+[node name="Spawn" type="Node2D" unique_id=257847129]
+script = ExtResource("1_scl2i")
 
 [node name="DebugSprite" type="Sprite2D" parent="." unique_id=1730561250]
 unique_name_in_owner = true
