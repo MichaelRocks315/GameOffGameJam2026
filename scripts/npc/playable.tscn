@@ -3,7 +3,10 @@
 [ext_resource type="Script" uid="uid://ci35oknlfbvrh" path="res://scripts/npc/Playable.cs" id="1_3rdpw"]
 [ext_resource type="Texture2D" uid="uid://c0pq7jdgksrvl" path="res://assets/sprites/Goblin.png" id="2_rg0n6"]
 [ext_resource type="PackedScene" uid="uid://bu1365aljt3ax" path="res://scripts/possession_area.tscn" id="3_rg0n6"]
-[ext_resource type="Texture2D" uid="uid://cr04fakdih5o" path="res://assets/sprites/Icons.png" id="4_umxw7"]
+[ext_resource type="Script" uid="uid://cavb1pi3o7fq2" path="res://scripts/npc/IndicatorManager.cs" id="4_f44bn"]
+[ext_resource type="Texture2D" uid="uid://dka506tr7vka3" path="res://resources/possession.tres" id="5_f44bn"]
+[ext_resource type="Texture2D" uid="uid://dikhnighayrpo" path="res://resources/question.tres" id="6_3x6vf"]
+[ext_resource type="Texture2D" uid="uid://rfhyehh1dxdn" path="res://resources/eating.tres" id="7_1pvk0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rg0n6"]
 atlas = ExtResource("2_rg0n6")
@@ -49,13 +52,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3rdpw"]
 size = Vector2(11, 29)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_umxw7"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_1pvk0"]
 resource_local_to_scene = true
 radius = 50.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qq81q"]
-atlas = ExtResource("4_umxw7")
-region = Rect2(0, 0, 5, 5)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rg0n6"]
 radius = 23.194826
@@ -80,38 +79,7 @@ debug_color = Color(1, 1, 1, 0.54901963)
 unique_name_in_owner = true
 
 [node name="CollisionShape2D" parent="PossessionArea" index="0" unique_id=372965249]
-shape = SubResource("CircleShape2D_umxw7")
-
-[node name="PossessionIndicator" type="Control" parent="." unique_id=468580061]
-unique_name_in_owner = true
-layout_mode = 3
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -20.0
-offset_top = -40.0
-offset_right = 20.0
-grow_horizontal = 2
-grow_vertical = 0
-
-[node name="TextureRect" type="TextureRect" parent="PossessionIndicator" unique_id=1978338078]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -2.0
-offset_top = -6.0
-offset_right = 12.0
-offset_bottom = 7.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = SubResource("AtlasTexture_qq81q")
-stretch_mode = 2
+shape = SubResource("CircleShape2D_1pvk0")
 
 [node name="WorkArea" type="Area2D" parent="." unique_id=2074416574]
 unique_name_in_owner = true
@@ -119,5 +87,22 @@ unique_name_in_owner = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorkArea" unique_id=760585565]
 shape = SubResource("CircleShape2D_rg0n6")
 debug_color = Color(0.9570413, 0, 0.5277359, 0.41960785)
+
+[node name="IndicatorManager" type="Node2D" parent="." unique_id=121756664]
+unique_name_in_owner = true
+position = Vector2(0, -19)
+script = ExtResource("4_f44bn")
+
+[node name="PossessionIndicator" type="Sprite2D" parent="IndicatorManager" unique_id=393493959]
+unique_name_in_owner = true
+texture = ExtResource("5_f44bn")
+
+[node name="QuestionIndicator" type="Sprite2D" parent="IndicatorManager" unique_id=625665133]
+unique_name_in_owner = true
+texture = ExtResource("6_3x6vf")
+
+[node name="EatingIndicator" type="Sprite2D" parent="IndicatorManager" unique_id=794660955]
+unique_name_in_owner = true
+texture = ExtResource("7_1pvk0")
 
 [editable path="PossessionArea"]

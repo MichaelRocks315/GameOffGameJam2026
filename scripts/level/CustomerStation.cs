@@ -4,10 +4,6 @@ using Godot;
 
 public partial class CustomerStation : StaticBody2D
 {
-	[ExportGroup("Customers")]
-	[Export]
-	public virtual int MaxCustomers { get; private set; } = 1;
-
 	public Vector2I GridCoordinate { get; private set; }
 	public readonly List<Playable> currentCustomers = [];
 
@@ -16,6 +12,7 @@ public partial class CustomerStation : StaticBody2D
 	public CustomerstationArea CSArea { get; private set; }
 	public Node2D Pathfinder { get; private set; }
 	public CustomerAI Ai { get; private set; }
+	public SeatsManager SeatsManager { get; private set; }
 
 
 	// Called when the node enters the scene tree for the first time.
@@ -28,6 +25,7 @@ public partial class CustomerStation : StaticBody2D
 		CSArea = GetNode<CustomerstationArea>("%CustomerstationArea");
 		Pathfinder = GetNode<Node2D>("%Pathfinder");
 		Ai = GetNode<CustomerAI>("%CustomerAI");
+		SeatsManager = GetNode<SeatsManager>("%SeatsManager");
 
 		// figure out how to get this stuff better
 		GridCoordinate = Global.Instance.Main.PlayableLayer.TileAt(Pathfinder.GlobalPosition);
@@ -40,14 +38,23 @@ public partial class CustomerStation : StaticBody2D
 
 	public void AddCustomer(Playable character)
 	{
-		if (currentCustomers.Count < MaxCustomers)
+		if (!IsFull())
 		{
+			character.CustomerStation?.RemoveCustomer(character);
+
 			currentCustomers.Add(character);
+
+			character.CustomerStation = this;
+			character.GetCustomerAI(Ai);
 		}
 	}
 
-	public void RemoveCustomer()
+	public void RemoveCustomer(Playable character)
 	{
-
+		currentCustomers.Remove(character);
+		character.QuitCustomerAI();
 	}
+
+	public bool IsEmpty() => currentCustomers.Count == 0;
+	public bool IsFull() => currentCustomers.Count >= SeatsManager.Seats.Count;
 }

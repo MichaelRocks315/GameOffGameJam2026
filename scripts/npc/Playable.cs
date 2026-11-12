@@ -33,6 +33,7 @@ public partial class Playable : CharacterBody2D
 	public int Health { get; private set; } = 100;
 
 	// internal data
+	public bool UpdateVisuals { get; set; } = true;
 	public bool IsPossessed { get; set; } = false;
 
 	// objects
@@ -46,9 +47,10 @@ public partial class Playable : CharacterBody2D
 	// nodes
 	public AnimatedSprite2D Sprite;
 	public CollisionShape2D Hitbox { get; private set; }
-	public Control PossessionIndicator { get; private set; }
 	public PossessionArea PossessionArea { get; private set; }
 	public Area2D WorkArea { get; private set; }
+	public IndicatorManager IndicatorManager { get; private set; }
+
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -58,8 +60,8 @@ public partial class Playable : CharacterBody2D
 
 		Sprite = GetNode<AnimatedSprite2D>("%AnimatedSprite2D");
 		Hitbox = GetNode<CollisionShape2D>("%Hitbox");
-		PossessionIndicator = GetNode<Control>("%PossessionIndicator");
-		PossessionIndicator.Visible = false;
+		IndicatorManager = GetNode<IndicatorManager>("%IndicatorManager");
+		IndicatorManager.Reset();
 		PossessionArea = GetNode<PossessionArea>("%PossessionArea");
 		PossessionArea.AreaEntered += OnAreaEntered;
 		PossessionArea.AreaExited += OnAreaExited;
@@ -119,17 +121,20 @@ public partial class Playable : CharacterBody2D
 		}
 
 		// visuals
-		if (Velocity.X > 0.5 || Velocity.X < -0.5 || Velocity.Y > 0.5 || Velocity.Y < -0.5)
+		if (UpdateVisuals)
 		{
-			Sprite.Animation = "walk";
-			Sprite.Play();
+			if (Velocity.X > 0.5 || Velocity.X < -0.5 || Velocity.Y > 0.5 || Velocity.Y < -0.5)
+			{
+				Sprite.Animation = "walk";
+				Sprite.Play();
+			}
+			else
+			{
+				Sprite.Animation = "idle";
+				Sprite.Play();
+			}
+			Global.UpdateSpriteOnVelocity(Sprite, this.Velocity, Speed);
 		}
-		else
-		{
-			Sprite.Animation = "idle";
-			Sprite.Play();
-		}
-		Global.UpdateSpriteOnVelocity(Sprite, this.Velocity, Speed);
 	}
 
 	private void OnAreaEntered(Area2D area)
@@ -207,7 +212,7 @@ public partial class Playable : CharacterBody2D
 		JobStateMachine?.Reset();
 
 		// visuals
-		PossessionIndicator.Visible = true;
+		IndicatorManager.MakeVisible(IndicatorManager.PossessionIndicator);
 	}
 
 	public void UnPossessMe()
@@ -221,7 +226,7 @@ public partial class Playable : CharacterBody2D
 		// possibly prevent work progress until they return into station hitbox
 
 		// visuals
-		PossessionIndicator.Visible = false;
+		IndicatorManager.Reset();
 	}
 
 	public void Heal(int amount)

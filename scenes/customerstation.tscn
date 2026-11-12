@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://264wb1jqp6sr" path="res://scripts/level/CustomerStation.cs" id="1_4hv1h"]
 [ext_resource type="Script" uid="uid://cis8t1axj5avp" path="res://scripts/level/CustomerstationArea.cs" id="3_4hv1h"]
 [ext_resource type="Script" uid="uid://prbts40oo3ae" path="res://scripts/npc/CustomerAI.cs" id="4_syoav"]
+[ext_resource type="Script" uid="uid://crnhaijmb6y7n" path="res://scripts/level/SeatsManager.cs" id="5_m5x7r"]
+[ext_resource type="Texture2D" uid="uid://bwpwd3xc43oxg" path="res://icon.svg" id="6_4jjvr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cyvy0"]
 size = Vector2(110, 113)
@@ -37,3 +39,12 @@ unique_name_in_owner = true
 [node name="CustomerAI" type="Node2D" parent="." unique_id=2028262870]
 unique_name_in_owner = true
 script = ExtResource("4_syoav")
+
+[node name="SeatsManager" type="Node2D" parent="." unique_id=412180398]
+unique_name_in_owner = true
+script = ExtResource("5_m5x7r")
+
+[node name="Sprite2D" type="Sprite2D" parent="SeatsManager" unique_id=1204457845]
+position = Vector2(159, -1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("6_4jjvr")

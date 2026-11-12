@@ -14,6 +14,10 @@ public partial class CustomerInfo : CheckButton
 		foreach (CustomerStation station in Global.Instance.Main.CustomerManager.Stations)
 		{
 			station.DebugSprite.Visible = toggled;
+			foreach (var seat in station.SeatsManager.Seats)
+			{
+				seat.node.Visible = toggled;
+			}
 		}
 	}
 }

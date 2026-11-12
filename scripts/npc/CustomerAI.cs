@@ -13,6 +13,7 @@ public partial class CustomerAI : Node2D
 {
 	[Export]
 	public double OrderDuration { get; private set; } = 3.0;
+	public double EatDuration { get; private set; } = 5.0;
 	[Export]
 	public bool Direction { get; private set; } = false;
 
@@ -22,15 +23,34 @@ public partial class CustomerAI : Node2D
 
 	public StateMachine<CustomerState> Init(Playable character)
 	{
+		var enterRestaurant = new EnterRestaurant(character);
 		var goToStation = new GoToStation(character);
 		var orderAtStation = new OrderAtStation(character, OrderDuration);
 		var waitForOrder = new WaitForOrder(character);
+		var eatingFood = new EatingFood(character, EatDuration);
 
+		enterRestaurant.Next = orderAtStation;
 		goToStation.Next = orderAtStation;
 		orderAtStation.Next = waitForOrder;
-		waitForOrder.Next = goToStation;
+		waitForOrder.Next = eatingFood;
+		eatingFood.Next = orderAtStation;
 
-		return new StateMachine<CustomerState>(goToStation);
+		return new StateMachine<CustomerState>(enterRestaurant);
+	}
+
+	public class EnterRestaurant(Playable character) : CustomerState(character)
+	{
+		public override void Enter() => Character.PathfindCustomerStation();
+
+		public override void Update(double delta) { }
+
+		public override void Exit()
+		{
+			// sit down
+			Character.CustomerStation.SeatsManager.AddToSeat(Character);
+		}
+
+		public override bool IsComplete => Character.NavigationPath.Count == 0;
 	}
 
 	public class GoToStation(Playable character) : CustomerState(character)
@@ -49,12 +69,15 @@ public partial class CustomerAI : Node2D
 		{
 			// logic
 			timer = 0;
+			Character.IndicatorManager.MakeVisible(Character.IndicatorManager.QuestionIndicator);
 		}
+		// can fill visuals based on progress
 		public override void Update(double delta) => timer += delta;
 
 		public override void Exit()
 		{
 			Character.OrderServed = false;
+			Character.IndicatorManager.Reset();
 		}
 
 		public override bool IsComplete => timer >= duration;
@@ -68,5 +91,25 @@ public partial class CustomerAI : Node2D
 		{
 			Character.OrderServed = false;
 		}
+	}
+
+	public class EatingFood(Playable character, double duration) : CustomerState(character)
+	{
+		private double timer;
+		public override void Enter()
+		{
+			// logic
+			timer = 0;
+			Character.IndicatorManager.MakeVisible(Character.IndicatorManager.EatingIndicator);
+		}
+		// can fill visuals based on progress
+		public override void Update(double delta) => timer += delta;
+
+		public override void Exit()
+		{
+			Character.IndicatorManager.Reset();
+		}
+
+		public override bool IsComplete => timer >= duration;
 	}
 }

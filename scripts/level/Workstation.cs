@@ -148,5 +148,5 @@ public partial class Workstation : StaticBody2D
 	}
 
 	public bool IsEmpty() => currentWorkers.Count == 0;
-	public bool IsFull() => currentWorkers.Count == MaxWorkers;
+	public bool IsFull() => currentWorkers.Count >= MaxWorkers;
 }
