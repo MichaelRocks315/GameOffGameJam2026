@@ -1,9 +1,15 @@
 using System;
+using System.Collections.Generic;
 using Godot;
 
 public partial class CustomerStation : StaticBody2D
 {
+	[ExportGroup("Customers")]
+	[Export]
+	public virtual int MaxCustomers { get; private set; } = 1;
+
 	public Vector2I GridCoordinate { get; private set; }
+	public readonly List<Playable> currentCustomers = [];
 
 	// nodes
 	public Sprite2D DebugSprite { get; private set; }
@@ -30,5 +36,18 @@ public partial class CustomerStation : StaticBody2D
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+	}
+
+	public void AddCustomer(Playable character)
+	{
+		if (currentCustomers.Count < MaxCustomers)
+		{
+			currentCustomers.Add(character);
+		}
+	}
+
+	public void RemoveCustomer()
+	{
+
 	}
 }

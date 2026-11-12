@@ -14,7 +14,6 @@ public partial class EmployeeManager : Node
     {
         // register
         Spawns = Global.FindAllOfType<Spawn>(this);
-        GD.Print(Spawns.Count);
         Stations = Global.FindAllOfType<Workstation>(this);
     }
 
@@ -29,5 +28,7 @@ public partial class EmployeeManager : Node
         Workstation station = Stations[0];
         character.Workstation = station;
         character.GetJob(station.Job);
+
+        Employees.Add(character);
     }
 }
