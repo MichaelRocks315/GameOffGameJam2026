@@ -6,7 +6,7 @@ public partial class EmployeeManager : Node
 {
     public List<Spawn> Spawns { get; private set; }
     public List<Workstation> Stations { get; private set; }
-    public List<Playable> Employees { get; private set; }
+    public List<Playable> Employees { get; private set; } = [];
 
     private PackedScene playableScene = GD.Load<PackedScene>("res://scripts/npc/playable.tscn");
 
@@ -30,5 +30,6 @@ public partial class EmployeeManager : Node
         character.GetJob(station.Job);
 
         Employees.Add(character);
+        station.AddToStation(character);
     }
 }
