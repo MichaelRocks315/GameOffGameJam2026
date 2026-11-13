@@ -5,6 +5,15 @@ using Godot;
 
 public partial class Workstation : StaticBody2D
 {
+	public enum Type
+	{
+		Test,
+		Server,
+	}
+
+	[ExportGroup("Workstation")]
+	[Export]
+	public Type WorkstationType { get; set; } = Type.Test;
 	[ExportGroup("Workers")]
 	[Export]
 	public virtual int MaxWorkers { get; private set; } = 1;
@@ -22,7 +31,6 @@ public partial class Workstation : StaticBody2D
 	public Vector2I GridCoordinate { get; private set; }
 	public Node2D Pathfinder { get; private set; }
 	public Job Job { get; private set; }
-
 	protected TextureProgressBar progressBar;
 	protected Timer timer;
 	protected GpuParticles2D fire;
@@ -120,13 +128,24 @@ public partial class Workstation : StaticBody2D
 		RemoveFromCandidates(character);
 
 		character.Workstation = this;
-		character.GetJob(Job);
+
+		// type specific code goes here
+		switch (WorkstationType)
+		{
+			case Type.Test:
+				character.JobStateMachine = Job.InitTest(character);
+				break;
+			case Type.Server:
+				character.JobStateMachine = Job.Server(character);
+				break;
+		}
 	}
 
 	public void RemoveFromStation(Playable character)
 	{
 		currentWorkers.Remove(character);
-		character.QuitJob();
+		character.JobStateMachine = null;
+		character.NavigationPath.Clear();
 	}
 
 	public void AddToCandidates(Playable character)

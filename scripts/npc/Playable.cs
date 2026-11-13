@@ -40,8 +40,8 @@ public partial class Playable : CharacterBody2D
 	public Workstation Workstation { get; set; }
 	public CustomerStation CustomerStation { get; set; }
 	public Queue<Vector2I> NavigationPath { get; set; } = [];
-	public StateMachine<JobState> JobStateMachine { get; private set; }
-	public StateMachine<CustomerState> CustomerStateMachine { get; private set; }
+	public StateMachine<JobState> JobStateMachine { get; set; }
+	public StateMachine<CustomerState> CustomerStateMachine { get; set; }
 	public bool OrderServed { get; set; }
 
 	// nodes
@@ -181,17 +181,6 @@ public partial class Playable : CharacterBody2D
 		NavigationPath = new Queue<Vector2I>(layer.FindPath(from, to));
 
 		// GD.Print($"{Name}: {from} -> {to} | Path ({NavigationPath.Count}): {string.Join(" -> ", NavigationPath)}");
-	}
-
-	public void GetJob(Job job)
-	{
-		JobStateMachine = job.Init(this);
-	}
-
-	public void QuitJob()
-	{
-		JobStateMachine = null;
-		NavigationPath.Clear();
 	}
 
 	public void GetCustomerAI(CustomerAI ai)

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using game.scripts.logic;
 using Godot;
 
@@ -76,6 +77,7 @@ public partial class CustomerAI : Node2D
 
 		public override void Exit()
 		{
+			Global.Instance.Main.CustomerManager.Orders.Enqueue(Character);
 			Character.OrderServed = false;
 			Character.IndicatorManager.Reset();
 		}

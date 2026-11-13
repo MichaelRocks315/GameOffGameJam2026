@@ -11,7 +11,11 @@ public abstract class JobState(Playable character) : State<JobState>
 public partial class Job : Node2D
 {
 	[Export]
-	public double WorkDuration { get; private set; } = 3.0;
+	public double TestWorkDuration { get; private set; } = 3.0;
+	[Export]
+	public double ServerWorkAtStationDuration { get; private set; } = 5.0;
+	[Export]
+	public double ServerAtTableDuration { get; private set; } = 2.0;
 	[Export]
 	public bool Direction { get; private set; } = false;
 	public Path2D Path { get; private set; }
@@ -21,15 +25,32 @@ public partial class Job : Node2D
 		Path = GetNode<Path2D>("%Path");
 	}
 
-	public StateMachine<JobState> Init(Playable character)
+	public StateMachine<JobState> InitTest(Playable character)
 	{
 		var goToWorkstation = new GoToWorkstation(character);
-		var workAtStation = new WorkAtStation(character, WorkDuration);
+		var workAtStation = new WorkAtStation(character, TestWorkDuration);
 		var walkLine = new WalkLine(character, Path, Direction);
 
 		goToWorkstation.Next = workAtStation;
 		workAtStation.Next = walkLine;
 		walkLine.Next = goToWorkstation;
+
+		return new StateMachine<JobState>(goToWorkstation);
+	}
+
+	public StateMachine<JobState> Server(Playable character)
+	{
+		var context = new ServerContext();
+
+		var goToWorkstation = new GoToWorkstation(character);
+		var workAtStation = new WorkAtStation(character, ServerWorkAtStationDuration);
+		var serveCustomer = new ServeCustomer(character, context);
+		var atTable = new AtTable(character, context, ServerAtTableDuration);
+
+		goToWorkstation.Next = workAtStation;
+		workAtStation.Next = serveCustomer;
+		serveCustomer.Next = atTable;
+		atTable.Next = goToWorkstation;
 
 		return new StateMachine<JobState>(goToWorkstation);
 	}
@@ -92,5 +113,58 @@ public partial class Job : Node2D
 		public override void Exit() { }
 
 		public override bool IsComplete => Character.NavigationPath.Count == 0;
+	}
+
+	public class ServerContext
+	{
+		public Playable Customer { get; set; }
+	}
+
+
+	public class ServeCustomer(Playable character, ServerContext context) : JobState(character)
+	{
+		private bool customerFound = false;
+		public override void Enter() { }
+
+		public override void Update(double delta)
+		{
+			if (!customerFound)
+			{
+				if (Global.Instance.Main.CustomerManager.Orders.Count > 0)
+				{
+					Playable customer = Global.Instance.Main.CustomerManager.Orders.Dequeue(); PlayableLayer PlayableLayer = Global.Instance.Main.PlayableLayer;
+					Vector2I from = PlayableLayer.TileAt(Character.GlobalPosition);
+					Vector2I to = customer.CustomerStation.GridCoordinate;
+
+					Character.NavigationPath = PlayableLayer.FindPath(from, to);
+					context.Customer = customer;
+					customerFound = true;
+				}
+			}
+		}
+
+		public override void Exit()
+		{
+			customerFound = false;
+		}
+
+		public override bool IsComplete => Character.NavigationPath.Count == 0 && customerFound == true;
+	}
+
+	public class AtTable(Playable character, ServerContext context, double duration) : JobState(character)
+	{
+		private double timer;
+		public override void Enter()
+		{
+			// logic
+			timer = 0;
+		}
+		public override void Update(double delta) => timer += delta;
+		public override void Exit()
+		{
+			context.Customer.OrderServed = true;
+			context.Customer = null;
+		}
+		public override bool IsComplete => timer >= duration;
 	}
 }

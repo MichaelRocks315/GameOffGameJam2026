@@ -26,9 +26,6 @@ public partial class EmployeeManager : Node
         character.GlobalPosition = Spawns[0].GlobalPosition;
 
         Workstation station = Stations[0];
-        character.Workstation = station;
-        character.GetJob(station.Job);
-
         Employees.Add(character);
         station.AddToStation(character);
     }

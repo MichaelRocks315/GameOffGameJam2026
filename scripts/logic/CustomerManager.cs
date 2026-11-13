@@ -8,6 +8,7 @@ public partial class CustomerManager : Node
     public List<Spawn> Spawns { get; private set; }
     public List<CustomerStation> Stations { get; private set; }
     public List<Playable> Customers { get; private set; } = [];
+    public Queue<Playable> Orders { get; private set; } = [];
 
     private PackedScene playableScene = GD.Load<PackedScene>("res://scripts/npc/playable.tscn");
 
