@@ -50,7 +50,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3rdpw"]
-size = Vector2(11, 29)
+size = Vector2(11, 3)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1pvk0"]
 resource_local_to_scene = true
@@ -61,28 +61,30 @@ radius = 23.194826
 
 [node name="Playable" type="CharacterBody2D" unique_id=408153760]
 collision_layer = 2
-collision_mask = 0
 script = ExtResource("1_3rdpw")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1064881100]
 unique_name_in_owner = true
+position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_qq81q")
 animation = &"idle"
 
 [node name="Hitbox" type="CollisionShape2D" parent="." unique_id=2008068879]
 unique_name_in_owner = true
-position = Vector2(-0.5, 1.5)
+position = Vector2(-0.5, -1.5)
 shape = SubResource("RectangleShape2D_3rdpw")
 debug_color = Color(1, 1, 1, 0.54901963)
 
 [node name="PossessionArea" parent="." unique_id=90696150 instance=ExtResource("3_rg0n6")]
 unique_name_in_owner = true
+position = Vector2(0, -16)
 
 [node name="CollisionShape2D" parent="PossessionArea" index="0" unique_id=372965249]
 shape = SubResource("CircleShape2D_1pvk0")
 
 [node name="WorkArea" type="Area2D" parent="." unique_id=2074416574]
 unique_name_in_owner = true
+position = Vector2(0, -16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorkArea" unique_id=760585565]
 shape = SubResource("CircleShape2D_rg0n6")
@@ -90,7 +92,7 @@ debug_color = Color(0.9570413, 0, 0.5277359, 0.41960785)
 
 [node name="IndicatorManager" type="Node2D" parent="." unique_id=121756664]
 unique_name_in_owner = true
-position = Vector2(0, -19)
+position = Vector2(0, -35)
 script = ExtResource("4_f44bn")
 
 [node name="PossessionIndicator" type="Sprite2D" parent="IndicatorManager" unique_id=393493959]

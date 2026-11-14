@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dgcy36jybk4ep" path="res://ui/user_interface/EntityColliders.cs" id="4_ktc0j"]
 [ext_resource type="Script" uid="uid://c0iydjds6b5dw" path="res://ui/user_interface/TileColliders.cs" id="5_r806p"]
 [ext_resource type="Script" uid="uid://owtabjvbylcp" path="res://ui/user_interface/NavigationPaths.cs" id="6_250ii"]
+[ext_resource type="Script" uid="uid://dxjosrutu4mk1" path="res://ui/user_interface/LosTrackers.cs" id="6_hcjho"]
 [ext_resource type="Script" uid="uid://uj6b1a867n1l" path="res://ui/user_interface/JobPaths.cs" id="7_pvtp3"]
 [ext_resource type="Script" uid="uid://bwu0ik1jrmgu" path="res://ui/user_interface/SpawnInfo.cs" id="8_ef5p7"]
 [ext_resource type="Script" uid="uid://b0xpsrk4ief0r" path="res://ui/user_interface/EntityInfo.cs" id="8_ejuuu"]
@@ -69,6 +70,11 @@ layout_mode = 2
 text = "TileColliders
 "
 script = ExtResource("5_r806p")
+
+[node name="LOSTrackers" type="CheckButton" parent="Foldable/HBoxContainer/FoldableContainer/VBoxContainer" unique_id=137696730]
+layout_mode = 2
+text = "LOS Trackers"
+script = ExtResource("6_hcjho")
 
 [node name="FoldableContainer3" type="FoldableContainer" parent="Foldable/HBoxContainer" unique_id=922495576]
 layout_mode = 2

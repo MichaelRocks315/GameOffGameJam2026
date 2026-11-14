@@ -46,7 +46,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3rdpw"]
-size = Vector2(16, 26)
+size = Vector2(16, 4)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_so2s4"]
 resource_local_to_scene = true
@@ -59,15 +59,17 @@ script = ExtResource("1_enrq2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1445357767]
 unique_name_in_owner = true
+position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_qq81q")
 animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=912958357]
-position = Vector2(0, 2)
+position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_3rdpw")
 
 [node name="PossessionArea" parent="." unique_id=90696150 instance=ExtResource("3_so2s4")]
 unique_name_in_owner = true
+position = Vector2(0, -16)
 
 [node name="CollisionShape2D" parent="PossessionArea" index="0" unique_id=372965249]
 shape = SubResource("CircleShape2D_so2s4")

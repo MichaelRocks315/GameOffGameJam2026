@@ -14,6 +14,7 @@ public partial class Main : Node2D
 	public bool DrawDebugNavigationPaths { get; set; } = false;
 	public bool DrawDebugJobPaths { get; set; } = false;
 	public bool DrawDebugEntityInfo { get; set; } = false;
+	public bool DrawDebugLOSInfo { get; set; } = false;
 	private bool needs_draw_update = true;
 	private readonly List<Vector2[]> debugNavigationPaths = [];
 	private readonly List<List<Vector2I>> debugJobPaths = [];
@@ -197,6 +198,34 @@ public partial class Main : Node2D
 			}
 			// reset shrink
 			DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+			DrawUpdate();
+		}
+
+		if (DrawDebugLOSInfo)
+		{
+			PhysicsDirectSpaceState2D space = GetWorld2D().DirectSpaceState;
+
+			foreach (Playable character in playables)
+			{
+				if (character.CharacterType != Playable.Type.Enemy) continue;
+
+				PhysicsShapeQueryParameters2D query = new()
+				{
+					Shape = character.Hitbox.Shape,
+					Transform = character.Hitbox.GlobalTransform,
+					Motion = Global.Instance.Player.GlobalPosition - character.GlobalPosition,
+					CollisionMask = 1,
+					Exclude = [character.GetRid()],
+				};
+				Vector2 start = ToLocal(character.Hitbox.GlobalPosition);
+				Vector2 end = start + query.Motion;
+				Vector2 stop = start.Lerp(end, space.CastMotion(query)[0]);
+				Color color = space.CastMotion(query)[0] >= 1f ? Colors.Green : Colors.Red;
+
+				DrawLine(start, stop, color, width: 5f);
+				DrawLine(stop, end, new Color(color, 0.25f), width: 5f);
+				DrawCircle(stop, 3, color);
+			}
 			DrawUpdate();
 		}
 	}

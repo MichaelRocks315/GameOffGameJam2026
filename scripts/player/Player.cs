@@ -13,6 +13,8 @@ public partial class Player : CharacterBody2D
 	public float friction = 2000f;
 
 	public AnimatedSprite2D Sprite { get; private set; }
+	public Vector2I PreviousGridPosition { get; private set; } = Vector2I.Zero;
+	public Vector2I CurrentGridPosition { get; private set; } = Vector2I.Zero;
 
 	// possession
 	public Playable Possessed { get; set; }
@@ -35,16 +37,18 @@ public partial class Player : CharacterBody2D
 		PossessionArea = GetNode<Area2D>("%PossessionArea");
 		PossessionArea.AreaEntered += OnAreaEntered;
 		PossessionArea.AreaExited += OnAreaExited;
-
-
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
+		PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
+		PreviousGridPosition = CurrentGridPosition;
+		CurrentGridPosition = playableLayer.TileAt(GlobalPosition);
+
 		// movement
 		Vector2 input_dir = Input.GetVector(
 			Global.UserControls.MoveDown.ToString(),
-		 	Global.UserControls.MoveRight.ToString(),
+			 Global.UserControls.MoveRight.ToString(),
 			Global.UserControls.MoveUp.ToString(),
 			Global.UserControls.MoveLeft.ToString()
 		);

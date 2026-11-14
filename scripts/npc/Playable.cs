@@ -12,7 +12,6 @@ public partial class Playable : CharacterBody2D
 		Enemy,
 		Customer
 	}
-
 	// data (could convert back Arch ECS)
 	[ExportGroup("Movement")]
 	[Export]
@@ -31,10 +30,15 @@ public partial class Playable : CharacterBody2D
 	public int MaxHealth { get; private set; } = 100;
 	[Export]
 	public int Health { get; private set; } = 100;
+	[ExportGroup("Enemy")]
+	[Export]
+	public double RepathInterval { get; private set; } = 0.3;
 
 	// internal data
 	public bool UpdateVisuals { get; set; } = true;
 	public bool IsPossessed { get; set; } = false;
+	private double repathTimer = 0;
+
 
 	// objects
 	public Workstation Workstation { get; set; }
@@ -103,7 +107,7 @@ public partial class Playable : CharacterBody2D
 		}
 		else if (CharacterType is Type.Enemy)
 		{
-			//UpdateEnemy(delta);
+			UpdateEnemy(delta);
 		}
 
 		// visuals
@@ -130,20 +134,25 @@ public partial class Playable : CharacterBody2D
 
 		if (directTarget is Vector2 target)
 		{
+			Vector2 movingTo = target - GlobalPosition;
 			// move until within range
-			desired = (target - GlobalPosition).LimitLength(Speed);
+			desired = movingTo.Length() > 1 ? movingTo.Normalized() * Speed : Vector2.Zero;
 		}
-		else if (NavigationPath.TryPeek(out Vector2I cell))
+		else
 		{
-			Vector2 to = CellToGlobal(cell) - GlobalPosition;
-			// in pixels (leave like this as opposed to / 60 so it doesn't glitch out)
-			if (to.Length() <= Speed * (float)delta)
+			while (NavigationPath.TryPeek(out Vector2I cell))
 			{
-				NavigationPath.Dequeue();
-			}
-			else
-			{
-				desired = to.Normalized() * Speed;
+				Vector2 to = CellToGlobal(cell) - GlobalPosition;
+				// in pixels (leave like this as opposed to / 60 so it doesn't glitch out)
+				if (to.Length() <= Speed * (float)delta)
+				{
+					NavigationPath.Dequeue();
+				}
+				else
+				{
+					desired = to.Normalized() * Speed;
+				}
+				break;
 			}
 		}
 
@@ -155,6 +164,61 @@ public partial class Playable : CharacterBody2D
 	{
 		PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
 		return playableLayer.ToGlobal(playableLayer.MapToLocal(cell));
+	}
+
+	private void UpdateEnemy(double delta)
+	{
+		repathTimer += delta;
+
+		PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
+		Player player = Global.Instance.Player;
+
+		// if can see player, directly go after them
+		if (LOS(player.GlobalPosition))
+		{
+			NavigationPath.Clear();
+			FollowPath(delta, player.GlobalPosition);
+			return;
+		}
+
+		// recalculate:
+		// - every RepathInterval
+		// - if the player moves
+		// - out of nav
+		if (repathTimer >= RepathInterval || player.CurrentGridPosition != player.PreviousGridPosition || NavigationPath.Count == 0)
+		{
+			repathTimer = 0;
+			NavigationPath = playableLayer.FindPath(playableLayer.TileAt(GlobalPosition), player.CurrentGridPosition);
+
+			// throw away first one
+			if (NavigationPath.Count > 1)
+			{
+				NavigationPath.Dequeue();
+			}
+		}
+
+		FollowPath(delta);
+	}
+
+	private bool LOS(Vector2 position)
+	{
+		var query = new PhysicsShapeQueryParameters2D
+		{
+			Shape = Hitbox.Shape,
+			Transform = Hitbox.GlobalTransform,
+			// toward the position
+			Motion = position - GlobalPosition,
+			CollisionMask = 1,
+			// ignore self hitbox
+			Exclude = [GetRid()],
+		};
+		// result is % traveled before hitting something
+		// enemy ------- wall ------ player
+		//       0    0.50          1
+		// result would be [0.49, 0.50], can go 49% and hits the wall at 50%
+		float[] result = GetWorld2D().DirectSpaceState.CastMotion(query);
+		// only true if can go 100% of the way
+		return result[0] >= 1;
 	}
 
 	private void OnAreaEntered(Area2D area)

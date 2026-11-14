@@ -243,29 +243,29 @@ radius = 240.0
 resource_local_to_scene = true
 radius = 240.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_0ld40"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_dp3eg"]
 resource_local_to_scene = true
 radius = 240.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_jbj1t"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ld40"]
 resource_local_to_scene = true
 atlas = ExtResource("3_sugp2")
 region = Rect2(32, 64, 16, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_muem4"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gqmmt"]
 resource_local_to_scene = true
 size = Vector2(16, 16)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_dp3eg"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_yc10j"]
 resource_local_to_scene = true
 radius = 25.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_0ld40"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_jscy8"]
 resource_local_to_scene = true
 atlas = ExtResource("7_choun")
 region = Rect2(41, 20, 57, 7)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_gqmmt"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_pm3ni"]
 resource_local_to_scene = true
 atlas = ExtResource("7_choun")
 region = Rect2(298, 21, 55, 5)
@@ -277,57 +277,57 @@ _data = {
 }
 point_count = 4
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_yc10j"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6deb"]
 resource_local_to_scene = true
 atlas = ExtResource("3_sugp2")
 region = Rect2(32, 64, 16, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jscy8"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_og1vs"]
 resource_local_to_scene = true
 size = Vector2(16, 16)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_pm3ni"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_2wyq8"]
 resource_local_to_scene = true
 radius = 25.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_y6deb"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_vxglm"]
 resource_local_to_scene = true
 atlas = ExtResource("7_choun")
 region = Rect2(41, 20, 57, 7)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_og1vs"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_2f3dj"]
 resource_local_to_scene = true
 atlas = ExtResource("7_choun")
 region = Rect2(298, 21, 55, 5)
 margin = Rect2(1, 1, 1, 1)
 
-[sub_resource type="Curve2D" id="Curve2D_vxglm"]
+[sub_resource type="Curve2D" id="Curve2D_yq6so"]
 resource_local_to_scene = true
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, -3.325592, 14.762806, 0, 0, 0, 0, 53, 15, 0, 0, 0, 0, 53, 53, 0, 0, 0, 0, -6, 53)
 }
 point_count = 4
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2f3dj"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fv21b"]
 resource_local_to_scene = true
 size = Vector2(16, 16)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_yq6so"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_tel4y"]
 resource_local_to_scene = true
 radius = 25.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_fv21b"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_qkpxi"]
 resource_local_to_scene = true
 atlas = ExtResource("7_choun")
 region = Rect2(41, 20, 57, 7)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_tel4y"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_5q0nq"]
 resource_local_to_scene = true
 atlas = ExtResource("7_choun")
 region = Rect2(298, 21, 55, 5)
 margin = Rect2(1, 1, 1, 1)
 
-[sub_resource type="Curve2D" id="Curve2D_qkpxi"]
+[sub_resource type="Curve2D" id="Curve2D_dgi5k"]
 resource_local_to_scene = true
 
 [node name="Main" type="Node2D" unique_id=917963583]
@@ -425,7 +425,7 @@ position = Vector2(-63.999996, 46.000004)
 scale = Vector2(0.12, 0.12)
 
 [node name="CollisionShape2D" parent="CustomerManager/CustomerStation4/CustomerstationArea" parent_id_path=PackedInt32Array(1540785770, 1082696183) index="0" unique_id=2028900605]
-shape = SubResource("CircleShape2D_0ld40")
+shape = SubResource("CircleShape2D_dp3eg")
 
 [node name="Pathfinder" parent="CustomerManager/CustomerStation4" index="3" unique_id=791627996]
 position = Vector2(0, 192)
@@ -452,17 +452,17 @@ MaxWorkers = 2
 
 [node name="Sprite2D" parent="EmployeeManager/Workstation" index="0" unique_id=23299619]
 visible = false
-texture = SubResource("AtlasTexture_jbj1t")
+texture = SubResource("AtlasTexture_0ld40")
 
 [node name="CollisionShape2D" parent="EmployeeManager/Workstation" index="1" unique_id=512731147]
-shape = SubResource("RectangleShape2D_muem4")
+shape = SubResource("RectangleShape2D_gqmmt")
 
 [node name="CollisionShape2D" parent="EmployeeManager/Workstation/WorkstationArea" parent_id_path=PackedInt32Array(1550235155, 1207198925) index="0" unique_id=1759040104]
-shape = SubResource("CircleShape2D_dp3eg")
+shape = SubResource("CircleShape2D_yc10j")
 
 [node name="TextureProgressBar" parent="EmployeeManager/Workstation" index="5" unique_id=1942851336]
-texture_under = SubResource("AtlasTexture_0ld40")
-texture_progress = SubResource("AtlasTexture_gqmmt")
+texture_under = SubResource("AtlasTexture_jscy8")
+texture_progress = SubResource("AtlasTexture_pm3ni")
 
 [node name="Job" parent="EmployeeManager/Workstation" index="6" unique_id=1046830467]
 visible = false
@@ -479,20 +479,20 @@ position = Vector2(-24, -72)
 
 [node name="Sprite2D" parent="EmployeeManager/Workstation2" index="0" unique_id=23299619]
 visible = false
-texture = SubResource("AtlasTexture_yc10j")
+texture = SubResource("AtlasTexture_y6deb")
 
 [node name="CollisionShape2D" parent="EmployeeManager/Workstation2" index="1" unique_id=512731147]
-shape = SubResource("RectangleShape2D_jscy8")
+shape = SubResource("RectangleShape2D_og1vs")
 
 [node name="CollisionShape2D" parent="EmployeeManager/Workstation2/WorkstationArea" parent_id_path=PackedInt32Array(1045232005, 1207198925) index="0" unique_id=1759040104]
-shape = SubResource("CircleShape2D_pm3ni")
+shape = SubResource("CircleShape2D_2wyq8")
 
 [node name="TextureProgressBar" parent="EmployeeManager/Workstation2" index="5" unique_id=1942851336]
-texture_under = SubResource("AtlasTexture_y6deb")
-texture_progress = SubResource("AtlasTexture_og1vs")
+texture_under = SubResource("AtlasTexture_vxglm")
+texture_progress = SubResource("AtlasTexture_2f3dj")
 
 [node name="Path" parent="EmployeeManager/Workstation2/Job" parent_id_path=PackedInt32Array(1045232005, 1046830467) index="0" unique_id=578692772]
-curve = SubResource("Curve2D_vxglm")
+curve = SubResource("Curve2D_yq6so")
 
 [node name="Pathfinder" parent="EmployeeManager/Workstation2" index="7" unique_id=379674269]
 position = Vector2(0, 15)
@@ -505,20 +505,20 @@ visible = false
 texture = ExtResource("7_85g3d")
 
 [node name="CollisionShape2D" parent="EmployeeManager/Workstation3" index="1" unique_id=512731147]
-shape = SubResource("RectangleShape2D_2f3dj")
+shape = SubResource("RectangleShape2D_fv21b")
 
 [node name="CollisionShape2D" parent="EmployeeManager/Workstation3/WorkstationArea" parent_id_path=PackedInt32Array(936897147, 1207198925) index="0" unique_id=1759040104]
-shape = SubResource("CircleShape2D_yq6so")
+shape = SubResource("CircleShape2D_tel4y")
 
 [node name="TextureProgressBar" parent="EmployeeManager/Workstation3" index="5" unique_id=1942851336]
-texture_under = SubResource("AtlasTexture_fv21b")
-texture_progress = SubResource("AtlasTexture_tel4y")
+texture_under = SubResource("AtlasTexture_qkpxi")
+texture_progress = SubResource("AtlasTexture_5q0nq")
 
 [node name="Job" parent="EmployeeManager/Workstation3" index="6" unique_id=1046830467]
 rotation = -0.00063357275
 
 [node name="Path" parent="EmployeeManager/Workstation3/Job" index="0" unique_id=578692772]
-curve = SubResource("Curve2D_qkpxi")
+curve = SubResource("Curve2D_dgi5k")
 
 [node name="Pathfinder" parent="EmployeeManager/Workstation3" index="7" unique_id=379674269]
 position = Vector2(19, 0)
@@ -528,10 +528,10 @@ position = Vector2(-223, 28)
 
 [node name="Playable4" parent="EmployeeManager" unique_id=1767569943 instance=ExtResource("5_tbgi4")]
 position = Vector2(185, 83)
-CharacterType = 1
 
 [node name="Playable3" parent="EmployeeManager" unique_id=501423951 instance=ExtResource("5_tbgi4")]
 position = Vector2(100, 118)
+CharacterType = 1
 
 [node name="Spawn" parent="EmployeeManager" unique_id=1431565230 instance=ExtResource("17_muem4")]
 position = Vector2(-224, 106)

@@ -6,6 +6,7 @@ public partial class PlayableLayer : TileMapLayer
 {
 	public AStarGrid2D AStar { get; private set; }
 	private PackedScene workstation_scene = GD.Load<PackedScene>("res://scenes/workstation.tscn");
+	private static readonly Vector2I[] directions = [new(0, 1), new(1, 0), new(-1, 0), new(0, -1), new(1, 1), new(1, -1), new(-1, 1), new(-1, -1)];
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -30,6 +31,16 @@ public partial class PlayableLayer : TileMapLayer
 				if (!IsPlayable(cell))
 				{
 					AStar.SetPointSolid(cell);
+				}
+
+				// cells closer to wall are weighted more
+				foreach (Vector2I dir in new[] { Vector2I.Up, Vector2I.Down, Vector2I.Left, Vector2I.Right })
+				{
+					if (!AStar.IsInBoundsv(cell + dir) || AStar.IsPointSolid(cell + dir))
+					{
+						AStar.SetPointWeightScale(cell, 1f);
+						break;
+					}
 				}
 			}
 		}
