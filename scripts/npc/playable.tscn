@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dka506tr7vka3" path="res://resources/possession.tres" id="5_f44bn"]
 [ext_resource type="Texture2D" uid="uid://dikhnighayrpo" path="res://resources/question.tres" id="6_3x6vf"]
 [ext_resource type="Texture2D" uid="uid://rfhyehh1dxdn" path="res://resources/eating.tres" id="7_1pvk0"]
+[ext_resource type="Script" uid="uid://dea30go0u65so" path="res://scripts/npc/Hitbox.cs" id="8_spgf0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rg0n6"]
 atlas = ExtResource("2_rg0n6")
@@ -50,6 +51,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3rdpw"]
+resource_local_to_scene = true
 size = Vector2(11, 3)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1pvk0"]
@@ -58,6 +60,9 @@ radius = 50.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rg0n6"]
 radius = 23.194826
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spgf0"]
+size = Vector2(20, 29)
 
 [node name="Playable" type="CharacterBody2D" unique_id=408153760]
 collision_layer = 2
@@ -69,7 +74,7 @@ position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_qq81q")
 animation = &"idle"
 
-[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=2008068879]
+[node name="CollisionHitbox" type="CollisionShape2D" parent="." unique_id=2008068879]
 unique_name_in_owner = true
 position = Vector2(-0.5, -1.5)
 shape = SubResource("RectangleShape2D_3rdpw")
@@ -106,5 +111,15 @@ texture = ExtResource("6_3x6vf")
 [node name="EatingIndicator" type="Sprite2D" parent="IndicatorManager" unique_id=794660955]
 unique_name_in_owner = true
 texture = ExtResource("7_1pvk0")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1372735255]
+unique_name_in_owner = true
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("8_spgf0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=950429120]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_spgf0")
 
 [editable path="PossessionArea"]

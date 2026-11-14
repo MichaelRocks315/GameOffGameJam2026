@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b7lsnqt5o1iec"]
+
+[ext_resource type="Script" uid="uid://bquju1bpxvqne" path="res://scripts/AttackBox.cs" id="1_dlx6h"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aftak"]
+radius = 15.033297
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dlx6h"]
+size = Vector2(15, 30)
+
+[node name="AttackBox" type="Area2D" unique_id=1624880024]
+collision_layer = 0
+collision_mask = 64
+script = ExtResource("1_dlx6h")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=851133245]
+unique_name_in_owner = true
+shape = SubResource("CircleShape2D_aftak")
+
+[node name="Extra" type="CollisionShape2D" parent="." unique_id=409096931]
+position = Vector2(-7.5, 0)
+shape = SubResource("RectangleShape2D_dlx6h")

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c4gkclbnbo1fc" path="res://scripts/player/Player.cs" id="1_enrq2"]
 [ext_resource type="Texture2D" uid="uid://bc1isybb44gj5" path="res://assets/sprites/Ghost.png" id="2_so2s4"]
 [ext_resource type="PackedScene" uid="uid://bu1365aljt3ax" path="res://scripts/possession_area.tscn" id="3_so2s4"]
+[ext_resource type="PackedScene" uid="uid://b7lsnqt5o1iec" path="res://scripts/attack_box.tscn" id="4_kai5h"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kai5h"]
 atlas = ExtResource("2_so2s4")
@@ -48,7 +49,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3rdpw"]
 size = Vector2(16, 4)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_so2s4"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_kai5h"]
 resource_local_to_scene = true
 radius = 20.0
 
@@ -72,6 +73,10 @@ unique_name_in_owner = true
 position = Vector2(0, -16)
 
 [node name="CollisionShape2D" parent="PossessionArea" index="0" unique_id=372965249]
-shape = SubResource("CircleShape2D_so2s4")
+shape = SubResource("CircleShape2D_kai5h")
+
+[node name="AttackBox" parent="." unique_id=1624880024 instance=ExtResource("4_kai5h")]
+unique_name_in_owner = true
+position = Vector2(0, -16)
 
 [editable path="PossessionArea"]

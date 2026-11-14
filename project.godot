@@ -70,6 +70,7 @@ Attack={
 
 2d_physics/layer_1="Map"
 2d_physics/layer_2="NPC"
+2d_physics/layer_7="Hitbox"
 2d_physics/layer_8="Player"
 
 [physics]

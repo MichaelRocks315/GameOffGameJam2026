@@ -21,6 +21,10 @@ public partial class Player : CharacterBody2D
 	public Area2D PossessionArea { get; private set; }
 	private readonly List<Playable> possesionCandidates = [];
 
+	public AttackBox AttackBox { get; private set; }
+	private Vector2 attackOriginalPos;
+	private float attackRadius;
+
 	public override void _EnterTree()
 	{
 		base._EnterTree();
@@ -37,6 +41,13 @@ public partial class Player : CharacterBody2D
 		PossessionArea = GetNode<Area2D>("%PossessionArea");
 		PossessionArea.AreaEntered += OnAreaEntered;
 		PossessionArea.AreaExited += OnAreaExited;
+
+		AttackBox = GetNode<AttackBox>("%AttackBox");
+		attackOriginalPos = AttackBox.Position;
+		if (AttackBox.Circle.Shape is CircleShape2D circle)
+		{
+			attackRadius = circle.Radius;
+		}
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -55,7 +66,14 @@ public partial class Player : CharacterBody2D
 
 		if (input_dir != Vector2.Zero)
 		{
+			// logic
 			this.Velocity = this.Velocity.MoveToward(input_dir * speed, acceleration * (float)delta);
+			// move attack hitbox
+			float attackGap = 3;
+			AttackBox.Position = attackOriginalPos + input_dir.Normalized() * (attackGap + attackRadius);
+			AttackBox.Rotation = input_dir.Angle();
+
+			// visuals
 			Sprite.Animation = "walk";
 			Sprite.Play();
 		}
@@ -98,6 +116,17 @@ public partial class Player : CharacterBody2D
 			if (Input.IsActionJustPressed(Global.UserControls.Attack.ToString()))
 			{
 				GD.Print("Attack");
+				foreach (Area2D area in AttackBox.GetOverlappingAreas())
+				{
+					GD.Print(area.Name);
+					if (area is Hitbox box && box.Owner is Playable character)
+					{
+						if (character != Possessed && character.CharacterType != Playable.Type.Employee && character.CharacterType != Playable.Type.Customer)
+						{
+							character.Damage(1);
+						}
+					}
+				}
 			}
 
 			// controls for specific possessed goes here

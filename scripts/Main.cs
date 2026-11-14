@@ -211,13 +211,13 @@ public partial class Main : Node2D
 
 				PhysicsShapeQueryParameters2D query = new()
 				{
-					Shape = character.Hitbox.Shape,
-					Transform = character.Hitbox.GlobalTransform,
+					Shape = character.CollisionHitbox.Shape,
+					Transform = character.CollisionHitbox.GlobalTransform,
 					Motion = Global.Instance.Player.GlobalPosition - character.GlobalPosition,
 					CollisionMask = 1,
 					Exclude = [character.GetRid()],
 				};
-				Vector2 start = ToLocal(character.Hitbox.GlobalPosition);
+				Vector2 start = ToLocal(character.CollisionHitbox.GlobalPosition);
 				Vector2 end = start + query.Motion;
 				Vector2 stop = start.Lerp(end, space.CastMotion(query)[0]);
 				Color color = space.CastMotion(query)[0] >= 1f ? Colors.Green : Colors.Red;

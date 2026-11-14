@@ -50,10 +50,11 @@ public partial class Playable : CharacterBody2D
 
 	// nodes
 	public AnimatedSprite2D Sprite;
-	public CollisionShape2D Hitbox { get; private set; }
+	public CollisionShape2D CollisionHitbox { get; private set; }
 	public PossessionArea PossessionArea { get; private set; }
 	public Area2D WorkArea { get; private set; }
 	public IndicatorManager IndicatorManager { get; private set; }
+	public Area2D Hitbox { get; private set; }
 
 
 	// Called when the node enters the scene tree for the first time.
@@ -63,13 +64,14 @@ public partial class Playable : CharacterBody2D
 		AddToGroup(Global.NodeGroup.Playable.ToString());
 
 		Sprite = GetNode<AnimatedSprite2D>("%AnimatedSprite2D");
-		Hitbox = GetNode<CollisionShape2D>("%Hitbox");
+		CollisionHitbox = GetNode<CollisionShape2D>("%CollisionHitbox");
 		IndicatorManager = GetNode<IndicatorManager>("%IndicatorManager");
 		IndicatorManager.Reset();
 		PossessionArea = GetNode<PossessionArea>("%PossessionArea");
 		PossessionArea.AreaEntered += OnAreaEntered;
 		PossessionArea.AreaExited += OnAreaExited;
 		WorkArea = GetNode<Area2D>("%WorkArea");
+		Hitbox = GetNode<Area2D>("%Hitbox");
 
 		// type specific code goes here
 		switch (CharacterType)
@@ -204,8 +206,8 @@ public partial class Playable : CharacterBody2D
 	{
 		var query = new PhysicsShapeQueryParameters2D
 		{
-			Shape = Hitbox.Shape,
-			Transform = Hitbox.GlobalTransform,
+			Shape = CollisionHitbox.Shape,
+			Transform = CollisionHitbox.GlobalTransform,
 			// toward the position
 			Motion = position - GlobalPosition,
 			CollisionMask = 1,
