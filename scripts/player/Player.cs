@@ -99,7 +99,7 @@ public partial class Player : CharacterBody2D
 			// controls for specific possessed goes here
 			switch (Possessed.CharacterType)
 			{
-				case (Playable.Type.Goblin):
+				case (Playable.Type.Employee):
 					break;
 			}
 		}

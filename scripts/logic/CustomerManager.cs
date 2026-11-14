@@ -44,7 +44,7 @@ public partial class CustomerManager : Node
         character.GlobalPosition = Spawns[0].GlobalPosition;
 
         // register
-        Customers.Add(character);
         AddChild(character);
+        Customers.Add(character);
     }
 }

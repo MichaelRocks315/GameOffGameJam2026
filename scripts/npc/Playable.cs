@@ -8,8 +8,8 @@ public partial class Playable : CharacterBody2D
 {
 	public enum Type
 	{
-		Goblin,
-		Guh,
+		Employee,
+		Enemy,
 		Customer
 	}
 
@@ -21,7 +21,7 @@ public partial class Playable : CharacterBody2D
 	public float Acceleration { get; private set; } = 1000f;
 	[ExportGroup("Character")]
 	[Export]
-	public Type CharacterType { get; set; } = Type.Goblin;
+	public Type CharacterType { get; set; } = Type.Employee;
 	[Export]
 	public bool Possessable { get; set; } = true;
 	[Export]
@@ -70,12 +70,12 @@ public partial class Playable : CharacterBody2D
 		// type specific code goes here
 		switch (CharacterType)
 		{
-			case Type.Goblin:
+			case Type.Employee:
 				Workable = true;
 				Possessable = true;
 				MaxHealth = 20;
 				break;
-			case Type.Guh:
+			case Type.Enemy:
 				Workable = false;
 				Possessable = false;
 				MaxHealth = 10;
@@ -92,32 +92,18 @@ public partial class Playable : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
-		if (!IsPossessed)
+		if (CharacterType is Type.Employee or Type.Customer)
 		{
-			JobStateMachine?.Update(delta);
-			CustomerStateMachine?.Update(delta);
-
-			PlayableLayer PlayableLayer = Global.Instance.Main.PlayableLayer;
-			Vector2 desired = Vector2.Zero;
-
-			while (NavigationPath.TryPeek(out Vector2I cell))
+			if (!IsPossessed)
 			{
-				Vector2 to = PlayableLayer.ToGlobal(PlayableLayer.MapToLocal(cell)) - GlobalPosition;
-
-				// in pixels (leave like this as opposed to / 60 so it doesn't glitch out)
-				if (to.Length() <= Speed * (float)delta)
-				{
-					NavigationPath.Dequeue();
-				}
-				else
-				{
-					desired = to.Normalized() * Speed;
-				}
-				break;
+				JobStateMachine?.Update(delta);
+				CustomerStateMachine?.Update(delta);
+				FollowPath(delta);
 			}
-
-			Velocity = Velocity.MoveToward(desired, Acceleration * (float)delta);
-			MoveAndSlide();
+		}
+		else if (CharacterType is Type.Enemy)
+		{
+			//UpdateEnemy(delta);
 		}
 
 		// visuals
@@ -135,6 +121,40 @@ public partial class Playable : CharacterBody2D
 			}
 			Global.UpdateSpriteOnVelocity(Sprite, this.Velocity, Speed);
 		}
+	}
+
+	private void FollowPath(double delta, Vector2? directTarget = null)
+	{
+		PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
+		Vector2 desired = Vector2.Zero;
+
+		if (directTarget is Vector2 target)
+		{
+			// move until within range
+			desired = (target - GlobalPosition).LimitLength(Speed);
+		}
+		else if (NavigationPath.TryPeek(out Vector2I cell))
+		{
+			Vector2 to = CellToGlobal(cell) - GlobalPosition;
+			// in pixels (leave like this as opposed to / 60 so it doesn't glitch out)
+			if (to.Length() <= Speed * (float)delta)
+			{
+				NavigationPath.Dequeue();
+			}
+			else
+			{
+				desired = to.Normalized() * Speed;
+			}
+		}
+
+		Velocity = Velocity.MoveToward(desired, Acceleration * (float)delta);
+		MoveAndSlide();
+	}
+
+	private static Vector2 CellToGlobal(Vector2I cell)
+	{
+		PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
+		return playableLayer.ToGlobal(playableLayer.MapToLocal(cell));
 	}
 
 	private void OnAreaEntered(Area2D area)

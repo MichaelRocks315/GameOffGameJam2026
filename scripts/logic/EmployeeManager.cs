@@ -20,12 +20,12 @@ public partial class EmployeeManager : Node
     public void SpawnEmployee()
     {
         Playable character = playableScene.Instantiate<Playable>();
-        character.CharacterType = Playable.Type.Goblin;
-        AddChild(character);
-
+        character.CharacterType = Playable.Type.Employee;
         character.GlobalPosition = Spawns[0].GlobalPosition;
 
         Workstation station = Stations[0];
+        // register
+        AddChild(character);
         Employees.Add(character);
         station.AddToStation(character);
     }
