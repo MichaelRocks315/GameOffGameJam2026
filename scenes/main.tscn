@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c18hgaynnsnad" path="res://assets/sprites/TangerineTavernPNG_PetricakeGames.png" id="3_sugp2"]
 [ext_resource type="Texture2D" uid="uid://t3dfgpwih1l0" path="res://assets/sprites/TileMapSmall.png" id="3_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://c7s00kadrobeq" path="res://scripts/player/player.tscn" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://bqd62sopcyytl" path="res://assets/sprites/Restaurant TileMap.png" id="4_ya4ey"]
 [ext_resource type="Script" uid="uid://cblqxyapepirr" path="res://scripts/level/PlayableLayer.cs" id="5_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://by8arto0suxki" path="res://scripts/npc/playable.tscn" id="5_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://d05wsopdrqo4t" path="res://assets/sprites/workstations.png" id="5_tipki"]
@@ -39,6 +40,147 @@ texture = ExtResource("3_tbgi4")
 1:1/0 = 0
 2:1/0 = 0
 3:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eb6dy"]
+texture = ExtResource("4_ya4ey")
+0:0/0 = 0
+0:0/0/custom_data_0 = true
+1:0/0 = 0
+1:0/0/custom_data_0 = true
+2:0/0 = 0
+2:0/0/custom_data_0 = true
+3:0/0 = 0
+3:0/0/custom_data_0 = true
+4:0/0 = 0
+4:0/0/custom_data_0 = true
+6:0/0 = 0
+6:0/0/custom_data_0 = true
+7:0/0 = 0
+7:0/0/custom_data_0 = true
+8:0/0 = 0
+8:0/0/custom_data_0 = true
+9:0/0 = 0
+9:0/0/custom_data_0 = true
+0:1/0 = 0
+0:1/0/custom_data_0 = true
+1:1/0 = 0
+1:1/0/custom_data_0 = true
+2:1/0 = 0
+2:1/0/custom_data_0 = true
+3:1/0 = 0
+3:1/0/custom_data_0 = true
+4:1/0 = 0
+4:1/0/custom_data_0 = true
+6:1/0 = 0
+6:1/0/custom_data_0 = true
+7:1/0 = 0
+7:1/0/custom_data_0 = true
+8:1/0 = 0
+8:1/0/custom_data_0 = true
+9:1/0 = 0
+9:1/0/custom_data_0 = true
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3, -5, 8, -5, 8, 8, -3, 8)
+3:2/0 = 0
+3:2/0/custom_data_0 = true
+4:2/0 = 0
+4:2/0/custom_data_0 = true
+6:2/0 = 0
+6:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5, -6, 8, -6, 8, 8, -5, 8)
+7:2/0 = 0
+7:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(5, -6, -8, -6, -8, 8, 5, 8)
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3, -8, 8, -8, 8, 8, -3, 8)
+3:3/0 = 0
+3:3/0/custom_data_0 = true
+4:3/0 = 0
+4:3/0/custom_data_0 = true
+6:3/0 = 0
+6:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5, -8, 8, -8, 8, 8, -5, 8)
+7:3/0 = 0
+7:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(5, -8, -8, -8, -8, 8, 5, 8)
+9:3/0 = 0
+9:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3, -8, 8, -8, 8, 8, -3, 8)
+1:4/0 = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:4/0 = 0
+2:4/0/custom_data_0 = true
+3:4/0 = 0
+3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 3, -8, 3, 8, -8, 8)
+6:4/0 = 0
+6:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5, -8, 8, -8, 8, 8, -5, 8)
+7:4/0 = 0
+7:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(5, -8, -8, -8, -8, 8, 5, 8)
+9:4/0 = 0
+9:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:5/0 = 0
+2:5/0/custom_data_0 = true
+9:5/0 = 0
+9:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:6/0 = 0
+2:6/0/custom_data_0 = true
+9:6/0 = 0
+9:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:7/0 = 0
+0:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:7/0 = 0
+4:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:7/0 = 0
+5:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:7/0 = 0
+7:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:8/0 = 0
+0:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:8/0 = 0
+4:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:8/0 = 0
+5:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:8/0 = 0
+7:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:9/0 = 0
+0:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:9/0 = 0
+1:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:9/0 = 0
+4:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:9/0 = 0
+5:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:9/0 = 0
+7:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:9/0 = 0
+8:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:9/0 = 0
+9:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 3, -8, 3, 8, -8, 8)
+3:8/0 = 0
+3:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:5/0 = 0
+3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 3, -8, 3, 8, -8, 8)
+3:6/0 = 0
+3:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 3, -8, 3, 8, -8, 8)
+5:2/0 = 0
+5:2/0/custom_data_0 = true
+5:1/0 = 0
+5:1/0/custom_data_0 = true
+5:0/0 = 0
+5:0/0/custom_data_0 = true
+5:3/0 = 0
+5:3/0/custom_data_0 = true
+9:7/0 = 0
+9:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:6/0 = 0
+8:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:6/0 = 0
+7:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:6/0 = 0
+6:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 4, 8, 4, 8, 8, -8, 8)
+5:6/0 = 0
+5:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(4, -8, 4, 8, 8, 8, 8, -8)
+4:6/0 = 0
+4:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(4, 4, 4, 8, 8, 8, 8, 4)
+5:5/0 = 0
+5:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(4, -4, 4, 8, 8, 8, 8, -8, -8, -8, -8, -4)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tbgi4"]
 texture = ExtResource("3_sugp2")
@@ -433,7 +575,7 @@ resource_local_to_scene = true
 size = Vector2(16, 16)
 >>>>>>> Stashed changes
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_muem4"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_a8y0u"]
 resource_local_to_scene = true
 radius = 240.0
 
@@ -441,10 +583,15 @@ radius = 240.0
 resource_local_to_scene = true
 radius = 240.0
 
+<<<<<<< Updated upstream
 [sub_resource type="CircleShape2D" id="CircleShape2D_0ld40"]
+=======
+[sub_resource type="AtlasTexture" id="AtlasTexture_yc10j"]
+>>>>>>> Stashed changes
 resource_local_to_scene = true
 radius = 240.0
 
+<<<<<<< Updated upstream
 [sub_resource type="AtlasTexture" id="AtlasTexture_gqmmt"]
 resource_local_to_scene = true
 atlas = ExtResource("3_sugp2")
@@ -527,6 +674,14 @@ margin = Rect2(1, 1, 1, 1)
 
 [sub_resource type="Curve2D" id="Curve2D_j8jky"]
 resource_local_to_scene = true
+=======
+[sub_resource type="Curve2D" id="Curve2D_jscy8"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -16.00064, 0.98986816, 0, 0, 0, 0, -142.98163, -29.090591)
+}
+point_count = 2
+>>>>>>> Stashed changes
 
 [node name="Main" type="Node2D" unique_id=917963583]
 z_as_relative = false
@@ -535,6 +690,7 @@ script = ExtResource("1_sugp2")
 [node name="FloorDecor" type="TileMapLayer" parent="." unique_id=1198017421]
 z_index = -3
 use_parent_material = true
+tile_map_data = PackedByteArray("AAD4//v/AgAFAAIAAAD4//z/AgAFAAIAAAD4//3/AgAFAAIAAAD4//7/AgAFAAIAAAD4////AgAFAAIAAAD4/wAAAgAFAAIAAAD4/wEAAgAFAAIAAAD4/wIAAgAFAAIAAAD4/wMAAgAFAAIAAAD4/wQAAgAFAAIAAAD5//v/AgAFAAIAAAD5//z/AgAFAAIAAAD5//3/AgAFAAIAAAD5//7/AgAFAAIAAAD5////AgAFAAIAAAD5/wAAAgAFAAIAAAD5/wEAAgAFAAIAAAD5/wIAAgAFAAIAAAD5/wMAAgAFAAIAAAD5/wQAAgAFAAIAAAD6//v/AgAFAAIAAAD6//z/AgAFAAIAAAD6//3/AgAFAAIAAAD6//7/AgAFAAIAAAD6////AgAFAAIAAAD6/wAAAgAFAAIAAAD6/wEAAgAFAAIAAAD6/wIAAgAFAAIAAAD6/wMAAgAFAAIAAAD6/wQAAgAFAAIAAAD6/wUAAgAFAAIAAAD7//v/AgAFAAIAAAD7//z/AgAFAAIAAAD7//3/AgAFAAIAAAD7//7/AgAFAAIAAAD7////AgAFAAIAAAD7/wAAAgAFAAIAAAD7/wEAAgAFAAIAAAD8//v/AgAFAAIAAAD8//z/AgAFAAIAAAD8//3/AgAFAAIAAAD8//7/AgAFAAIAAAD8////AgAFAAIAAAD8/wAAAgAFAAIAAAD8/wEAAgAFAAIAAAD8/wIAAgAFAAIAAAD8/wMAAgAFAAIAAAD8/wQAAgAFAAIAAAD8/wUAAgAFAAIAAAD9//v/AgAFAAIAAAD9//z/AgAFAAIAAAD9//3/AgAFAAIAAAD9//7/AgAFAAIAAAD9////AgAFAAIAAAD9/wAAAgAFAAIAAAD9/wEAAgAFAAIAAAD9/wIAAgAFAAIAAAD9/wMAAgAFAAIAAAD9/wQAAgAFAAIAAAD9/wUAAgAFAAIAAAD+//v/AgAFAAIAAAD+//z/AgAFAAIAAAD+//3/AgAFAAIAAAD+//7/AgAFAAIAAAD+////AgAFAAIAAAD+/wAAAgAFAAIAAAD+/wEAAgAFAAIAAAD+/wIAAgAFAAIAAAD+/wMAAgAFAAIAAAD+/wQAAgAFAAIAAAD+/wUAAgAFAAIAAADv//v/AgAFAAIAAADv//z/AgAFAAIAAADv//3/AgAFAAIAAADv//7/AgAFAAIAAADv////AgAFAAIAAADv/wAAAgAFAAIAAADv/wEAAgAFAAIAAADv/wIAAgADAAUAAADv/wMAAgAFAAIAAADv/wQAAgAFAAIAAADv/wUAAgAFAAIAAADv/wYAAgAFAAIAAADw//v/AgAFAAIAAADw//z/AgAFAAIAAADw//3/AgAFAAIAAADw//7/AgAFAAIAAADw////AgAFAAIAAADw/wAAAgAFAAIAAADw/wEAAgAFAAIAAADw/wIAAgAFAAIAAADw/wMAAgAFAAIAAADw/wQAAgAFAAIAAADw/wUAAgAFAAIAAADw/wYAAgAFAAIAAADx//v/AgAFAAIAAADx//z/AgAFAAIAAADx//3/AgAFAAIAAADx//7/AgAFAAIAAADx////AgAFAAIAAADx/wAAAgAFAAIAAADx/wEAAgAFAAIAAADx/wIAAgAFAAIAAADx/wMAAgAFAAIAAADx/wQAAgAFAAIAAADx/wUAAgAFAAIAAADx/wYAAgAFAAIAAADy//v/AgAFAAIAAADy//z/AgAFAAIAAADy//3/AgAFAAIAAADy//7/AgAFAAIAAADy////AgAFAAIAAADy/wAAAgAFAAIAAADy/wEAAgAFAAIAAADy/wIAAgAFAAIAAADy/wMAAgAFAAIAAADy/wQAAgAFAAIAAADy/wYAAgAFAAIAAADz//v/AgAFAAIAAADz//z/AgAFAAIAAADz//3/AgAFAAIAAADz//7/AgAFAAIAAADz////AgAFAAIAAADz/wAAAgAFAAIAAADz/wEAAgAFAAIAAADz/wIAAgAFAAIAAADz/wMAAgAFAAIAAADz/wQAAgAFAAIAAADz/wUAAgAFAAIAAADz/wYAAgAFAAIAAAD0//v/AgAFAAIAAAD0//z/AgAFAAIAAAD0//3/AgAFAAIAAAD0//7/AgAFAAIAAAD0////AgAFAAIAAAD0/wAAAgAFAAIAAAD0/wEAAgAFAAIAAAD0/wIAAgAFAAIAAAD0/wMAAgAFAAIAAAD0/wQAAgAFAAIAAAD0/wUAAgAFAAIAAAD0/wYAAgAFAAIAAAD1//v/AgAFAAIAAAD1//z/AgAFAAIAAAD1//3/AgAFAAIAAAD1//7/AgAFAAIAAAD1////AgAFAAIAAAD1/wAAAgAFAAIAAAD1/wEAAgAFAAIAAAD1/wIAAgAFAAIAAAD1/wMAAgAFAAIAAAD1/wQAAgAFAAIAAAD1/wYAAgAFAAIAAAD2//v/AgAFAAIAAAD2//z/AgAFAAIAAAD2//3/AgAFAAIAAAD2//7/AgAFAAIAAAD2////AgAFAAIAAAD2/wAAAgAFAAIAAAD2/wEAAgAFAAIAAAD2/wIAAgAFAAIAAAD2/wMAAgAFAAIAAAD2/wQAAgAFAAIAAAD3//v/AgAFAAIAAAD3//z/AgAFAAIAAAD3//3/AgAFAAIAAAD3//7/AgAFAAIAAAD3////AgAFAAIAAAD3/wAAAgAFAAIAAAD3/wEAAgAFAAIAAAD3/wIAAgAFAAIAAAD3/wMAAgAFAAIAAAD3/wQAAgAFAAIAAAD3/wUAAgAFAAIAAAD3/wYAAgAFAAIAAAD6/wYAAgAFAAIAAAD8/wYAAgAFAAIAAAD9/wYAAgAFAAIAAAD+/wYAAgAFAAIAAADv/wcAAgADAAUAAADv/wgAAgAFAAIAAADv/wkAAgAFAAIAAADw/wkAAgAFAAIAAADx/wcAAgAFAAIAAADx/wgAAgAFAAIAAADx/wkAAgAFAAIAAADy/wcAAgAFAAIAAADy/wgAAgAFAAIAAADy/wkAAgAFAAIAAADz/wcAAgAFAAIAAADz/wgAAgAFAAIAAADz/wkAAgAFAAIAAAD0/wcAAgAFAAIAAAD0/wgAAgAFAAIAAAD0/wkAAgAFAAIAAAD1/wcAAgAFAAIAAAD1/wgAAgAFAAIAAAD1/wkAAgAFAAIAAAD2/wgAAgAFAAIAAAD2/wkAAgAFAAIAAAD3/wcAAgAFAAIAAAD3/wgAAgAFAAIAAAD3/wkAAgAFAAIAAAD4/wgAAgAFAAIAAAD4/wkAAgAFAAIAAAD5/wgAAgAFAAIAAAD5/wkAAgAFAAIAAAD6/wcAAgAFAAIAAAD6/wgAAgAFAAIAAAD6/wkAAgAFAAIAAAD7/wcAAgAFAAIAAAD7/wgAAgAFAAIAAAD7/wkAAgAFAAIAAAD8/wcAAgAFAAIAAAD8/wgAAgAFAAIAAAD8/wkAAgAFAAIAAAD9/wcAAgAFAAIAAAD9/wgAAgAFAAIAAAD9/wkAAgAFAAIAAAD+/wcAAgAFAAIAAAD+/wgAAgAFAAIAAAD+/wkAAgAFAAIAAAD//wcAAgAFAAIAAAD//wgAAgAFAAIAAAD//wkAAgAFAAIAAAAAAAcAAgAFAAIAAAAAAAgAAgAFAAIAAAAAAAkAAgAFAAIAAAABAAcAAgAFAAIAAAABAAgAAgAFAAIAAAABAAkAAgAFAAIAAAACAAcAAgAFAAIAAAACAAgAAgAFAAIAAAACAAkAAgAFAAIAAAADAAcAAgAFAAIAAAADAAgAAgAFAAIAAAADAAkAAgAFAAIAAAAEAAcAAgAFAAIAAAAEAAgAAgAFAAIAAAAEAAkAAgAFAAIAAAAFAAcAAgAFAAIAAAAFAAgAAgAFAAIAAAAFAAkAAgAFAAIAAAAGAAcAAgAFAAIAAAAGAAgAAgAFAAIAAAAGAAkAAgAFAAIAAAAHAAcAAgAFAAIAAAAHAAgAAgAFAAIAAAAHAAkAAgAFAAIAAAAIAAcAAgAFAAIAAAAIAAgAAgAFAAIAAAAIAAkAAgAFAAIAAAD///v/AgAFAAIAAAD///z/AgAFAAIAAAD///3/AgAFAAIAAAD///7/AgAFAAIAAAD/////AgAFAAIAAAD//wAAAgAFAAIAAAD//wEAAgAFAAIAAAD//wIAAgAFAAIAAAD//wMAAgAFAAIAAAD//wQAAgAFAAIAAAD//wUAAgAFAAIAAAD//wYAAgAFAAIAAAAAAPv/AgAFAAIAAAAAAPz/AgAFAAIAAAAAAP3/AgAFAAIAAAAAAP7/AgAFAAIAAAAAAP//AgAFAAIAAAAAAAAAAgAFAAIAAAAAAAEAAgAFAAIAAAAAAAIAAgAFAAIAAAAAAAMAAgAFAAIAAAAAAAQAAgAFAAIAAAAAAAUAAgAFAAIAAAAAAAYAAgAFAAIAAAABAPv/AgAFAAIAAAABAPz/AgAFAAIAAAABAP3/AgAFAAIAAAABAP7/AgAFAAIAAAABAP//AgAFAAIAAAABAAAAAgAFAAIAAAABAAEAAgAFAAIAAAABAAIAAgAFAAIAAAABAAMAAgAFAAIAAAABAAQAAgAFAAIAAAABAAUAAgAFAAIAAAABAAYAAgAFAAIAAAACAPv/AgAFAAIAAAACAPz/AgAFAAIAAAACAP3/AgAFAAIAAAACAP7/AgAFAAIAAAACAP//AgAFAAIAAAACAAAAAgAFAAIAAAACAAEAAgAFAAIAAAACAAIAAgAFAAIAAAACAAMAAgAFAAIAAAACAAQAAgAFAAIAAAACAAUAAgAFAAIAAAACAAYAAgAFAAIAAAADAPv/AgAFAAIAAAADAPz/AgAFAAIAAAADAP3/AgAFAAIAAAADAP7/AgAFAAIAAAADAP//AgAFAAIAAAADAAAAAgAFAAIAAAADAAEAAgAFAAIAAAADAAIAAgAFAAIAAAADAAMAAgAFAAIAAAADAAQAAgAFAAIAAAADAAUAAgAFAAIAAAADAAYAAgAFAAIAAAAEAPv/AgAFAAIAAAAEAPz/AgAFAAIAAAAEAP3/AgAFAAIAAAAEAP7/AgAFAAIAAAAEAP//AgAFAAIAAAAEAAAAAgAFAAIAAAAEAAEAAgAFAAIAAAAEAAIAAgAFAAIAAAAEAAMAAgAFAAIAAAAEAAQAAgAFAAIAAAAEAAUAAgAFAAIAAAAEAAYAAgAFAAIAAAAFAPv/AgAFAAIAAAAFAPz/AgAFAAIAAAAFAP3/AgAFAAIAAAAFAP7/AgAFAAIAAAAFAP//AgAFAAIAAAAFAAAAAgAFAAIAAAAFAAEAAgAFAAIAAAAFAAIAAgAFAAIAAAAFAAMAAgAFAAIAAAAFAAQAAgAFAAIAAAAFAAUAAgAFAAIAAAAFAAYAAgAFAAIAAAAGAPv/AgAFAAIAAAAGAPz/AgAFAAIAAAAGAP3/AgAFAAIAAAAGAP7/AgAFAAIAAAAGAP//AgAFAAIAAAAGAAAAAgAFAAIAAAAGAAEAAgAFAAIAAAAGAAIAAgAFAAIAAAAGAAMAAgAFAAIAAAAGAAQAAgAFAAIAAAAGAAUAAgAFAAIAAAAGAAYAAgAFAAIAAAAHAPv/AgAFAAIAAAAHAPz/AgAFAAIAAAAHAP3/AgAFAAIAAAAHAP7/AgAFAAIAAAAHAP//AgAFAAIAAAAHAAAAAgAFAAIAAAAHAAEAAgAFAAIAAAAHAAIAAgAFAAIAAAAHAAMAAgAFAAIAAAAHAAQAAgAFAAIAAAAHAAUAAgAFAAIAAAAHAAYAAgAFAAIAAAAIAPv/AgAFAAIAAAAIAPz/AgAFAAIAAAAIAP3/AgAFAAIAAAAIAP7/AgAFAAIAAAAIAP//AgAFAAIAAAAIAAAAAgAFAAIAAAAIAAEAAgAFAAIAAAAIAAIAAgAFAAIAAAAIAAMAAgAFAAIAAAAIAAQAAgAFAAIAAAAIAAUAAgAFAAIAAAAIAAYAAgAFAAIAAAAJAPv/AgAFAAIAAAAJAPz/AgAFAAIAAAAJAP3/AgAFAAIAAAAJAP7/AgAFAAIAAAAJAP//AgAFAAIAAAAJAAAAAgAFAAIAAAAJAAEAAgAFAAIAAAAJAAIAAgAFAAIAAAAJAAMAAgAFAAIAAAAJAAQAAgAFAAIAAAAJAAUAAgAFAAIAAAAJAAYAAgAFAAIAAAAJAAcAAgAFAAIAAAAJAAgAAgAFAAIAAAAJAAkAAgAFAAIAAAAKAPv/AgAFAAIAAAAKAPz/AgAFAAIAAAAKAP3/AgAFAAIAAAAKAP7/AgAFAAIAAAAKAP//AgAFAAIAAAAKAAAAAgAFAAIAAAAKAAEAAgAFAAIAAAAKAAIAAgAFAAIAAAAKAAMAAgAFAAIAAAAKAAQAAgAFAAIAAAAKAAUAAgAFAAIAAAAKAAYAAgAFAAIAAAAKAAcAAgAFAAIAAAAKAAgAAgAFAAIAAAAKAAkAAgAFAAIAAAALAPv/AgAFAAIAAAALAPz/AgAFAAIAAAALAP3/AgAFAAIAAAALAP7/AgAFAAIAAAALAP//AgAFAAIAAAALAAAAAgAFAAIAAAALAAEAAgAFAAIAAAALAAIAAgAFAAIAAAALAAMAAgAFAAIAAAALAAQAAgAFAAIAAAALAAUAAgAFAAIAAAALAAYAAgAFAAIAAAALAAcAAgAFAAIAAAALAAgAAgAFAAIAAAALAAkAAgAFAAIAAAAMAPv/AgAFAAIAAAAMAPz/AgAFAAIAAAAMAP3/AgAFAAIAAAAMAP7/AgAFAAIAAAAMAP//AgAFAAIAAAAMAAAAAgAFAAIAAAAMAAEAAgAFAAIAAAAMAAIAAgAFAAIAAAAMAAMAAgAFAAIAAAAMAAQAAgAFAAIAAAAMAAUAAgAFAAIAAAAMAAYAAgAFAAIAAAAMAAcAAgAFAAIAAAAMAAgAAgAFAAIAAAAMAAkAAgAFAAIAAAD2/wYAAgAFAAIAAAD2/wcAAgAFAAIAAAD4/wYAAgAFAAIAAAD4/wcAAgAFAAIAAAD5/wYAAgAFAAIAAAD5/wcAAgAFAAIAAAD4/wUAAgAFAAIAAAD5/wUAAgAFAAIAAAANAAMAAgAFAAIAAAANAAQAAgAFAAIAAAANAAUAAgAFAAIAAAAPAPb/AQAAAAAAAAAQAPb/AQAAAAAAAAARAPb/AQAAAAAAAAANAAYAAgAFAAIAAADu/wEAAgAFAAIAAADu/wIAAgAFAAIAAADu//v/AgAFAAIAAADu//z/AgAFAAIAAADu//3/AgAFAAIAAADu//7/AgAFAAIAAAANAPv/AgAFAAIAAAANAPz/AgAFAAIAAAANAP3/AgAFAAIAAAANAP7/AgAFAAIAAAANAP//AgAFAAIAAAANAAAAAgAFAAIAAAANAAEAAgAFAAIAAAANAAIAAgAFAAIAAAANAAcAAgAFAAIAAAANAAgAAgAFAAIAAAANAAkAAgAFAAIAAAD2/wUAAgAFAAIAAAD1/wUAAgAFAAIAAAD7/wIAAgAFAAIAAAD7/wMAAgAFAAIAAAD7/wQAAgAFAAIAAAD7/wUAAgAFAAIAAAD7/wYAAgAFAAIAAADw/wgAAgAFAAIAAADw/wcAAgAFAAIAAADy/wUAAgAFAAIAAADq//n/AgAFAAIAAADq//r/AgAFAAIAAADq//v/AgAFAAIAAADq//z/AgAFAAIAAADq//3/AgAFAAIAAADq//7/AgAFAAIAAADq////AgAFAAIAAADq/wAAAgAFAAIAAADq/wEAAgAFAAIAAADq/wIAAgAFAAIAAADr//n/AgAFAAIAAADr//r/AgAFAAIAAADr//v/AgAFAAIAAADr//z/AgAFAAIAAADr//3/AgAFAAIAAADr//7/AgAFAAIAAADr////AgAFAAIAAADr/wAAAgAFAAIAAADr/wEAAgAFAAIAAADr/wIAAgAFAAIAAADs//n/AgAFAAIAAADs//r/AgAFAAIAAADs//v/AgAFAAIAAADs//z/AgAFAAIAAADs//3/AgAFAAIAAADs//7/AgAFAAIAAADs////AgAFAAIAAADs/wAAAgAFAAIAAADs/wEAAgAFAAIAAADs/wIAAgAFAAIAAADt//n/AgAFAAIAAADt//r/AgAFAAIAAADt//v/AgAFAAIAAADt//z/AgAFAAIAAADt//3/AgAFAAIAAADt//7/AgAFAAIAAADt////AgAFAAIAAADt/wAAAgAFAAIAAADt/wEAAgAFAAIAAADt/wIAAgAFAAIAAADu////AgAFAAIAAADu/wAAAgAFAAIAAADq/wMAAgAFAAIAAADq/wQAAgAFAAIAAADq/wUAAgAFAAIAAADq/wYAAgAFAAIAAADq/wcAAgAFAAIAAADq/wgAAgAFAAIAAADq/wkAAgAFAAIAAADr/wMAAgAFAAIAAADr/wQAAgAFAAIAAADr/wUAAgAFAAIAAADr/wYAAgAFAAIAAADr/wcAAgAFAAIAAADr/wgAAgAFAAIAAADr/wkAAgAFAAIAAADs/wMAAgAFAAIAAADs/wQAAgAFAAIAAADs/wUAAgAFAAIAAADs/wYAAgAFAAIAAADs/wcAAgAFAAIAAADs/wgAAgAFAAIAAADs/wkAAgAFAAIAAADt/wMAAgAFAAIAAADt/wQAAgAFAAIAAADt/wUAAgAFAAIAAADt/wYAAgAFAAIAAADt/wcAAgAFAAIAAADt/wgAAgAFAAIAAADt/wkAAgAFAAIAAADu/wMAAgAFAAIAAADu/wQAAgAFAAIAAADu/wUAAgAFAAIAAADu/wYAAgAFAAIAAADu/wgAAgAFAAIAAADu/wkAAgAFAAIAAADY//f/AgAIAAYAAADY//j/AgAFAAAAAADY//n/AgAFAAAAAADY//r/AgAFAAAAAADY//v/AgAFAAAAAADY//z/AgAFAAAAAADY//3/AgAFAAAAAADZ//f/AgAFAAAAAADZ//j/AgAFAAAAAADZ//n/AgAFAAAAAADZ//r/AgAFAAAAAADZ//v/AgAFAAAAAADZ//z/AgAFAAAAAADZ//3/AgAFAAAAAADa//f/AgAFAAAAAADa//j/AgAFAAAAAADa//n/AgAFAAAAAADa//r/AgAFAAAAAADa//v/AgAFAAAAAADa//z/AgAFAAAAAADa//3/AgAFAAAAAADb//f/AgAFAAAAAADb//j/AgAFAAAAAADb//n/AgAFAAAAAADb//r/AgAFAAAAAADb//v/AgAFAAAAAADb//z/AgAFAAAAAADb//3/AgAFAAAAAADc//f/AgAFAAAAAADc//j/AgAFAAAAAADc//n/AgAFAAAAAADc//r/AgAFAAAAAADc//v/AgAFAAAAAADc//z/AgAFAAAAAADc//3/AgAFAAAAAADc//7/AgAFAAAAAADc/wAAAgAFAAAAAADc/wEAAgAFAAAAAADc/wIAAgAFAAAAAADc/wMAAgAFAAAAAADc/wQAAgAFAAAAAADc/wUAAgAFAAAAAADc/wYAAgAFAAAAAADc/wcAAgAFAAAAAADc/wgAAgAFAAAAAADd//f/AgAFAAAAAADd//j/AgAFAAAAAADd//n/AgAFAAAAAADd//r/AgAFAAAAAADd//v/AgAFAAAAAADd//z/AgAFAAAAAADd//3/AgAFAAAAAADd//7/AgAFAAAAAADd/wAAAgAFAAAAAADd/wEAAgAFAAAAAADd/wIAAgAFAAAAAADd/wMAAgAFAAAAAADd/wQAAgAFAAAAAADd/wUAAgAFAAAAAADd/wYAAgAFAAAAAADd/wcAAgAFAAkAAADd/wgAAgAFAAAAAADd/wkAAgAFAAAAAADe//f/AgAFAAAAAADe//j/AgAFAAAAAADe//n/AgAFAAAAAADe//r/AgAFAAAAAADe//v/AgAFAAAAAADe//z/AgAFAAAAAADe//3/AgAFAAAAAADe//7/AgAFAAAAAADe////AgAFAAAAAADe/wAAAgAFAAAAAADe/wEAAgAFAAAAAADe/wIAAgAFAAAAAADe/wMAAgAFAAAAAADe/wQAAgAFAAAAAADe/wUAAgAFAAAAAADe/wYAAgAFAAAAAADe/wcAAgAFAAAAAADe/wgAAgAFAAAAAADe/wkAAgAFAAAAAADf//f/AgAFAAAAAADf//j/AgAFAAAAAADf//n/AgAFAAAAAADf//r/AgAFAAAAAADf//v/AgAFAAAAAADf//z/AgAFAAAAAADf//3/AgAFAAAAAADf//7/AgAFAAAAAADf////AgAFAAAAAADf/wAAAgAFAAAAAADf/wEAAgAFAAAAAADf/wIAAgAFAAAAAADf/wMAAgAFAAAAAADf/wQAAgAFAAAAAADf/wUAAgAFAAAAAADf/wYAAgAFAAAAAADf/wcAAgAFAAAAAADf/wgAAgAFAAAAAADf/wkAAgAFAAAAAADg//f/AgAFAAAAAADg//j/AgAFAAAAAADg//n/AgAFAAAAAADg//r/AgAFAAAAAADg//v/AgAFAAAAAADg//z/AgAFAAAAAADg//3/AgAFAAAAAADg//7/AgAFAAAAAADg////AgAFAAAAAADg/wAAAgAFAAAAAADg/wEAAgAFAAAAAADg/wIAAgAFAAAAAADg/wMAAgAFAAAAAADg/wQAAgAFAAAAAADg/wUAAgAFAAAAAADg/wYAAgAFAAAAAADg/wcAAgAFAAAAAADg/wgAAgAFAAAAAADg/wkAAgAFAAAAAADh//f/AgAFAAAAAADh//j/AgAFAAAAAADh//n/AgAFAAAAAADh//r/AgAFAAAAAADh//v/AgAFAAAAAADh//z/AgAFAAAAAADh//3/AgAFAAAAAADh//7/AgAFAAAAAADh////AgAFAAAAAADh/wAAAgAFAAAAAADh/wEAAgAFAAAAAADh/wIAAgAFAAAAAADh/wMAAgAFAAAAAADh/wQAAgAFAAgAAADh/wUAAgAFAAAAAADh/wYAAgAFAAAAAADh/wcAAgAFAAAAAADh/wgAAgAFAAAAAADh/wkAAgAFAAAAAADi//f/AgAFAAAAAADi//j/AgAFAAAAAADi//n/AgAFAAAAAADi//r/AgAFAAAAAADi//v/AgAFAAAAAADi//z/AgAFAAAAAADi//3/AgAFAAAAAADi//7/AgAFAAAAAADi////AgAFAAAAAADi/wAAAgAFAAAAAADi/wEAAgAFAAAAAADi/wIAAgAFAAAAAADi/wMAAgAFAAAAAADi/wQAAgAFAAAAAADi/wUAAgAFAAAAAADi/wYAAgAFAAAAAADi/wcAAgAFAAAAAADi/wgAAgAFAAAAAADi/wkAAgAFAAAAAADj//f/AgAFAAAAAADj//j/AgAFAAAAAADj//n/AgAFAAAAAADj//r/AgAFAAAAAADj//v/AgAFAAAAAADj//z/AgAFAAAAAADj//3/AgAFAAAAAADj//7/AgAFAAAAAADj////AgAFAAAAAADj/wAAAgAFAAAAAADj/wEAAgAFAAAAAADj/wIAAgAFAAAAAADj/wMAAgAFAAAAAADj/wQAAgAFAAAAAADj/wUAAgAFAAAAAADj/wYAAgAFAAAAAADj/wcAAgAFAAAAAADj/wgAAgAFAAAAAADj/wkAAgAFAAAAAADk//f/AgAFAAAAAADk//j/AgAFAAAAAADk//n/AgAFAAAAAADk//r/AgAFAAAAAADk//v/AgAFAAAAAADk//z/AgAFAAAAAADk//3/AgAFAAAAAADk//7/AgAFAAAAAADk////AgAFAAAAAADk/wAAAgAFAAAAAADk/wEAAgAFAAAAAADk/wIAAgAFAAAAAADk/wMAAgAFAAAAAADk/wQAAgAFAAgAAADk/wUAAgAFAAAAAADk/wYAAgAFAAAAAADk/wcAAgAFAAAAAADk/wgAAgAFAAAAAADk/wkAAgAFAAAAAADl//f/AgAFAAAAAADl//j/AgAFAAAAAADl//n/AgAFAAAAAADl//r/AgAFAAAAAADl//v/AgAFAAAAAADl//z/AgAFAAAAAADl//3/AgAFAAAAAADl//7/AgAFAAAAAADl////AgAFAAAAAADl/wAAAgAFAAAAAADl/wEAAgAFAAAAAADl/wIAAgAFAAAAAADl/wMAAgAFAAAAAADl/wQAAgAFAAAAAADl/wUAAgAFAAAAAADl/wYAAgAFAAAAAADl/wcAAgAFAAAAAADl/wgAAgAFAAAAAADl/wkAAgAFAAAAAADm//f/AgAFAAAAAADm//j/AgAFAAAAAADm//n/AgAFAAAAAADm//r/AgAFAAAAAADm//v/AgAFAAAAAADm//z/AgAFAAAAAADm//3/AgAFAAAAAADm//7/AgAFAAAAAADm////AgAFAAAAAADm/wAAAgAFAAAAAADm/wEAAgAFAAAAAADm/wIAAgAFAAAAAADm/wMAAgAFAAAAAADm/wQAAgAFAAAAAADm/wUAAgAFAAAAAADm/wYAAgAFAAAAAADm/wcAAgAFAAAAAADm/wgAAgAFAAAAAADm/wkAAgAFAAAAAADn//f/AgAFAAAAAADn//j/AgAFAAAAAADn//n/AgAFAAAAAADn//r/AgAFAAAAAADn//v/AgAFAAAAAADn//z/AgAFAAAAAADn//3/AgAFAAAAAADn//7/AgAFAAAAAADn////AgAFAAAAAADn/wAAAgAFAAAAAADn/wEAAgAFAAAAAADn/wIAAgAFAAAAAADn/wMAAgAFAAAAAADn/wQAAgAFAAAAAADn/wUAAgAFAAAAAADn/wYAAgAFAAAAAADn/wcAAgAFAAAAAADn/wgAAgAFAAAAAADn/wkAAgAFAAAAAADo//f/AgAFAAAAAADo//j/AgAFAAAAAADo//n/AgAFAAAAAADo//r/AgAFAAAAAADo//v/AgAFAAAAAADo//z/AgAFAAAAAADo//3/AgAFAAAAAADo//7/AgAFAAAAAADo////AgAFAAAAAADo/wAAAgAFAAAAAADo/wEAAgAFAAAAAADo/wIAAgAFAAAAAADo/wMAAgAFAAAAAADo/wQAAgAFAAAAAADo/wUAAgAFAAAAAADo/wYAAgAFAAAAAADo/wcAAgAFAAAAAADo/wgAAgAFAAAAAADo/wkAAgAFAAAAAADp//f/AgAIAAYAAADp//j/AgAFAAAAAADp//n/AgAFAAAAAADp//r/AgAFAAAAAADp//v/AgAFAAAAAADp//z/AgAFAAAAAADp//3/AgAFAAAAAADp//7/AgAFAAAAAADp////AgAFAAAAAADp/wAAAgAFAAAAAADp/wEAAgAFAAAAAADp/wIAAgAFAAAAAADp/wMAAgAFAAAAAADp/wQAAgAFAAAAAADp/wUAAgAFAAAAAADp/wYAAgAFAAAAAADp/wcAAgAFAAAAAADp/wgAAgAFAAAAAADp/wkAAgAFAAAAAADc////AgAFAAAAAADd////AgAFAAAAAADX//b/AgAIAAYAAADu//n/AgAHAAYAAADv//n/AgAHAAYAAADw//n/AgAHAAYAAADx//n/AgAHAAYAAADy//n/AgAHAAYAAADz//n/AgAHAAYAAAD0//n/AgAHAAYAAAD1//n/AgAHAAYAAAD2//n/AgAHAAYAAAD3//n/AgAHAAYAAAD4//n/AgAHAAYAAAD5//n/AgAHAAYAAAD6//n/AgAHAAYAAAD7//n/AgAHAAYAAAD8//n/AgAHAAYAAAD9//n/AgAHAAYAAAD+//n/AgAHAAYAAAD///n/AgAHAAYAAAAAAPn/AgAHAAYAAAABAPn/AgAHAAYAAAACAPn/AgAHAAYAAAADAPn/AgAHAAYAAAAEAPn/AgAHAAYAAAAFAPn/AgAHAAYAAAAGAPn/AgAHAAYAAAAHAPn/AgAHAAYAAAAIAPn/AgAHAAYAAAAJAPn/AgAHAAYAAAAKAPn/AgAHAAYAAAALAPn/AgAHAAYAAAAMAPn/AgAHAAYAAAANAPn/AgAHAAYAAAAOAPX/AQAAAAAAAADu//r/AgAFAAIAAADv//r/AgAFAAIAAADw//r/AgAFAAIAAADx//r/AgAFAAIAAADy//r/AgAFAAIAAADz//r/AgAFAAIAAAD0//r/AgAFAAIAAAD1//r/AgAFAAIAAAD2//r/AgAFAAIAAAD3//r/AgAFAAIAAAD4//r/AgAFAAIAAAD5//r/AgAFAAIAAAD6//r/AgAFAAIAAAD7//r/AgAFAAIAAAD8//r/AgAFAAIAAAD9//r/AgAFAAIAAAD+//r/AgAFAAIAAAD///r/AgAFAAIAAAAAAPr/AgAFAAIAAAABAPr/AgAFAAIAAAACAPr/AgAFAAIAAAADAPr/AgAFAAIAAAAEAPr/AgAFAAIAAAAFAPr/AgAFAAIAAAAGAPr/AgAFAAIAAAAHAPr/AgAFAAIAAAAIAPr/AgAFAAIAAAAJAPr/AgAFAAIAAAAKAPr/AgAFAAIAAAALAPr/AgAFAAIAAAAMAPr/AgAFAAIAAAANAPr/AgAFAAIAAADu/wcAAgAFAAIAAAA=")
 tile_set = SubResource("TileSet_qq81q")
 collision_enabled = false
 
@@ -546,19 +702,257 @@ tile_map_data = PackedByteArray("AAD4//7/AgAFAAIAAAD4/wAAAgAEAAIAAAD4/wEAAgAEAAM
 tile_set = SubResource("TileSet_qq81q")
 script = ExtResource("5_o6xl0")
 
+<<<<<<< Updated upstream
+=======
+[node name="Workstation" parent="PlayableLayer" unique_id=1550235155 instance=ExtResource("6_tefeu")]
+position = Vector2(-392, -120)
+MaxWorkers = 1
+AssignmentTime = 1.0
+RateOfLoss = -10
+RateOfGain = 10
+FireBurnRate = 0.02
+
+[node name="Sprite2D" parent="PlayableLayer/Workstation" index="0" unique_id=23299619]
+visible = false
+texture = SubResource("AtlasTexture_ya4ey")
+
+[node name="CollisionShape2D" parent="PlayableLayer/Workstation" index="1" unique_id=512731147]
+shape = SubResource("RectangleShape2D_eb6dy")
+
+[node name="CollisionShape2D" parent="PlayableLayer/Workstation/WorkstationArea" parent_id_path=PackedInt32Array(1550235155, 1207198925) index="0" unique_id=1759040104]
+shape = SubResource("CircleShape2D_trceg")
+
+[node name="TextureProgressBar" parent="PlayableLayer/Workstation" index="5" unique_id=1942851336]
+texture_under = SubResource("AtlasTexture_a8y0u")
+texture_progress = SubResource("AtlasTexture_jkv2x")
+
+[node name="Job" parent="PlayableLayer/Workstation" index="6" unique_id=1046830467]
+Direction = true
+
+[node name="Path" parent="PlayableLayer/Workstation/Job" index="0" unique_id=578692772]
+curve = SubResource("Curve2D_2wyq8")
+
+[node name="Workstation2" parent="PlayableLayer" unique_id=1045232005 instance=ExtResource("6_tefeu")]
+position = Vector2(-488, -40)
+MaxWorkers = 1
+AssignmentTime = 1.0
+RateOfLoss = -10
+RateOfGain = 10
+FireBurnRate = 0.02
+
+[node name="Sprite2D" parent="PlayableLayer/Workstation2" index="0" unique_id=23299619]
+texture = SubResource("AtlasTexture_jbj1t")
+
+[node name="CollisionShape2D" parent="PlayableLayer/Workstation2" index="1" unique_id=512731147]
+shape = SubResource("RectangleShape2D_muem4")
+
+[node name="CollisionShape2D" parent="PlayableLayer/Workstation2/WorkstationArea" parent_id_path=PackedInt32Array(1045232005, 1207198925) index="0" unique_id=1759040104]
+shape = SubResource("CircleShape2D_dp3eg")
+
+[node name="TextureProgressBar" parent="PlayableLayer/Workstation2" index="5" unique_id=1942851336]
+texture_under = SubResource("AtlasTexture_0ld40")
+texture_progress = SubResource("AtlasTexture_gqmmt")
+
+[node name="Path" parent="PlayableLayer/Workstation2/Job" parent_id_path=PackedInt32Array(1045232005, 1046830467) index="0" unique_id=578692772]
+curve = SubResource("Curve2D_yc10j")
+
+[node name="Workstation3" parent="PlayableLayer" unique_id=936897147 instance=ExtResource("6_tefeu")]
+position = Vector2(-424, -40)
+MaxWorkers = 1
+AssignmentTime = 1.0
+RateOfLoss = -10
+RateOfGain = 10
+FireBurnRate = 0.02
+
+[node name="Sprite2D" parent="PlayableLayer/Workstation3" index="0" unique_id=23299619]
+visible = false
+texture = ExtResource("7_85g3d")
+
+[node name="CollisionShape2D" parent="PlayableLayer/Workstation3" index="1" unique_id=512731147]
+shape = SubResource("RectangleShape2D_jscy8")
+
+[node name="CollisionShape2D" parent="PlayableLayer/Workstation3/WorkstationArea" parent_id_path=PackedInt32Array(936897147, 1207198925) index="0" unique_id=1759040104]
+shape = SubResource("CircleShape2D_pm3ni")
+
+[node name="TextureProgressBar" parent="PlayableLayer/Workstation3" index="5" unique_id=1942851336]
+texture_under = SubResource("AtlasTexture_y6deb")
+texture_progress = SubResource("AtlasTexture_og1vs")
+
+[node name="Job" parent="PlayableLayer/Workstation3" index="6" unique_id=1046830467]
+rotation = -0.00063357275
+
+[node name="Path" parent="PlayableLayer/Workstation3/Job" index="0" unique_id=578692772]
+curve = SubResource("Curve2D_vxglm")
+
+[node name="Workstation4" parent="PlayableLayer" unique_id=1054417067 instance=ExtResource("6_tefeu")]
+position = Vector2(-552, 120)
+MaxWorkers = 1
+AssignmentTime = 1.0
+RateOfLoss = -10
+RateOfGain = 10
+FireBurnRate = 0.02
+
+[node name="Sprite2D" parent="PlayableLayer/Workstation4" index="0" unique_id=23299619]
+visible = false
+texture = ExtResource("7_85g3d")
+
+[node name="CollisionShape2D" parent="PlayableLayer/Workstation4" index="1" unique_id=512731147]
+shape = SubResource("RectangleShape2D_2f3dj")
+
+[node name="CollisionShape2D" parent="PlayableLayer/Workstation4/WorkstationArea" parent_id_path=PackedInt32Array(1054417067, 1207198925) index="0" unique_id=1759040104]
+shape = SubResource("CircleShape2D_yq6so")
+
+[node name="TextureProgressBar" parent="PlayableLayer/Workstation4" index="5" unique_id=1942851336]
+texture_under = SubResource("AtlasTexture_fv21b")
+texture_progress = SubResource("AtlasTexture_tel4y")
+
+[node name="Job" parent="PlayableLayer/Workstation4" index="6" unique_id=1046830467]
+rotation = -0.00063357275
+
+[node name="Path" parent="PlayableLayer/Workstation4/Job" index="0" unique_id=578692772]
+curve = SubResource("Curve2D_qkpxi")
+
+[node name="Workstation5" parent="PlayableLayer" unique_id=1911052661 instance=ExtResource("6_tefeu")]
+position = Vector2(-488, 78)
+MaxWorkers = 1
+AssignmentTime = 1.0
+RateOfLoss = -10
+RateOfGain = 10
+FireBurnRate = 0.02
+
+[node name="Sprite2D" parent="PlayableLayer/Workstation5" index="0" unique_id=23299619]
+visible = false
+texture = ExtResource("7_85g3d")
+
+[node name="CollisionShape2D" parent="PlayableLayer/Workstation5" index="1" unique_id=512731147]
+shape = SubResource("RectangleShape2D_5q0nq")
+
+[node name="CollisionShape2D" parent="PlayableLayer/Workstation5/WorkstationArea" parent_id_path=PackedInt32Array(1911052661, 1207198925) index="0" unique_id=1759040104]
+shape = SubResource("CircleShape2D_dgi5k")
+
+[node name="TextureProgressBar" parent="PlayableLayer/Workstation5" index="5" unique_id=1942851336]
+visible = false
+texture_under = SubResource("AtlasTexture_j8jky")
+texture_progress = SubResource("AtlasTexture_kmb1v")
+
+[node name="Job" parent="PlayableLayer/Workstation5" index="6" unique_id=1046830467]
+rotation = -0.00063357275
+
+[node name="Path" parent="PlayableLayer/Workstation5/Job" index="0" unique_id=578692772]
+curve = SubResource("Curve2D_fuf3a")
+
+[node name="Workstation6" parent="PlayableLayer" unique_id=1141434101 instance=ExtResource("6_tefeu")]
+position = Vector2(-440, 78)
+MaxWorkers = 1
+AssignmentTime = 1.0
+RateOfLoss = -10
+RateOfGain = 10
+FireBurnRate = 0.02
+
+[node name="Sprite2D" parent="PlayableLayer/Workstation6" index="0" unique_id=23299619]
+visible = false
+texture = ExtResource("7_85g3d")
+
+[node name="CollisionShape2D" parent="PlayableLayer/Workstation6" index="1" unique_id=512731147]
+shape = SubResource("RectangleShape2D_pibwh")
+
+[node name="CollisionShape2D" parent="PlayableLayer/Workstation6/WorkstationArea" parent_id_path=PackedInt32Array(1141434101, 1207198925) index="0" unique_id=1759040104]
+shape = SubResource("CircleShape2D_c6pm6")
+
+[node name="TextureProgressBar" parent="PlayableLayer/Workstation6" index="5" unique_id=1942851336]
+visible = false
+texture_under = SubResource("AtlasTexture_5he1u")
+texture_progress = SubResource("AtlasTexture_5poiv")
+
+[node name="Job" parent="PlayableLayer/Workstation6" index="6" unique_id=1046830467]
+rotation = -0.00063357275
+
+[node name="Path" parent="PlayableLayer/Workstation6/Job" index="0" unique_id=578692772]
+curve = SubResource("Curve2D_2cjbq")
+
+[node name="Workstation7" parent="PlayableLayer" unique_id=1262038459 instance=ExtResource("6_tefeu")]
+position = Vector2(-552, -32)
+MaxWorkers = 1
+AssignmentTime = 1.0
+RateOfLoss = -10
+RateOfGain = 10
+FireBurnRate = 0.02
+
+[node name="Sprite2D" parent="PlayableLayer/Workstation7" index="0" unique_id=23299619]
+visible = false
+texture = ExtResource("7_85g3d")
+
+[node name="CollisionShape2D" parent="PlayableLayer/Workstation7" index="1" unique_id=512731147]
+shape = SubResource("RectangleShape2D_ya4ey")
+
+[node name="CollisionShape2D" parent="PlayableLayer/Workstation7/WorkstationArea" parent_id_path=PackedInt32Array(1262038459, 1207198925) index="0" unique_id=1759040104]
+shape = SubResource("CircleShape2D_eb6dy")
+
+[node name="TextureProgressBar" parent="PlayableLayer/Workstation7" index="5" unique_id=1942851336]
+texture_under = SubResource("AtlasTexture_trceg")
+texture_progress = SubResource("AtlasTexture_muem4")
+
+[node name="Job" parent="PlayableLayer/Workstation7" index="6" unique_id=1046830467]
+rotation = -0.00063357275
+
+[node name="Path" parent="PlayableLayer/Workstation7/Job" index="0" unique_id=578692772]
+curve = SubResource("Curve2D_dp3eg")
+
+[node name="Workstation8" parent="PlayableLayer" unique_id=1984803054 instance=ExtResource("6_tefeu")]
+position = Vector2(-264, 120)
+MaxWorkers = 1
+AssignmentTime = 1.0
+RateOfLoss = -10
+RateOfGain = 10
+FireBurnRate = 0.02
+
+[node name="Sprite2D" parent="PlayableLayer/Workstation8" index="0" unique_id=23299619]
+visible = false
+texture = ExtResource("7_85g3d")
+
+[node name="CollisionShape2D" parent="PlayableLayer/Workstation8" index="1" unique_id=512731147]
+shape = SubResource("RectangleShape2D_trceg")
+
+[node name="CollisionShape2D" parent="PlayableLayer/Workstation8/WorkstationArea" parent_id_path=PackedInt32Array(1984803054, 1207198925) index="0" unique_id=1759040104]
+shape = SubResource("CircleShape2D_a8y0u")
+
+[node name="TextureProgressBar" parent="PlayableLayer/Workstation8" index="5" unique_id=1942851336]
+texture_under = SubResource("AtlasTexture_dp3eg")
+texture_progress = SubResource("AtlasTexture_yc10j")
+
+[node name="Job" parent="PlayableLayer/Workstation8" index="6" unique_id=1046830467]
+rotation = -0.00063357275
+
+[node name="Path" parent="PlayableLayer/Workstation8/Job" index="0" unique_id=578692772]
+curve = SubResource("Curve2D_jscy8")
+
+>>>>>>> Stashed changes
 [node name="TopDecor" type="TileMapLayer" parent="." unique_id=1412441108]
 z_index = -1
 use_parent_material = true
-tile_map_data = PackedByteArray("AAALAAgAAwAKAAEAAAALAAcAAwAKAAAAAADw/wgAAwAKAAEAAADw/wcAAwAKAAAAAADy//n/AwAQAAIAAADz//n/AwARAAIAAAD7/wIAAwAMAAEAAAD7/wYAAwALAAIAAAACAAYAAwAMAAIAAAAIAPn/AwALAAEAAAA=")
+tile_map_data = PackedByteArray("AAALAAgAAwAKAAEAAAALAAcAAwAKAAAAAADw/wgAAwAKAAEAAADw/wcAAwAKAAAAAADc//v/AgAFAAUAAGDc//z/AgAFAAYAADDc//3/AgAFAAYAADDc//7/AgAEAAYAADDp/wIAAgAGAAYAAADq/wIAAgAGAAYAAAD8/wEAAwALAAIAAAACAAAAAwAMAAEAAAAJAAMAAwAMAAIAAAAMAPj/AwALAAEAAADy//j/AwAQAAIAAADz//j/AwARAAIAAAA=")
 tile_set = SubResource("TileSet_qq81q")
 collision_enabled = false
 
+<<<<<<< Updated upstream
+=======
+[node name="Playable2" parent="." unique_id=408153760 instance=ExtResource("5_tbgi4")]
+position = Vector2(166, 88)
+
+[node name="Playable3" parent="." unique_id=501423951 instance=ExtResource("5_tbgi4")]
+position = Vector2(100, 118)
+
+[node name="Playable" parent="." unique_id=774209612 instance=ExtResource("5_tbgi4")]
+position = Vector2(-222, 23)
+
+>>>>>>> Stashed changes
 [node name="Player" parent="." unique_id=322562878 instance=ExtResource("4_jyhfs")]
 position = Vector2(-66, -64)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1983381330]
 zoom = Vector2(2.5, 2.5)
 
+<<<<<<< Updated upstream
 [node name="CustomerManager" type="Node" parent="." unique_id=1885029437]
 unique_name_in_owner = true
 script = ExtResource("16_jbj1t")
@@ -746,3 +1140,21 @@ position = Vector2(198, 105)
 [editable path="EmployeeManager/Workstation2/Job"]
 [editable path="EmployeeManager/Workstation3"]
 [editable path="EmployeeManager/Workstation3/Job"]
+=======
+[editable path="PlayableLayer/Workstation"]
+[editable path="PlayableLayer/Workstation/Job"]
+[editable path="PlayableLayer/Workstation2"]
+[editable path="PlayableLayer/Workstation2/Job"]
+[editable path="PlayableLayer/Workstation3"]
+[editable path="PlayableLayer/Workstation3/Job"]
+[editable path="PlayableLayer/Workstation4"]
+[editable path="PlayableLayer/Workstation4/Job"]
+[editable path="PlayableLayer/Workstation5"]
+[editable path="PlayableLayer/Workstation5/Job"]
+[editable path="PlayableLayer/Workstation6"]
+[editable path="PlayableLayer/Workstation6/Job"]
+[editable path="PlayableLayer/Workstation7"]
+[editable path="PlayableLayer/Workstation7/Job"]
+[editable path="PlayableLayer/Workstation8"]
+[editable path="PlayableLayer/Workstation8/Job"]
+>>>>>>> Stashed changes
