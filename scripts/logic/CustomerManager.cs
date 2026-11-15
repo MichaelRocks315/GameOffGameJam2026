@@ -3,11 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using Godot;
 
-public partial class CustomerManager : Node
+public partial class CustomerManager : CharacterManager
 {
     public List<Spawn> Spawns { get; private set; }
     public List<CustomerStation> Stations { get; private set; }
-    public List<Playable> Customers { get; private set; } = [];
     public Queue<Playable> Orders { get; private set; } = [];
 
     private PackedScene playableScene = GD.Load<PackedScene>("res://scripts/npc/playable.tscn");
@@ -23,7 +22,7 @@ public partial class CustomerManager : Node
     {
         // assign waiting customers to an open station
         var openStations = Stations.Where(s => !s.IsFull()).ToList();
-        foreach (Playable character in Customers)
+        foreach (Playable character in Characters)
         {
             if (openStations.Count == 0) break;
 
@@ -45,6 +44,6 @@ public partial class CustomerManager : Node
 
         // register
         AddChild(character);
-        Customers.Add(character);
+        Characters.Add(character);
     }
 }

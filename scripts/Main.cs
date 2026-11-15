@@ -10,6 +10,7 @@ public partial class Main : Node2D
 	public PlayableLayer PlayableLayer { get; private set; }
 	public CustomerManager CustomerManager { get; private set; }
 	public EmployeeManager EmployeeManager { get; private set; }
+	public EnemyManager EnemyManager { get; private set; }
 	public bool DrawPlayableArea { get; set; } = false;
 	public bool DrawDebugNavigationPaths { get; set; } = false;
 	public bool DrawDebugJobPaths { get; set; } = false;
@@ -28,6 +29,7 @@ public partial class Main : Node2D
 		PlayableLayer = GetNode<PlayableLayer>("%PlayableLayer");
 		CustomerManager = GetNode<CustomerManager>("%CustomerManager");
 		EmployeeManager = GetNode<EmployeeManager>("%EmployeeManager");
+		EnemyManager = GetNode<EnemyManager>("%EnemyManager");
 	}
 
 	// Called when the node enters the scene tree for the first time.

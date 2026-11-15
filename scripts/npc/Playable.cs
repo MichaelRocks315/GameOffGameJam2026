@@ -84,6 +84,7 @@ public partial class Playable : CharacterBody2D
 			case Type.Enemy:
 				Workable = false;
 				Possessable = false;
+				Speed = 50;
 				MaxHealth = 10;
 				break;
 			case Type.Customer:
@@ -316,9 +317,18 @@ public partial class Playable : CharacterBody2D
 	public void Damage(int amount)
 	{
 		Health -= amount;
-		if (Health < 0)
+		if (Health <= 0)
 		{
-			// die
+			Die();
 		}
+	}
+
+	public void Die()
+	{
+		// visuals
+
+		// logic
+		if (IsQueuedForDeletion()) return;
+		QueueFree();
 	}
 }
