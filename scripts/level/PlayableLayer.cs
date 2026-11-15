@@ -34,11 +34,11 @@ public partial class PlayableLayer : TileMapLayer
 				}
 
 				// cells closer to wall are weighted more
-				foreach (Vector2I dir in new[] { Vector2I.Up, Vector2I.Down, Vector2I.Left, Vector2I.Right })
+				foreach (Vector2I dir in directions)
 				{
 					if (!AStar.IsInBoundsv(cell + dir) || AStar.IsPointSolid(cell + dir))
 					{
-						AStar.SetPointWeightScale(cell, 1f);
+						AStar.SetPointWeightScale(cell, 10f);
 						break;
 					}
 				}

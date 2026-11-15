@@ -10,7 +10,7 @@ public partial class CustomerStation : StaticBody2D
 	// nodes
 	public Sprite2D DebugSprite { get; private set; }
 	public CustomerstationArea CSArea { get; private set; }
-	public Node2D Pathfinder { get; private set; }
+	public Sprite2D Pathfinder { get; private set; }
 	public CustomerAI Ai { get; private set; }
 	public SeatsManager SeatsManager { get; private set; }
 
@@ -23,7 +23,8 @@ public partial class CustomerStation : StaticBody2D
 		DebugSprite = GetNode<Sprite2D>("%DebugSprite");
 		DebugSprite.Visible = false;
 		CSArea = GetNode<CustomerstationArea>("%CustomerstationArea");
-		Pathfinder = GetNode<Node2D>("%Pathfinder");
+		Pathfinder = GetNode<Sprite2D>("%Pathfinder");
+		Pathfinder.Visible = false;
 		Ai = GetNode<CustomerAI>("%CustomerAI");
 		SeatsManager = GetNode<SeatsManager>("%SeatsManager");
 

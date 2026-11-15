@@ -109,6 +109,8 @@ public partial class CustomerAI : Node2D
 
 		public override void Exit()
 		{
+			// connect it to score
+
 			Character.IndicatorManager.Reset();
 		}
 
