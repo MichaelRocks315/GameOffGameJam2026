@@ -27,6 +27,7 @@ public partial class Workstation : StaticBody2D
 	[Export]
 	public virtual float FireBurnRate { get; private set; } = 0.02f;
 
+
 	public WorkstationArea WorkstationArea { get; private set; }
 	public Vector2I GridCoordinate { get; private set; }
 	public Node2D Pathfinder { get; private set; }

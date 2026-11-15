@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dxbjpwjjv2d5p"]
 
 [ext_resource type="Script" uid="uid://dmgi4df48vyit" path="res://scripts/level/Workstation.cs" id="1_dn5qc"]
-[ext_resource type="Texture2D" uid="uid://bdu7ntwyxyggd" path="res://resources/burgers.tres" id="2_10ak5"]
 [ext_resource type="Texture2D" uid="uid://l5lxatawunud" path="res://assets/sprites/Hud.png" id="3_10ak5"]
 [ext_resource type="Script" uid="uid://bgb6h7ctfxby2" path="res://scripts/level/WorkstationArea.cs" id="3_hs6r8"]
 [ext_resource type="PackedScene" uid="uid://7soaltcyqn7y" path="res://scripts/npc/job.tscn" id="5_hs6r8"]
@@ -56,9 +55,13 @@ resource_local_to_scene = true
 
 [node name="Workstation" type="StaticBody2D" unique_id=1550235155]
 script = ExtResource("1_dn5qc")
+MaxWorkers = null
+AssignmentTime = null
+RateOfLoss = null
+RateOfGain = null
+FireBurnRate = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=23299619]
-texture = ExtResource("2_10ak5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=512731147]
 shape = SubResource("RectangleShape2D_qq81q")

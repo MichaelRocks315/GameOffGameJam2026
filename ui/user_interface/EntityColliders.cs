@@ -34,6 +34,3 @@ public partial class EntityColliders : CheckButton
 			RedrawShapes(child, on);
 	}
 }
-
-
-
