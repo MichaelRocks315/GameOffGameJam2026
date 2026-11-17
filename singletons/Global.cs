@@ -70,18 +70,26 @@ public partial class Global : Node
 		return results ?? [];
 	}
 
-	public static void UpdateSpriteOnVelocity(AnimatedSprite2D Sprite, Vector2 Velocity, float speed)
+	public static void UpdateSpriteOnVelocity(Playable Character)
 	{
-		// visuals
-		// don't swap when between 5% of speed
-		float swap = speed * .05f;
-		if (Velocity.X < swap)
+		if (Character.Velocity.X > 0.5 || Character.Velocity.X < -0.5 || Character.Velocity.Y > 0.5 || Character.Velocity.Y < -0.5)
 		{
-			Sprite.FlipH = true;
+			Character.UpdateAnimation("walk");
 		}
-		else if (Velocity.X > swap)
+		else
 		{
-			Sprite.FlipH = false;
+			Character.UpdateAnimation("idle");
+		}
+
+		// don't swap when between 5% of speed
+		float swap = Character.Speed * .05f;
+		if (Character.Velocity.X < swap)
+		{
+			Character.Sprite.FlipH = true;
+		}
+		else if (Character.Velocity.X > swap)
+		{
+			Character.Sprite.FlipH = false;
 		}
 	}
 }

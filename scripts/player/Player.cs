@@ -83,8 +83,6 @@ public partial class Player : CharacterBody2D
 			Sprite.Animation = "idle";
 			Sprite.Play();
 		}
-		Global.UpdateSpriteOnVelocity(Sprite, this.Velocity, speed);
-
 
 		this.MoveAndSlide();
 
@@ -123,7 +121,7 @@ public partial class Player : CharacterBody2D
 					{
 						if (character != Possessed && character.CharacterType != Playable.Type.Employee && character.CharacterType != Playable.Type.Customer)
 						{
-							character.Damage(1);
+							character.Damage(5);
 						}
 					}
 				}

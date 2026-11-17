@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://dd4iyiksc6oqy" path="res://ui/user_interface/CustomerInfo.cs" id="9_s11em"]
 [ext_resource type="Script" uid="uid://0j74tkepbqsa" path="res://ui/user_interface/SpawnCustomer.cs" id="10_rnus8"]
 [ext_resource type="Script" uid="uid://dxbbd3l72047x" path="res://ui/user_interface/ServerOrders.cs" id="11_t2ath"]
+[ext_resource type="Script" uid="uid://cgf73y60c2asb" path="res://ui/user_interface/EnemyAreas.cs" id="15_0v0ox"]
 [ext_resource type="Script" uid="uid://dr01ydevtsjqy" path="res://ui/user_interface/SpawnEnemy.cs" id="15_qhfdo"]
 
 [node name="Debug" type="Control" unique_id=800142232]
@@ -148,6 +149,11 @@ layout_mode = 2
 layout_mode = 2
 text = "LOS Trackers"
 script = ExtResource("6_hcjho")
+
+[node name="EnemyAreas" type="CheckButton" parent="Foldable/HBoxContainer/FoldableContainer6/VBoxContainer3" unique_id=392961075]
+layout_mode = 2
+text = "Enemy Areas"
+script = ExtResource("15_0v0ox")
 
 [node name="SpawnEnemy" type="Button" parent="Foldable/HBoxContainer/FoldableContainer6/VBoxContainer3" unique_id=1110621493]
 layout_mode = 2

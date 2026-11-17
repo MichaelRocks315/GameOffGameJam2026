@@ -41,9 +41,21 @@ public partial class CustomerAI : Node2D
 
 	public class EnterRestaurant(Playable character) : CustomerState(character)
 	{
-		public override void Enter() => Character.PathfindCustomerStation();
+		public override void Enter()
+		{
+			Character.PathfindCustomerStation();
+		}
 
-		public override void Update(double delta) { }
+		public override void Update(double delta)
+		{
+			Character.FollowPath(delta);
+			Global.UpdateSpriteOnVelocity(Character);
+
+			if (Character.CurrentAnimation != "walk")
+			{
+				Character.UpdateAnimation("walk");
+			}
+		}
 
 		public override void Exit()
 		{
@@ -56,9 +68,21 @@ public partial class CustomerAI : Node2D
 
 	public class GoToStation(Playable character) : CustomerState(character)
 	{
-		public override void Enter() => Character.PathfindCustomerStation();
+		public override void Enter()
+		{
+			Character.PathfindCustomerStation();
+		}
 
-		public override void Update(double delta) { }
+		public override void Update(double delta)
+		{
+			Character.FollowPath(delta);
+			Global.UpdateSpriteOnVelocity(Character);
+
+			if (Character.CurrentAnimation != "walk")
+			{
+				Character.UpdateAnimation("walk");
+			}
+		}
 
 		public override bool IsComplete => Character.NavigationPath.Count == 0;
 	}
@@ -70,10 +94,22 @@ public partial class CustomerAI : Node2D
 		{
 			// logic
 			timer = 0;
-			Character.IndicatorManager.MakeVisible(Character.IndicatorManager.QuestionIndicator);
+
 		}
 		// can fill visuals based on progress
-		public override void Update(double delta) => timer += delta;
+		public override void Update(double delta)
+		{
+			timer += delta;
+
+			if (Character.IndicatorManager.CurrentVisible != Character.IndicatorManager.QuestionIndicator)
+			{
+				Character.IndicatorManager.MakeVisible(Character.IndicatorManager.QuestionIndicator);
+			}
+			if (Character.CurrentAnimation != "idle")
+			{
+				Character.UpdateAnimation("idle");
+			}
+		}
 
 		public override void Exit()
 		{
@@ -89,6 +125,11 @@ public partial class CustomerAI : Node2D
 	{
 		public override bool IsComplete => Character.OrderServed == true;
 
+		public override void Update(double delta)
+		{
+
+		}
+
 		public override void Exit()
 		{
 			Character.OrderServed = false;
@@ -102,10 +143,21 @@ public partial class CustomerAI : Node2D
 		{
 			// logic
 			timer = 0;
-			Character.IndicatorManager.MakeVisible(Character.IndicatorManager.EatingIndicator);
 		}
 		// can fill visuals based on progress
-		public override void Update(double delta) => timer += delta;
+		public override void Update(double delta)
+		{
+			timer += delta;
+
+			if (Character.IndicatorManager.CurrentVisible != Character.IndicatorManager.EatingIndicator)
+			{
+				Character.IndicatorManager.MakeVisible(Character.IndicatorManager.EatingIndicator);
+			}
+			if (Character.CurrentAnimation != "idle")
+			{
+				Character.UpdateAnimation("idle");
+			}
+		}
 
 		public override void Exit()
 		{

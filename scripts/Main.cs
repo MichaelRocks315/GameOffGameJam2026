@@ -16,6 +16,8 @@ public partial class Main : Node2D
 	public bool DrawDebugJobPaths { get; set; } = false;
 	public bool DrawDebugEntityInfo { get; set; } = false;
 	public bool DrawDebugLOSInfo { get; set; } = false;
+	public bool DrawDebugEnemyAreaInfo { get; set; } = false;
+
 	private bool needs_draw_update = true;
 	private readonly List<Vector2[]> debugNavigationPaths = [];
 	private readonly List<List<Vector2I>> debugJobPaths = [];
@@ -191,8 +193,9 @@ public partial class Main : Node2D
 				string chartype = $"Type: {character.CharacterType}";
 				string job = $"Job: {character.JobStateMachine?.Current?.GetType().Name ?? "None"}";
 				string customer = $"Customer: {character.CustomerStateMachine?.Current?.GetType().Name ?? "None"}";
+				string enemy = $"Enemy: {character.EnemyStateMachine?.Current?.GetType().Name ?? "None"}";
 
-				string text = hp + "\n" + chartype + "\n" + job + "\n" + customer;
+				string text = hp + "\n" + chartype + "\n" + job + "\n" + customer + "\n" + enemy;
 
 				// shrink and draw below chracter
 				DrawSetTransform(ToLocal(character.GlobalPosition) + new Vector2(-20, 25), 0, Vector2.One / zoom);
@@ -203,6 +206,7 @@ public partial class Main : Node2D
 			DrawUpdate();
 		}
 
+		// los tracers
 		if (DrawDebugLOSInfo)
 		{
 			PhysicsDirectSpaceState2D space = GetWorld2D().DirectSpaceState;
@@ -211,11 +215,13 @@ public partial class Main : Node2D
 			{
 				if (character.CharacterType != Playable.Type.Enemy) continue;
 
+				if (character.Target is null) continue;
+
 				PhysicsShapeQueryParameters2D query = new()
 				{
 					Shape = character.CollisionHitbox.Shape,
 					Transform = character.CollisionHitbox.GlobalTransform,
-					Motion = Global.Instance.Player.GlobalPosition - character.GlobalPosition,
+					Motion = character.Target.GlobalPosition - character.GlobalPosition,
 					CollisionMask = 1,
 					Exclude = [character.GetRid()],
 				};
@@ -227,6 +233,19 @@ public partial class Main : Node2D
 				DrawLine(start, stop, color, width: 5f);
 				DrawLine(stop, end, new Color(color, 0.25f), width: 5f);
 				DrawCircle(stop, 3, color);
+			}
+			DrawUpdate();
+		}
+
+		if (DrawDebugEnemyAreaInfo)
+		{
+			foreach (Playable character in playables)
+			{
+				if (character.CharacterType != Playable.Type.Enemy) continue;
+				Vector2 pos = ToLocal(character.GlobalPosition);
+
+				DrawCircle(pos, character.DetectionRange, new Color(1, 1, 0, 0.6f));
+				DrawCircle(pos, character.ScareRange, new Color(1, 0.5f, 0.5f, 0.6f));
 			}
 			DrawUpdate();
 		}

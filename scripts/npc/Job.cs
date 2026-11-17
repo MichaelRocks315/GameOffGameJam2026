@@ -57,9 +57,22 @@ public partial class Job : Node2D
 
 	public class GoToWorkstation(Playable character) : JobState(character)
 	{
-		public override void Enter() => Character.PathfindWorkstation();
+		public override void Enter()
+		{
+			Character.PathfindWorkstation();
+		}
 
-		public override void Update(double delta) { }
+		public override void Update(double delta)
+		{
+			Character.FollowPath(delta);
+
+			Global.UpdateSpriteOnVelocity(Character);
+
+			if (Character.CurrentAnimation != "walk")
+			{
+				Character.UpdateAnimation("walk");
+			}
+		}
 
 		public override bool IsComplete => Character.NavigationPath.Count == 0;
 	}
@@ -72,7 +85,15 @@ public partial class Job : Node2D
 			// logic
 			timer = 0;
 		}
-		public override void Update(double delta) => timer += delta;
+		public override void Update(double delta)
+		{
+			timer += delta;
+
+			if (Character.CurrentAnimation != "idle")
+			{
+				Character.UpdateAnimation("idle");
+			}
+		}
 		public override bool IsComplete => timer >= duration;
 	}
 
@@ -108,7 +129,17 @@ public partial class Job : Node2D
 			Character.NavigationPath = new(tiles);
 		}
 
-		public override void Update(double delta) { }
+		public override void Update(double delta)
+		{
+			Character.FollowPath(delta);
+
+			Global.UpdateSpriteOnVelocity(Character);
+
+			if (Character.CurrentAnimation != "walk")
+			{
+				Character.UpdateAnimation("walk");
+			}
+		}
 
 		public override void Exit() { }
 
@@ -123,23 +154,32 @@ public partial class Job : Node2D
 
 	public class ServeCustomer(Playable character, ServerContext context) : JobState(character)
 	{
-		private bool customerFound = false;
-		public override void Enter() { }
+		private bool customerFound;
+		public override void Enter()
+		{
+			customerFound = false;
+			Character.NavigationPath.Clear();
+		}
 
 		public override void Update(double delta)
 		{
-			if (!customerFound)
+			if (!customerFound && Global.Instance.Main.CustomerManager.Orders.Count > 0)
 			{
-				if (Global.Instance.Main.CustomerManager.Orders.Count > 0)
-				{
-					Playable customer = Global.Instance.Main.CustomerManager.Orders.Dequeue(); PlayableLayer PlayableLayer = Global.Instance.Main.PlayableLayer;
-					Vector2I from = PlayableLayer.TileAt(Character.GlobalPosition);
-					Vector2I to = customer.CustomerStation.GridCoordinate;
+				Playable customer = Global.Instance.Main.CustomerManager.Orders.Dequeue(); PlayableLayer PlayableLayer = Global.Instance.Main.PlayableLayer;
+				Vector2I from = PlayableLayer.TileAt(Character.GlobalPosition);
+				Vector2I to = customer.CustomerStation.GridCoordinate;
 
-					Character.NavigationPath = PlayableLayer.FindPath(from, to);
-					context.Customer = customer;
-					customerFound = true;
-				}
+				Character.NavigationPath = PlayableLayer.FindPath(from, to);
+				context.Customer = customer;
+				customerFound = true;
+			}
+			Character.FollowPath(delta);
+
+			Global.UpdateSpriteOnVelocity(Character);
+
+			if (Character.CurrentAnimation != "walk")
+			{
+				Character.UpdateAnimation("walk");
 			}
 		}
 
@@ -159,7 +199,16 @@ public partial class Job : Node2D
 			// logic
 			timer = 0;
 		}
-		public override void Update(double delta) => timer += delta;
+		public override void Update(double delta)
+		{
+			timer += delta;
+
+
+			if (Character.CurrentAnimation != "idle")
+			{
+				Character.UpdateAnimation("idle");
+			}
+		}
 		public override void Exit()
 		{
 			context.Customer.OrderServed = true;

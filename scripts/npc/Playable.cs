@@ -33,10 +33,20 @@ public partial class Playable : CharacterBody2D
 	[ExportGroup("Enemy")]
 	[Export]
 	public double RepathInterval { get; private set; } = 0.3;
+	[Export]
+	public float DetectionRange { get; private set; } = 200;
+	[Export]
+	public float ScareRange { get; private set; } = 75;
 
 	// internal data
+	public Vector2I PreviousGridPosition { get; private set; } = Vector2I.Zero;
+	public Vector2I CurrentGridPosition { get; private set; } = Vector2I.Zero;
+	public String CurrentAnimation { get; private set; }
 	public bool UpdateVisuals { get; set; } = true;
 	public bool IsPossessed { get; set; } = false;
+	public Playable Target { get; set; }
+	public Playable ScaredBy { get; set; }
+	public bool Scared => ScaredBy is not null;
 	private double repathTimer = 0;
 
 
@@ -46,6 +56,8 @@ public partial class Playable : CharacterBody2D
 	public Queue<Vector2I> NavigationPath { get; set; } = [];
 	public StateMachine<JobState> JobStateMachine { get; set; }
 	public StateMachine<CustomerState> CustomerStateMachine { get; set; }
+	public StateMachine<EnemyState> EnemyStateMachine { get; set; }
+
 	public bool OrderServed { get; set; }
 
 	// nodes
@@ -99,38 +111,25 @@ public partial class Playable : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
+		PreviousGridPosition = CurrentGridPosition;
+		CurrentGridPosition = playableLayer.TileAt(GlobalPosition);
+
 		if (CharacterType is Type.Employee or Type.Customer)
 		{
 			if (!IsPossessed)
 			{
 				JobStateMachine?.Update(delta);
 				CustomerStateMachine?.Update(delta);
-				FollowPath(delta);
 			}
 		}
 		else if (CharacterType is Type.Enemy)
 		{
-			UpdateEnemy(delta);
-		}
-
-		// visuals
-		if (UpdateVisuals)
-		{
-			if (Velocity.X > 0.5 || Velocity.X < -0.5 || Velocity.Y > 0.5 || Velocity.Y < -0.5)
-			{
-				Sprite.Animation = "walk";
-				Sprite.Play();
-			}
-			else
-			{
-				Sprite.Animation = "idle";
-				Sprite.Play();
-			}
-			Global.UpdateSpriteOnVelocity(Sprite, this.Velocity, Speed);
+			EnemyStateMachine?.Update(delta);
 		}
 	}
 
-	private void FollowPath(double delta, Vector2? directTarget = null)
+	public void FollowPath(double delta, Vector2? directTarget = null)
 	{
 		PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
 		Vector2 desired = Vector2.Zero;
@@ -169,41 +168,7 @@ public partial class Playable : CharacterBody2D
 		return playableLayer.ToGlobal(playableLayer.MapToLocal(cell));
 	}
 
-	private void UpdateEnemy(double delta)
-	{
-		repathTimer += delta;
-
-		PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
-		Player player = Global.Instance.Player;
-
-		// if can see player, directly go after them
-		if (LOS(player.GlobalPosition))
-		{
-			NavigationPath.Clear();
-			FollowPath(delta, player.GlobalPosition);
-			return;
-		}
-
-		// recalculate:
-		// - every RepathInterval
-		// - if the player moves
-		// - out of nav
-		if (repathTimer >= RepathInterval || player.CurrentGridPosition != player.PreviousGridPosition || NavigationPath.Count == 0)
-		{
-			repathTimer = 0;
-			NavigationPath = playableLayer.FindPath(playableLayer.TileAt(GlobalPosition), player.CurrentGridPosition);
-
-			// throw away first one
-			if (NavigationPath.Count > 1)
-			{
-				NavigationPath.Dequeue();
-			}
-		}
-
-		FollowPath(delta);
-	}
-
-	private bool LOS(Vector2 position)
+	public bool LOS(Vector2 position)
 	{
 		var query = new PhysicsShapeQueryParameters2D
 		{
@@ -302,7 +267,14 @@ public partial class Playable : CharacterBody2D
 		// possibly prevent work progress until they return into station hitbox
 
 		// visuals
-		IndicatorManager.Reset();
+		if (Scared)
+		{
+			IndicatorManager.MakeVisible(IndicatorManager.ScaredIndicator);
+		}
+		else
+		{
+			IndicatorManager.Reset();
+		}
 	}
 
 	public void Heal(int amount)
@@ -330,5 +302,49 @@ public partial class Playable : CharacterBody2D
 		// logic
 		if (IsQueuedForDeletion()) return;
 		QueueFree();
+	}
+
+	public override void _ExitTree()
+	{
+		Unscare();
+	}
+
+
+	public void UpdateAnimation(string anim)
+	{
+		if (anim == CurrentAnimation) return;
+
+		CurrentAnimation = anim;
+		Sprite.Play(anim);
+	}
+
+	public void Scare()
+	{
+		if (Target is null || Target.Scared) return;
+
+		// logic
+		if (Target.JobStateMachine is not null) Target.JobStateMachine.Paused = true;
+		if (Target.CustomerStateMachine is not null) Target.CustomerStateMachine.Paused = true;
+		Target.ScaredBy = this;
+		Target.Velocity = Vector2.Zero;
+
+		// visuals
+		if (!Target.IsPossessed)
+		{
+			Target.IndicatorManager.MakeVisible(Target.IndicatorManager.ScaredIndicator);
+			Target.UpdateAnimation("idle");
+		}
+	}
+
+	public void Unscare()
+	{
+		if (Target is null || Target.ScaredBy != this) return;
+
+		// logic
+		if (Target.JobStateMachine is not null) Target.JobStateMachine.Paused = false;
+		if (Target.CustomerStateMachine is not null) Target.CustomerStateMachine.Paused = false;
+		Target.ScaredBy = null;
+
+		Target.IndicatorManager.Reset();
 	}
 }

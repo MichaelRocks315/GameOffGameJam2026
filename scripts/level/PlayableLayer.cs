@@ -33,15 +33,15 @@ public partial class PlayableLayer : TileMapLayer
 					AStar.SetPointSolid(cell);
 				}
 
-				// cells closer to wall are weighted more
-				foreach (Vector2I dir in directions)
-				{
-					if (!AStar.IsInBoundsv(cell + dir) || AStar.IsPointSolid(cell + dir))
-					{
-						AStar.SetPointWeightScale(cell, 10f);
-						break;
-					}
-				}
+				// // cells closer to wall are weighted more
+				// foreach (Vector2I dir in directions)
+				// {
+				// 	if (!AStar.IsInBoundsv(cell + dir) || AStar.IsPointSolid(cell + dir))
+				// 	{
+				// 		AStar.SetPointWeightScale(cell, 10f);
+				// 		break;
+				// 	}
+				// }
 			}
 		}
 	}
