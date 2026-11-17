@@ -6,11 +6,11 @@ using Godot;
 public partial class Player : CharacterBody2D
 {
 	[Export]
-	public float speed = 200f;
+	public float Speed { get; private set; } = 200f;
 	[Export]
-	public float acceleration = 1000f;
+	public float Acceleration { get; private set; } = 1000f;
 	[Export]
-	public float friction = 2000f;
+	public float Friction { get; private set; } = 2000f;
 
 	public AnimatedSprite2D Sprite { get; private set; }
 	public Vector2I PreviousGridPosition { get; private set; } = Vector2I.Zero;
@@ -67,7 +67,7 @@ public partial class Player : CharacterBody2D
 		if (input_dir != Vector2.Zero)
 		{
 			// logic
-			this.Velocity = this.Velocity.MoveToward(input_dir * speed, acceleration * (float)delta);
+			this.Velocity = this.Velocity.MoveToward(input_dir * Speed, Acceleration * (float)delta);
 			// move attack hitbox
 			float attackGap = 3;
 			AttackBox.Position = attackOriginalPos + input_dir.Normalized() * (attackGap + attackRadius);
@@ -79,7 +79,7 @@ public partial class Player : CharacterBody2D
 		}
 		else
 		{
-			this.Velocity = this.Velocity.MoveToward(Vector2.Zero, friction * (float)delta);
+			this.Velocity = this.Velocity.MoveToward(Vector2.Zero, Friction * (float)delta);
 			Sprite.Animation = "idle";
 			Sprite.Play();
 		}
@@ -133,6 +133,23 @@ public partial class Player : CharacterBody2D
 				case (Playable.Type.Employee):
 					break;
 			}
+		}
+
+		// visuals
+		UpdateFacing();
+	}
+
+	public void UpdateFacing()
+	{
+		// don't swap within 5% of speed
+		float swap = Speed * 0.05f;
+		if (Velocity.X < -swap)
+		{
+			Sprite.FlipH = true;
+		}
+		else if (Velocity.X > swap)
+		{
+			Sprite.FlipH = false;
 		}
 	}
 

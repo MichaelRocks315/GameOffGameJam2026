@@ -49,12 +49,6 @@ public partial class CustomerAI : Node2D
 		public override void Update(double delta)
 		{
 			Character.FollowPath(delta);
-			Global.UpdateSpriteOnVelocity(Character);
-
-			if (Character.CurrentAnimation != "walk")
-			{
-				Character.UpdateAnimation("walk");
-			}
 		}
 
 		public override void Exit()
@@ -76,12 +70,6 @@ public partial class CustomerAI : Node2D
 		public override void Update(double delta)
 		{
 			Character.FollowPath(delta);
-			Global.UpdateSpriteOnVelocity(Character);
-
-			if (Character.CurrentAnimation != "walk")
-			{
-				Character.UpdateAnimation("walk");
-			}
 		}
 
 		public override bool IsComplete => Character.NavigationPath.Count == 0;
@@ -100,22 +88,12 @@ public partial class CustomerAI : Node2D
 		public override void Update(double delta)
 		{
 			timer += delta;
-
-			if (Character.IndicatorManager.CurrentVisible != Character.IndicatorManager.QuestionIndicator)
-			{
-				Character.IndicatorManager.MakeVisible(Character.IndicatorManager.QuestionIndicator);
-			}
-			if (Character.CurrentAnimation != "idle")
-			{
-				Character.UpdateAnimation("idle");
-			}
 		}
 
 		public override void Exit()
 		{
 			Global.Instance.Main.CustomerManager.Orders.Enqueue(Character);
 			Character.OrderServed = false;
-			Character.IndicatorManager.Reset();
 		}
 
 		public override bool IsComplete => timer >= duration;
@@ -125,10 +103,7 @@ public partial class CustomerAI : Node2D
 	{
 		public override bool IsComplete => Character.OrderServed == true;
 
-		public override void Update(double delta)
-		{
-
-		}
+		public override void Update(double delta) { }
 
 		public override void Exit()
 		{
@@ -148,22 +123,11 @@ public partial class CustomerAI : Node2D
 		public override void Update(double delta)
 		{
 			timer += delta;
-
-			if (Character.IndicatorManager.CurrentVisible != Character.IndicatorManager.EatingIndicator)
-			{
-				Character.IndicatorManager.MakeVisible(Character.IndicatorManager.EatingIndicator);
-			}
-			if (Character.CurrentAnimation != "idle")
-			{
-				Character.UpdateAnimation("idle");
-			}
 		}
 
 		public override void Exit()
 		{
 			// connect it to score
-
-			Character.IndicatorManager.Reset();
 		}
 
 		public override bool IsComplete => timer >= duration;

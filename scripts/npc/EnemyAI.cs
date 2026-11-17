@@ -13,8 +13,6 @@ public partial class EnemyAI : Node2D
 {
 	[Export]
 	public double RepathInterval { get; private set; } = 1;
-	[Export]
-	public bool Direction { get; private set; } = false;
 
 	public override void _Ready()
 	{

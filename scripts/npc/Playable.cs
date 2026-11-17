@@ -42,13 +42,12 @@ public partial class Playable : CharacterBody2D
 	public Vector2I PreviousGridPosition { get; private set; } = Vector2I.Zero;
 	public Vector2I CurrentGridPosition { get; private set; } = Vector2I.Zero;
 	public String CurrentAnimation { get; private set; }
-	public bool UpdateVisuals { get; set; } = true;
 	public bool IsPossessed { get; set; } = false;
 	public Playable Target { get; set; }
 	public Playable ScaredBy { get; set; }
 	public bool Scared => ScaredBy is not null;
 	private double repathTimer = 0;
-
+	private bool movedThisFrame = false;
 
 	// objects
 	public Workstation Workstation { get; set; }
@@ -108,13 +107,13 @@ public partial class Playable : CharacterBody2D
 		Health = MaxHealth;
 	}
 
-
 	public override void _PhysicsProcess(double delta)
 	{
 		PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
 		PreviousGridPosition = CurrentGridPosition;
 		CurrentGridPosition = playableLayer.TileAt(GlobalPosition);
 
+		movedThisFrame = false;
 		if (CharacterType is Type.Employee or Type.Customer)
 		{
 			if (!IsPossessed)
@@ -127,11 +126,78 @@ public partial class Playable : CharacterBody2D
 		{
 			EnemyStateMachine?.Update(delta);
 		}
+
+		// if no movement slow to a stop
+		if (!movedThisFrame && !IsPossessed)
+		{
+			Velocity = Velocity.MoveToward(Vector2.Zero, Acceleration * (float)delta);
+			MoveAndSlide();
+		}
+
+		// visuals
+		IndicatorManager.MakeVisible(GetIndicator());
+		UpdateAnimation(GetAnimation());
+		UpdateFacing();
+	}
+
+	private Sprite2D GetIndicator()
+	{
+		if (IsPossessed) return IndicatorManager.PossessionIndicator;
+		if (Scared) return IndicatorManager.ScaredIndicator;
+
+		object state = (object)CustomerStateMachine?.Current
+			?? (object)JobStateMachine?.Current
+			?? EnemyStateMachine?.Current;
+
+		return state switch
+		{
+			CustomerAI.OrderAtStation => IndicatorManager.QuestionIndicator,
+			CustomerAI.EatingFood => IndicatorManager.EatingIndicator,
+			EnemyAI.LookForTarget => IndicatorManager.QuestionIndicator,
+			EnemyAI.TrackTarget => IndicatorManager.ScaringIndicator,
+			_ => null,
+		};
+	}
+
+	private string GetAnimation()
+	{
+		bool moving = Velocity.LengthSquared() > 0.25f;
+
+		if (IsPossessed) return moving ? "walk" : "idle";
+		if (Scared) return "idle";
+
+		object state = (object)CustomerStateMachine?.Current
+			?? (object)JobStateMachine?.Current
+			?? EnemyStateMachine?.Current;
+
+		string anim = state switch
+		{
+			// CustomerAI. => "",
+			// EnemyAI. => "",
+			// Job.AtTable => "idle",
+			_ => null,
+		};
+
+		return anim ?? (moving ? "walk" : "idle");
+	}
+
+	public void UpdateFacing()
+	{
+		// don't swap within 5% of speed
+		float swap = Speed * 0.05f;
+		if (Velocity.X < -swap)
+		{
+			Sprite.FlipH = true;
+		}
+		else if (Velocity.X > swap)
+		{
+			Sprite.FlipH = false;
+		}
 	}
 
 	public void FollowPath(double delta, Vector2? directTarget = null)
 	{
-		PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
+		movedThisFrame = true;
 		Vector2 desired = Vector2.Zero;
 
 		if (directTarget is Vector2 target)
@@ -149,11 +215,10 @@ public partial class Playable : CharacterBody2D
 				if (to.Length() <= Speed * (float)delta)
 				{
 					NavigationPath.Dequeue();
+					continue;
 				}
-				else
-				{
-					desired = to.Normalized() * Speed;
-				}
+
+				desired = to.Normalized() * Speed;
 				break;
 			}
 		}
@@ -251,9 +316,6 @@ public partial class Playable : CharacterBody2D
 		// logic
 		IsPossessed = true;
 		JobStateMachine?.Reset();
-
-		// visuals
-		IndicatorManager.MakeVisible(IndicatorManager.PossessionIndicator);
 	}
 
 	public void UnPossessMe()
@@ -265,16 +327,6 @@ public partial class Playable : CharacterBody2D
 		PathfindWorkstation();
 
 		// possibly prevent work progress until they return into station hitbox
-
-		// visuals
-		if (Scared)
-		{
-			IndicatorManager.MakeVisible(IndicatorManager.ScaredIndicator);
-		}
-		else
-		{
-			IndicatorManager.Reset();
-		}
 	}
 
 	public void Heal(int amount)

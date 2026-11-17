@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://rfhyehh1dxdn" path="res://resources/eating.tres" id="7_1pvk0"]
 [ext_resource type="Texture2D" uid="uid://5j2idw8jjsku" path="res://resources/excla.tres" id="8_d1hd4"]
 [ext_resource type="Script" uid="uid://dea30go0u65so" path="res://scripts/npc/Hitbox.cs" id="8_spgf0"]
+[ext_resource type="Texture2D" uid="uid://doa7yjrhyvxhb" path="res://resources/scaring.tres" id="9_n4g7w"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rg0n6"]
 atlas = ExtResource("2_rg0n6")
@@ -116,6 +117,10 @@ texture = ExtResource("7_1pvk0")
 [node name="ScaredIndicator" type="Sprite2D" parent="IndicatorManager" unique_id=1352304001]
 unique_name_in_owner = true
 texture = ExtResource("8_d1hd4")
+
+[node name="ScaringIndicator" type="Sprite2D" parent="IndicatorManager" unique_id=2040517991]
+unique_name_in_owner = true
+texture = ExtResource("9_n4g7w")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1372735255]
 unique_name_in_owner = true

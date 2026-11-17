@@ -41,7 +41,6 @@ public partial class SeatsManager : Node2D
                     seat.character = character;
                     character.GlobalPosition = seat.node.GlobalPosition;
                     // make sprite face towards station
-                    character.UpdateVisuals = false;
                     character.Sprite.Stop();
                     character.Sprite.FlipH = Station.GlobalPosition.X < character.GlobalPosition.X;
                     return true;

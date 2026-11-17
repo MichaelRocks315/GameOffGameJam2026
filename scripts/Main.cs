@@ -189,13 +189,14 @@ public partial class Main : Node2D
 
 			foreach (Playable character in playables)
 			{
+				string vel = $"Vel: {character.Velocity.Round()}";
 				string hp = $"HP: {character.Health}";
 				string chartype = $"Type: {character.CharacterType}";
 				string job = $"Job: {character.JobStateMachine?.Current?.GetType().Name ?? "None"}";
 				string customer = $"Customer: {character.CustomerStateMachine?.Current?.GetType().Name ?? "None"}";
 				string enemy = $"Enemy: {character.EnemyStateMachine?.Current?.GetType().Name ?? "None"}";
 
-				string text = hp + "\n" + chartype + "\n" + job + "\n" + customer + "\n" + enemy;
+				string text = vel + "\n" + hp + "\n" + chartype + "\n" + job + "\n" + customer + "\n" + enemy;
 
 				// shrink and draw below chracter
 				DrawSetTransform(ToLocal(character.GlobalPosition) + new Vector2(-20, 25), 0, Vector2.One / zoom);

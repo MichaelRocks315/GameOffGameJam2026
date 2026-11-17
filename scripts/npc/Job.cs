@@ -65,13 +65,6 @@ public partial class Job : Node2D
 		public override void Update(double delta)
 		{
 			Character.FollowPath(delta);
-
-			Global.UpdateSpriteOnVelocity(Character);
-
-			if (Character.CurrentAnimation != "walk")
-			{
-				Character.UpdateAnimation("walk");
-			}
 		}
 
 		public override bool IsComplete => Character.NavigationPath.Count == 0;
@@ -88,11 +81,6 @@ public partial class Job : Node2D
 		public override void Update(double delta)
 		{
 			timer += delta;
-
-			if (Character.CurrentAnimation != "idle")
-			{
-				Character.UpdateAnimation("idle");
-			}
 		}
 		public override bool IsComplete => timer >= duration;
 	}
@@ -132,13 +120,6 @@ public partial class Job : Node2D
 		public override void Update(double delta)
 		{
 			Character.FollowPath(delta);
-
-			Global.UpdateSpriteOnVelocity(Character);
-
-			if (Character.CurrentAnimation != "walk")
-			{
-				Character.UpdateAnimation("walk");
-			}
 		}
 
 		public override void Exit() { }
@@ -174,13 +155,6 @@ public partial class Job : Node2D
 				customerFound = true;
 			}
 			Character.FollowPath(delta);
-
-			Global.UpdateSpriteOnVelocity(Character);
-
-			if (Character.CurrentAnimation != "walk")
-			{
-				Character.UpdateAnimation("walk");
-			}
 		}
 
 		public override void Exit()
@@ -202,12 +176,6 @@ public partial class Job : Node2D
 		public override void Update(double delta)
 		{
 			timer += delta;
-
-
-			if (Character.CurrentAnimation != "idle")
-			{
-				Character.UpdateAnimation("idle");
-			}
 		}
 		public override void Exit()
 		{

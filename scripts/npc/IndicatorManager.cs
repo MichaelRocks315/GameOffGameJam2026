@@ -8,6 +8,7 @@ public partial class IndicatorManager : Node2D
 	public Sprite2D QuestionIndicator { get; private set; }
 	public Sprite2D EatingIndicator { get; private set; }
 	public Sprite2D ScaredIndicator { get; private set; }
+	public Sprite2D ScaringIndicator { get; private set; }
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -16,6 +17,7 @@ public partial class IndicatorManager : Node2D
 		QuestionIndicator = GetNode<Sprite2D>("%QuestionIndicator");
 		EatingIndicator = GetNode<Sprite2D>("%EatingIndicator");
 		ScaredIndicator = GetNode<Sprite2D>("%ScaredIndicator");
+		ScaringIndicator = GetNode<Sprite2D>("%ScaringIndicator");
 	}
 
 	public void Reset()
