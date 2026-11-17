@@ -15,7 +15,7 @@ namespace game.scripts.logic
 	public class StateMachine<ProvidedStateClass>
 			where ProvidedStateClass : State<ProvidedStateClass>
 	{
-        public bool Paused { get; set; } = false;
+		public bool Paused { get; set; } = false;
 		public ProvidedStateClass Current { get; private set; }
 		public ProvidedStateClass Initial { get; private set; }
 		public event Action<ProvidedStateClass, ProvidedStateClass> StateChanged;
@@ -48,9 +48,9 @@ namespace game.scripts.logic
 			return true;
 		}
 
-        public void Update(double delta)
-        {
-            if (Current == null || Paused) return;
+		public void Update(double delta)
+		{
+			if (Current == null || Paused) return;
 
 			Current.Update(delta);
 

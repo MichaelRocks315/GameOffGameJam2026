@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b8akuhgmqkhgg" path="res://ui/Debug.cs" id="1_6uocp"]
 [ext_resource type="Theme" uid="uid://doewviiqgrdyt" path="res://themes/debug_font.tres" id="2_6dim7"]
 [ext_resource type="Script" uid="uid://demt0mx1x7yqh" path="res://ui/user_interface/PossessingStateLabel.cs" id="2_pr2xf"]
+[ext_resource type="Script" uid="uid://dk6h6v1pjd3jp" path="res://ui/user_interface/Score.cs" id="4_0v0ox"]
 [ext_resource type="Script" uid="uid://dgcy36jybk4ep" path="res://ui/user_interface/EntityColliders.cs" id="4_ktc0j"]
 [ext_resource type="Script" uid="uid://c0iydjds6b5dw" path="res://ui/user_interface/TileColliders.cs" id="5_r806p"]
 [ext_resource type="Script" uid="uid://owtabjvbylcp" path="res://ui/user_interface/NavigationPaths.cs" id="6_250ii"]
@@ -52,6 +53,16 @@ layout_mode = 2
 theme = ExtResource("2_6dim7")
 text = "Possessing"
 script = ExtResource("2_pr2xf")
+
+[node name="Likes" type="HSlider" parent="Foldable/HBoxContainer/FoldableContainer2/VBoxContainer2" unique_id=1202546435]
+layout_mode = 2
+max_value = 5.0
+script = ExtResource("4_0v0ox")
+
+[node name="Dislikes" type="HSlider" parent="Foldable/HBoxContainer/FoldableContainer2/VBoxContainer2" unique_id=992115954]
+layout_mode = 2
+max_value = 5.0
+script = ExtResource("4_0v0ox")
 
 [node name="FoldableContainer" type="FoldableContainer" parent="Foldable/HBoxContainer" unique_id=944174040]
 layout_mode = 2

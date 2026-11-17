@@ -165,6 +165,8 @@ public partial class Player : CharacterBody2D
 
 		// visuals
 		Sprite.Visible = false;
+		ToggleWorkstationCircles(true);
+		
 	}
 
 	public void UnPossess()
@@ -178,6 +180,7 @@ public partial class Player : CharacterBody2D
 
 		// visuals
 		Sprite.Visible = true;
+		ToggleWorkstationCircles(false);
 	}
 
 	private void OnAreaEntered(Area2D area)
@@ -195,6 +198,21 @@ public partial class Player : CharacterBody2D
 		{
 			if (!character.Possessable) return;
 			if (possesionCandidates.Contains(character)) possesionCandidates.Remove(character);
+		}
+	}
+
+	public void ToggleWorkstationCircles(bool on)
+	{
+			foreach (Workstation station in GetTree().GetNodesInGroup(Global.NodeGroup.Workstation.ToString()).OfType<Workstation>().ToList())
+		{
+			if (on)
+			{
+				station.Circle.Show();
+			}
+			else
+			{
+				station.Circle.Hide();
+			}
 		}
 	}
 }

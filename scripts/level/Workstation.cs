@@ -32,9 +32,14 @@ public partial class Workstation : StaticBody2D
 	public Vector2I GridCoordinate { get; private set; }
 	public Node2D Pathfinder { get; private set; }
 	public Job Job { get; private set; }
-	protected TextureProgressBar progressBar;
-	protected Timer timer;
-	protected GpuParticles2D fire;
+	protected TextureProgressBar ProgressBar;
+	protected Timer Timer;
+	protected GpuParticles2D Fire;
+
+	public Sprite2D Circle;
+	protected AtlasTexture RedCircle;
+	protected AtlasTexture GreenCircle;
+
 	private class Candidate(Playable character)
 	{
 		public Playable character = character;
@@ -54,14 +59,22 @@ public partial class Workstation : StaticBody2D
 		AddToGroup(Global.NodeGroup.Workstation.ToString());
 
 		Job = GetNode<Job>("%Job");
-		progressBar = GetNode<TextureProgressBar>("TextureProgressBar");
+		ProgressBar = GetNode<TextureProgressBar>("TextureProgressBar");
 		WorkstationArea = GetNode<WorkstationArea>("%WorkstationArea");
-		timer = GetNode<Timer>("Timer");
-		fire = GetNode<GpuParticles2D>("FireParticle");
+		Timer = GetNode<Timer>("Timer");
+		Fire = GetNode<GpuParticles2D>("FireParticle");
+
+		Circle = GetNode<Sprite2D>("%Circle");
+		RedCircle = GD.Load<AtlasTexture>("res://resources/red_circle.tres");
+		GreenCircle = GD.Load<AtlasTexture>("res://resources/green_circle.tres");
+		Circle.Texture = GreenCircle;
+		Circle.Hide();
+
+
 		Pathfinder = GetNode<Node2D>("%Pathfinder");
 
-		timer.Timeout += OnTimerTimeout;
-		timer.Start();
+		Timer.Timeout += OnTimerTimeout;
+		Timer.Start();
 
 		// figure out how to get this stuff better
 		GridCoordinate = Global.Instance.Main.PlayableLayer.TileAt(Pathfinder.GlobalPosition);
@@ -108,17 +121,17 @@ public partial class Workstation : StaticBody2D
 			StationIdle();
 		}
 
-		fire.AmountRatio = (float)((progressBar.MaxValue / 2 - progressBar.Value) / (progressBar.MaxValue / 2));
+		Fire.AmountRatio = (float)((ProgressBar.MaxValue / 2 - ProgressBar.Value) / (ProgressBar.MaxValue / 2));
 	}
 
 	protected virtual void StationWorked()
 	{
-		progressBar.Value += RateOfGain;
+		ProgressBar.Value += RateOfGain;
 	}
 
 	protected virtual void StationIdle()
 	{
-		progressBar.Value += RateOfLoss;
+		ProgressBar.Value += RateOfLoss;
 	}
 
 	public void AddToStation(Playable character)
@@ -129,6 +142,12 @@ public partial class Workstation : StaticBody2D
 		RemoveFromCandidates(character);
 
 		character.Workstation = this;
+
+		//update groups
+		character.AddToGroup(Global.NodeGroup.WorkingEmployee.ToString());
+		character.RemoveFromGroup(Global.NodeGroup.FreeEmployee.ToString());
+		//visuals
+		Circle.Texture = RedCircle;
 
 		// type specific code goes here
 		switch (WorkstationType)
@@ -147,6 +166,13 @@ public partial class Workstation : StaticBody2D
 		currentWorkers.Remove(character);
 		character.JobStateMachine = null;
 		character.NavigationPath.Clear();
+
+		//update groups
+		character.AddToGroup(Global.NodeGroup.FreeEmployee.ToString());
+		character.RemoveFromGroup(Global.NodeGroup.WorkingEmployee.ToString());
+
+		//visuals
+		Circle.Texture = GreenCircle;
 	}
 
 	public void AddToCandidates(Playable character)

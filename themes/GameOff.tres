@@ -1,0 +1,19 @@
+[gd_resource type="Theme" format=3 uid="uid://dycqh5g1nx7eu"]
+
+[ext_resource type="Texture2D" uid="uid://bamjupwh88jqd" path="res://assets/sprites/9PatchRect3x-export.png" id="1_p57ug"]
+[ext_resource type="FontFile" uid="uid://g5wp5g4lmeb4" path="res://assets/fonts/PixelifySans-Regular.ttf" id="2_nb31s"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p57ug"]
+texture = ExtResource("1_p57ug")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 24.0
+
+[resource]
+default_font = ExtResource("2_nb31s")
+MarginContainer/constants/margin_bottom = 10
+MarginContainer/constants/margin_left = 10
+MarginContainer/constants/margin_right = 10
+MarginContainer/constants/margin_top = 10
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_p57ug")

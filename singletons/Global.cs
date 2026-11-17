@@ -25,6 +25,9 @@ public partial class Global : Node
 		Workstation,
 		CustomerStation,
 		Spawn,
+		WorkingEmployee,
+		FreeEmployee,
+		Customer
 	}
 
 	public static readonly Vector2I TILE_SIZE = new(16, 16);

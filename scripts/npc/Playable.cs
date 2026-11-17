@@ -91,6 +91,7 @@ public partial class Playable : CharacterBody2D
 				Workable = true;
 				Possessable = true;
 				MaxHealth = 20;
+				AddToGroup(Global.NodeGroup.FreeEmployee.ToString());
 				break;
 			case Type.Enemy:
 				Workable = false;
@@ -102,6 +103,7 @@ public partial class Playable : CharacterBody2D
 				Workable = false;
 				Possessable = false;
 				MaxHealth = 10;
+				AddToGroup(Global.NodeGroup.Customer.ToString());
 				break;
 		}
 		Health = MaxHealth;

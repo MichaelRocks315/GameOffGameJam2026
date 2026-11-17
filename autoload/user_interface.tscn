@@ -1,25 +1,108 @@
 [gd_scene format=3 uid="uid://dj0i5qisx0dcj"]
 
 [ext_resource type="Script" uid="uid://o3nh5bd5akf3" path="res://ui/user_interface/UserInterface.cs" id="1_pjpiv"]
+[ext_resource type="Theme" uid="uid://dycqh5g1nx7eu" path="res://themes/GameOff.tres" id="2_402pk"]
 [ext_resource type="PackedScene" uid="uid://cyyo3d8dlhuro" path="res://ui/pause_menu/pause_menu.tscn" id="2_h1gkh"]
 [ext_resource type="PackedScene" uid="uid://ccexmihhiyc7w" path="res://ui/user_interface/debug.tscn" id="3_h1gkh"]
+[ext_resource type="Texture2D" uid="uid://dhteeg284qer1" path="res://resources/chef.tres" id="3_hirr3"]
+[ext_resource type="PackedScene" uid="uid://c1eq762vkxtoo" path="res://autoload/health_bar.tscn" id="4_w3o2h"]
+[ext_resource type="Texture2D" uid="uid://bdu7ntwyxyggd" path="res://resources/burgers.tres" id="5_ayvtl"]
+[ext_resource type="Texture2D" uid="uid://dfjqrtjym0nh" path="res://resources/person.tres" id="6_utstk"]
+[ext_resource type="Texture2D" uid="uid://dikhnighayrpo" path="res://resources/question.tres" id="7_cuhya"]
 
 [node name="UserInterface" type="CanvasLayer" unique_id=274768516]
 script = ExtResource("1_pjpiv")
 
-[node name="Hud" type="Control" parent="." unique_id=641667832]
-unique_name_in_owner = true
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1099129264]
+offset_right = 290.0
+offset_bottom = 164.0
+mouse_filter = 2
 
-[node name="PauseMenu" parent="." unique_id=1831185099 instance=ExtResource("2_h1gkh")]
+[node name="Container" type="PanelContainer" parent="VBoxContainer" unique_id=1495110066]
+z_index = 4
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("2_402pk")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Container" unique_id=630211881]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="HealthBar" parent="VBoxContainer/Container/HBoxContainer" unique_id=15386140 instance=ExtResource("4_w3o2h")]
 unique_name_in_owner = true
+layout_mode = 2
+
+[node name="WorkingEmployees" type="HBoxContainer" parent="VBoxContainer/Container/HBoxContainer" unique_id=425571439]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Container/HBoxContainer/WorkingEmployees" unique_id=933042523]
+layout_mode = 2
+texture = ExtResource("3_hirr3")
+expand_mode = 2
+
+[node name="WorkingCustomerCount" type="Label" parent="VBoxContainer/Container/HBoxContainer/WorkingEmployees" unique_id=1283513962]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+text = "Employees"
+
+[node name="EmptyWorkstations" type="HBoxContainer" parent="VBoxContainer/Container/HBoxContainer" unique_id=674623271]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Container/HBoxContainer/EmptyWorkstations" unique_id=518316629]
+layout_mode = 2
+texture = ExtResource("5_ayvtl")
+expand_mode = 2
+
+[node name="EmptyStationCount" type="Label" parent="VBoxContainer/Container/HBoxContainer/EmptyWorkstations" unique_id=85308699]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Empty Stations"
+metadata/_edit_use_anchors_ = true
+
+[node name="Customers" type="HBoxContainer" parent="VBoxContainer/Container/HBoxContainer" unique_id=1778375872]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Container/HBoxContainer/Customers" unique_id=2036757783]
+layout_mode = 2
+texture = ExtResource("6_utstk")
+expand_mode = 2
+
+[node name="CustomerCount" type="Label" parent="VBoxContainer/Container/HBoxContainer/Customers" unique_id=1953631074]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Customers"
+metadata/_edit_use_anchors_ = true
+
+[node name="FreeEmployees" type="HBoxContainer" parent="VBoxContainer/Container/HBoxContainer" unique_id=1227686022]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Container/HBoxContainer/FreeEmployees" unique_id=1067903341]
+layout_mode = 2
+texture = ExtResource("7_cuhya")
+expand_mode = 2
+
+[node name="FreeEmployeeCount" type="Label" parent="VBoxContainer/Container/HBoxContainer/FreeEmployees" unique_id=1703699827]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+text = "Employees"
 
 [node name="Debug" parent="." unique_id=800142232 instance=ExtResource("3_h1gkh")]
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
+offset_top = 68.0
+offset_right = 1152.0
+offset_bottom = 68.0
 grow_horizontal = 1
 grow_vertical = 1
+
+[node name="PauseMenu" parent="." unique_id=1831185099 instance=ExtResource("2_h1gkh")]
+unique_name_in_owner = true
+visible = false

@@ -58,7 +58,7 @@ size = Vector2(11, 3)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_spgf0"]
 resource_local_to_scene = true
-radius = 50.0
+radius = 27.166155
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rg0n6"]
 radius = 23.194826
