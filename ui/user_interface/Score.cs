@@ -1,6 +1,6 @@
+using System;
 using game.ui.user_interface;
 using Godot;
-using System;
 
 public partial class Score : HSlider
 {
@@ -23,13 +23,13 @@ public partial class Score : HSlider
 	{
 		if (nodeName == "Likes")
 		{
-			UserInterface.Instance.Likes = ((int)value);
+			UserInterface.Instance.Hud.Likes = ((int)value);
 		}
 		if (nodeName == "Dislikes")
 		{
-			UserInterface.Instance.Dislikes = ((int)value);
+			UserInterface.Instance.Hud.Dislikes = ((int)value);
 		}
-		UserInterface.Instance.updateHUDHealth();
-		
+		UserInterface.Instance.Hud.updateHUDHealth();
+
 	}
 }
