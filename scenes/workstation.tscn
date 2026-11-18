@@ -47,7 +47,7 @@ atlas = ExtResource("3_10ak5")
 region = Rect2(298, 21, 55, 5)
 margin = Rect2(1, 1, 1, 1)
 
-[sub_resource type="Curve2D" id="Curve2D_awt8d"]
+[sub_resource type="Curve2D" id="Curve2D_hs6r8"]
 resource_local_to_scene = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qq81q"]
@@ -75,7 +75,25 @@ amount_ratio = 0.0
 lifetime = 0.41
 process_material = SubResource("ParticleProcessMaterial_qq81q")
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1942851336]
+[node name="IdleProgressBar" type="TextureProgressBar" parent="." unique_id=1942851336]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.0
+offset_top = -20.0
+offset_right = 29.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 70.0
+texture_under = SubResource("AtlasTexture_cclyl")
+texture_progress = SubResource("AtlasTexture_espe2")
+
+[node name="WorkDoneProgressBar" type="TextureProgressBar" parent="." unique_id=35876276]
+unique_name_in_owner = true
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -95,7 +113,7 @@ texture_progress = SubResource("AtlasTexture_espe2")
 unique_name_in_owner = true
 
 [node name="Path" parent="Job" index="0" unique_id=578692772]
-curve = SubResource("Curve2D_awt8d")
+curve = SubResource("Curve2D_hs6r8")
 
 [node name="Pathfinder" type="Node2D" parent="." unique_id=379674269]
 unique_name_in_owner = true

@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://c1a0urf20qegn" path="res://scripts/logic/EmployeeManager.cs" id="14_jkv2x"]
 [ext_resource type="Script" uid="uid://on6a1o4emcti" path="res://scripts/logic/CustomerManager.cs" id="16_jbj1t"]
 [ext_resource type="Script" uid="uid://daby12yboskpo" path="res://scripts/logic/EnemyManager.cs" id="16_muem4"]
+[ext_resource type="Script" uid="uid://c1hu6vcqnnv6j" path="res://scripts/logic/WorkstationManager.cs" id="17_dp3eg"]
 [ext_resource type="PackedScene" uid="uid://cm735s7xu2q38" path="res://scenes/customer_spawn.tscn" id="17_muem4"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_jyhfs"]
@@ -803,6 +804,7 @@ script = ExtResource("14_jkv2x")
 
 [node name="Workstation" parent="EmployeeManager" unique_id=1550235155 instance=ExtResource("6_tefeu")]
 position = Vector2(-392, -120)
+WorkstationType = 2
 
 [node name="Sprite2D" parent="EmployeeManager/Workstation" index="0" unique_id=23299619]
 visible = false
@@ -811,17 +813,21 @@ texture = SubResource("AtlasTexture_yc10j")
 [node name="CollisionShape2D" parent="EmployeeManager/Workstation" index="1" unique_id=512731147]
 shape = SubResource("RectangleShape2D_jscy8")
 
-[node name="TextureProgressBar" parent="EmployeeManager/Workstation" index="4" unique_id=1942851336]
+[node name="IdleProgressBar" parent="EmployeeManager/Workstation" index="4" unique_id=1942851336]
 texture_under = SubResource("AtlasTexture_pm3ni")
 texture_progress = SubResource("AtlasTexture_y6deb")
 
-[node name="Job" parent="EmployeeManager/Workstation" index="5" unique_id=1046830467]
+[node name="WorkDoneProgressBar" parent="EmployeeManager/Workstation" index="5" unique_id=35876276]
+texture_under = SubResource("AtlasTexture_pm3ni")
+texture_progress = SubResource("AtlasTexture_y6deb")
+
+[node name="Job" parent="EmployeeManager/Workstation" index="6" unique_id=1046830467]
 Direction = true
 
 [node name="Path" parent="EmployeeManager/Workstation/Job" index="0" unique_id=578692772]
 curve = SubResource("Curve2D_2wyq8")
 
-[node name="Pathfinder" parent="EmployeeManager/Workstation" index="6" unique_id=379674269]
+[node name="Pathfinder" parent="EmployeeManager/Workstation" index="7" unique_id=379674269]
 position = Vector2(0, 13)
 
 [node name="StandingCircle" parent="EmployeeManager/Workstation/Pathfinder/WorkstationArea" parent_id_path=PackedInt32Array(1550235155, 1207198925) index="0" unique_id=1759040104]
@@ -836,14 +842,18 @@ texture = SubResource("AtlasTexture_2wyq8")
 [node name="CollisionShape2D" parent="EmployeeManager/Workstation2" index="1" unique_id=512731147]
 shape = SubResource("RectangleShape2D_vxglm")
 
-[node name="TextureProgressBar" parent="EmployeeManager/Workstation2" index="4" unique_id=1942851336]
+[node name="IdleProgressBar" parent="EmployeeManager/Workstation2" index="4" unique_id=1942851336]
+texture_under = SubResource("AtlasTexture_2f3dj")
+texture_progress = SubResource("AtlasTexture_yq6so")
+
+[node name="WorkDoneProgressBar" parent="EmployeeManager/Workstation2" index="5" unique_id=35876276]
 texture_under = SubResource("AtlasTexture_2f3dj")
 texture_progress = SubResource("AtlasTexture_yq6so")
 
 [node name="Path" parent="EmployeeManager/Workstation2/Job" parent_id_path=PackedInt32Array(1045232005, 1046830467) index="0" unique_id=578692772]
 curve = SubResource("Curve2D_fv21b")
 
-[node name="Pathfinder" parent="EmployeeManager/Workstation2" index="6" unique_id=379674269]
+[node name="Pathfinder" parent="EmployeeManager/Workstation2" index="7" unique_id=379674269]
 position = Vector2(0, -12)
 
 [node name="StandingCircle" parent="EmployeeManager/Workstation2/Pathfinder/WorkstationArea" parent_id_path=PackedInt32Array(1045232005, 1207198925) index="0" unique_id=1759040104]
@@ -859,17 +869,21 @@ texture = ExtResource("7_85g3d")
 [node name="CollisionShape2D" parent="EmployeeManager/Workstation3" index="1" unique_id=512731147]
 shape = SubResource("RectangleShape2D_qkpxi")
 
-[node name="TextureProgressBar" parent="EmployeeManager/Workstation3" index="4" unique_id=1942851336]
+[node name="IdleProgressBar" parent="EmployeeManager/Workstation3" index="4" unique_id=1942851336]
 texture_under = SubResource("AtlasTexture_5q0nq")
 texture_progress = SubResource("AtlasTexture_dgi5k")
 
-[node name="Job" parent="EmployeeManager/Workstation3" index="5" unique_id=1046830467]
+[node name="WorkDoneProgressBar" parent="EmployeeManager/Workstation3" index="5" unique_id=35876276]
+texture_under = SubResource("AtlasTexture_5q0nq")
+texture_progress = SubResource("AtlasTexture_dgi5k")
+
+[node name="Job" parent="EmployeeManager/Workstation3" index="6" unique_id=1046830467]
 rotation = -0.00063357275
 
 [node name="Path" parent="EmployeeManager/Workstation3/Job" index="0" unique_id=578692772]
 curve = SubResource("Curve2D_j8jky")
 
-[node name="Pathfinder" parent="EmployeeManager/Workstation3" index="6" unique_id=379674269]
+[node name="Pathfinder" parent="EmployeeManager/Workstation3" index="7" unique_id=379674269]
 position = Vector2(0, -13)
 
 [node name="StandingCircle" parent="EmployeeManager/Workstation3/Pathfinder/WorkstationArea" parent_id_path=PackedInt32Array(936897147, 1207198925) index="0" unique_id=1759040104]
@@ -885,17 +899,21 @@ texture = ExtResource("7_85g3d")
 [node name="CollisionShape2D" parent="EmployeeManager/Workstation4" index="1" unique_id=512731147]
 shape = SubResource("RectangleShape2D_fuf3a")
 
-[node name="TextureProgressBar" parent="EmployeeManager/Workstation4" index="4" unique_id=1942851336]
+[node name="IdleProgressBar" parent="EmployeeManager/Workstation4" index="4" unique_id=1942851336]
 texture_under = SubResource("AtlasTexture_pibwh")
 texture_progress = SubResource("AtlasTexture_c6pm6")
 
-[node name="Job" parent="EmployeeManager/Workstation4" index="5" unique_id=1046830467]
+[node name="WorkDoneProgressBar" parent="EmployeeManager/Workstation4" index="5" unique_id=35876276]
+texture_under = SubResource("AtlasTexture_pibwh")
+texture_progress = SubResource("AtlasTexture_c6pm6")
+
+[node name="Job" parent="EmployeeManager/Workstation4" index="6" unique_id=1046830467]
 rotation = -0.00063357275
 
 [node name="Path" parent="EmployeeManager/Workstation4/Job" index="0" unique_id=578692772]
 curve = SubResource("Curve2D_5he1u")
 
-[node name="Pathfinder" parent="EmployeeManager/Workstation4" index="6" unique_id=379674269]
+[node name="Pathfinder" parent="EmployeeManager/Workstation4" index="7" unique_id=379674269]
 position = Vector2(17, 5)
 
 [node name="StandingCircle" parent="EmployeeManager/Workstation4/Pathfinder/WorkstationArea" parent_id_path=PackedInt32Array(1054417067, 1207198925) index="0" unique_id=1759040104]
@@ -912,18 +930,22 @@ texture = ExtResource("7_85g3d")
 [node name="CollisionShape2D" parent="EmployeeManager/Workstation5" index="1" unique_id=512731147]
 shape = SubResource("RectangleShape2D_2cjbq")
 
-[node name="TextureProgressBar" parent="EmployeeManager/Workstation5" index="4" unique_id=1942851336]
+[node name="IdleProgressBar" parent="EmployeeManager/Workstation5" index="4" unique_id=1942851336]
 visible = false
 texture_under = SubResource("AtlasTexture_chjal")
 texture_progress = SubResource("AtlasTexture_cjqg0")
 
-[node name="Job" parent="EmployeeManager/Workstation5" index="5" unique_id=1046830467]
+[node name="WorkDoneProgressBar" parent="EmployeeManager/Workstation5" index="5" unique_id=35876276]
+texture_under = SubResource("AtlasTexture_chjal")
+texture_progress = SubResource("AtlasTexture_cjqg0")
+
+[node name="Job" parent="EmployeeManager/Workstation5" index="6" unique_id=1046830467]
 rotation = -0.00063357275
 
 [node name="Path" parent="EmployeeManager/Workstation5/Job" index="0" unique_id=578692772]
 curve = SubResource("Curve2D_vchkt")
 
-[node name="Pathfinder" parent="EmployeeManager/Workstation5" index="6" unique_id=379674269]
+[node name="Pathfinder" parent="EmployeeManager/Workstation5" index="7" unique_id=379674269]
 position = Vector2(1, 20)
 
 [node name="StandingCircle" parent="EmployeeManager/Workstation5/Pathfinder/WorkstationArea" parent_id_path=PackedInt32Array(1911052661, 1207198925) index="0" unique_id=1759040104]
@@ -940,18 +962,22 @@ texture = ExtResource("7_85g3d")
 [node name="CollisionShape2D" parent="EmployeeManager/Workstation6" index="1" unique_id=512731147]
 shape = SubResource("RectangleShape2D_vc5cj")
 
-[node name="TextureProgressBar" parent="EmployeeManager/Workstation6" index="4" unique_id=1942851336]
+[node name="IdleProgressBar" parent="EmployeeManager/Workstation6" index="4" unique_id=1942851336]
 visible = false
 texture_under = SubResource("AtlasTexture_nvyfr")
 texture_progress = SubResource("AtlasTexture_ty1g6")
 
-[node name="Job" parent="EmployeeManager/Workstation6" index="5" unique_id=1046830467]
+[node name="WorkDoneProgressBar" parent="EmployeeManager/Workstation6" index="5" unique_id=35876276]
+texture_under = SubResource("AtlasTexture_nvyfr")
+texture_progress = SubResource("AtlasTexture_ty1g6")
+
+[node name="Job" parent="EmployeeManager/Workstation6" index="6" unique_id=1046830467]
 rotation = -0.00063357275
 
 [node name="Path" parent="EmployeeManager/Workstation6/Job" index="0" unique_id=578692772]
 curve = SubResource("Curve2D_j2jfr")
 
-[node name="Pathfinder" parent="EmployeeManager/Workstation6" index="6" unique_id=379674269]
+[node name="Pathfinder" parent="EmployeeManager/Workstation6" index="7" unique_id=379674269]
 position = Vector2(0, 20)
 
 [node name="StandingCircle" parent="EmployeeManager/Workstation6/Pathfinder/WorkstationArea" parent_id_path=PackedInt32Array(1141434101, 1207198925) index="0" unique_id=1759040104]
@@ -967,17 +993,21 @@ texture = ExtResource("7_85g3d")
 [node name="CollisionShape2D" parent="EmployeeManager/Workstation7" index="1" unique_id=512731147]
 shape = SubResource("RectangleShape2D_bu4jf")
 
-[node name="TextureProgressBar" parent="EmployeeManager/Workstation7" index="4" unique_id=1942851336]
+[node name="IdleProgressBar" parent="EmployeeManager/Workstation7" index="4" unique_id=1942851336]
 texture_under = SubResource("AtlasTexture_o7ddy")
 texture_progress = SubResource("AtlasTexture_0loja")
 
-[node name="Job" parent="EmployeeManager/Workstation7" index="5" unique_id=1046830467]
+[node name="WorkDoneProgressBar" parent="EmployeeManager/Workstation7" index="5" unique_id=35876276]
+texture_under = SubResource("AtlasTexture_o7ddy")
+texture_progress = SubResource("AtlasTexture_0loja")
+
+[node name="Job" parent="EmployeeManager/Workstation7" index="6" unique_id=1046830467]
 rotation = -0.00063357275
 
 [node name="Path" parent="EmployeeManager/Workstation7/Job" index="0" unique_id=578692772]
 curve = SubResource("Curve2D_ids8r")
 
-[node name="Pathfinder" parent="EmployeeManager/Workstation7" index="6" unique_id=379674269]
+[node name="Pathfinder" parent="EmployeeManager/Workstation7" index="7" unique_id=379674269]
 position = Vector2(12, 0)
 
 [node name="Circle" parent="EmployeeManager/Workstation7/Pathfinder" index="0" unique_id=1698947524]
@@ -996,17 +1026,21 @@ texture = ExtResource("7_85g3d")
 [node name="CollisionShape2D" parent="EmployeeManager/Workstation8" index="1" unique_id=512731147]
 shape = SubResource("RectangleShape2D_1v6qk")
 
-[node name="TextureProgressBar" parent="EmployeeManager/Workstation8" index="4" unique_id=1942851336]
+[node name="IdleProgressBar" parent="EmployeeManager/Workstation8" index="4" unique_id=1942851336]
 texture_under = SubResource("AtlasTexture_augu2")
 texture_progress = SubResource("AtlasTexture_tm6hj")
 
-[node name="Job" parent="EmployeeManager/Workstation8" index="5" unique_id=1046830467]
+[node name="WorkDoneProgressBar" parent="EmployeeManager/Workstation8" index="5" unique_id=35876276]
+texture_under = SubResource("AtlasTexture_augu2")
+texture_progress = SubResource("AtlasTexture_tm6hj")
+
+[node name="Job" parent="EmployeeManager/Workstation8" index="6" unique_id=1046830467]
 rotation = -0.00063357275
 
 [node name="Path" parent="EmployeeManager/Workstation8/Job" index="0" unique_id=578692772]
 curve = SubResource("Curve2D_kf5aa")
 
-[node name="Pathfinder" parent="EmployeeManager/Workstation8" index="6" unique_id=379674269]
+[node name="Pathfinder" parent="EmployeeManager/Workstation8" index="7" unique_id=379674269]
 position = Vector2(-13, 0)
 
 [node name="StandingCircle" parent="EmployeeManager/Workstation8/Pathfinder/WorkstationArea" parent_id_path=PackedInt32Array(1984803054, 1207198925) index="0" unique_id=1759040104]
@@ -1014,6 +1048,10 @@ shape = SubResource("CircleShape2D_t5ykj")
 
 [node name="Spawn" parent="EmployeeManager" unique_id=411257226 instance=ExtResource("17_muem4")]
 position = Vector2(-353, 114)
+
+[node name="WorkStationManager" type="Node" parent="." unique_id=992652404]
+unique_name_in_owner = true
+script = ExtResource("17_dp3eg")
 
 [editable path="CustomerManager/CustomerStation"]
 [editable path="CustomerManager/CustomerStation2"]

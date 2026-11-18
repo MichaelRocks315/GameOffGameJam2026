@@ -9,6 +9,7 @@ public partial class Workstation : StaticBody2D
 	{
 		Test,
 		Server,
+		Burger 
 	}
 
 	[ExportGroup("Workstation")]
@@ -26,13 +27,16 @@ public partial class Workstation : StaticBody2D
 	public virtual int RateOfGain { get; private set; } = 10;
 	[Export]
 	public virtual float FireBurnRate { get; private set; } = 0.02f;
+	public virtual float WorkValue { get; private set; } = 100.00f;
+	public virtual int TimesCompleted { get; private set; } = 0;
 
 
 	public WorkstationArea WorkstationArea { get; private set; }
 	public Vector2I GridCoordinate { get; private set; }
 	public Node2D Pathfinder { get; private set; }
 	public Job Job { get; private set; }
-	protected TextureProgressBar ProgressBar;
+	protected TextureProgressBar IdleProgressBar;
+	protected TextureProgressBar WorkDoneProgressBar;
 	protected Timer Timer;
 	protected GpuParticles2D Fire;
 
@@ -59,7 +63,9 @@ public partial class Workstation : StaticBody2D
 		AddToGroup(Global.NodeGroup.Workstation.ToString());
 
 		Job = GetNode<Job>("%Job");
-		ProgressBar = GetNode<TextureProgressBar>("TextureProgressBar");
+		IdleProgressBar = GetNode<TextureProgressBar>("%IdleProgressBar");
+		WorkDoneProgressBar = GetNode<TextureProgressBar>("%WorkDoneProgressBar");
+		WorkDoneProgressBar.MaxValue = WorkValue;
 		WorkstationArea = GetNode<WorkstationArea>("%WorkstationArea");
 		Timer = GetNode<Timer>("Timer");
 		Fire = GetNode<GpuParticles2D>("FireParticle");
@@ -75,6 +81,19 @@ public partial class Workstation : StaticBody2D
 
 		Timer.Timeout += OnTimerTimeout;
 		Timer.Start();
+
+		// type specific code goes here
+		switch (WorkstationType)
+		{
+			case Type.Burger:
+				WorkValue = 200.00f;
+				WorkDoneProgressBar.MaxValue = WorkValue;
+				//do we want specific workstation groups :think:
+				//AddToGroup(Global.NodeGroup.FreeEmployee.ToString());
+				break;
+		
+		}
+	
 
 		// figure out how to get this stuff better
 		GridCoordinate = Global.Instance.Main.PlayableLayer.TileAt(Pathfinder.GlobalPosition);
@@ -108,8 +127,7 @@ public partial class Workstation : StaticBody2D
 		}
 	}
 
-	// maybe protected virtual instead
-	private void OnTimerTimeout()
+	protected virtual void OnTimerTimeout()
 	{
 		bool worked = currentWorkers.Any(w => !w.IsPossessed);
 		if (worked)
@@ -121,17 +139,35 @@ public partial class Workstation : StaticBody2D
 			StationIdle();
 		}
 
-		Fire.AmountRatio = (float)((ProgressBar.MaxValue / 2 - ProgressBar.Value) / (ProgressBar.MaxValue / 2));
+		Fire.AmountRatio = (float)((IdleProgressBar.MaxValue / 2 - IdleProgressBar.Value) / (IdleProgressBar.MaxValue / 2));
 	}
 
 	protected virtual void StationWorked()
 	{
-		ProgressBar.Value += RateOfGain;
+
+		float WorkDone = currentWorkers.Sum(worker => worker.WorkRate);
+		WorkDoneProgressBar.Value += WorkDone;
+
+		GD.Print(WorkDoneProgressBar.Value);
+		if (WorkDoneProgressBar.Value == WorkValue)
+		{
+			CompletedCycle();
+			GD.Print("Cycle completed");
+		}
+
+		//lowkey this is obsolete but I might want it later
+		IdleProgressBar.Value += RateOfGain;
+	}
+
+	protected virtual void CompletedCycle()
+	{
+		WorkDoneProgressBar.Value = IdleProgressBar.MinValue;
+		TimesCompleted++;
 	}
 
 	protected virtual void StationIdle()
 	{
-		ProgressBar.Value += RateOfLoss;
+		IdleProgressBar.Value += RateOfLoss;
 	}
 
 	public void AddToStation(Playable character)

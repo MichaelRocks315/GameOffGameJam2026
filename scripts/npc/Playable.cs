@@ -38,6 +38,8 @@ public partial class Playable : CharacterBody2D
 	[Export]
 	public float ScareRange { get; private set; } = 75;
 
+	public float WorkRate { get; private set; } = 5.00f;
+
 	// internal data
 	public Vector2I PreviousGridPosition { get; private set; } = Vector2I.Zero;
 	public Vector2I CurrentGridPosition { get; private set; } = Vector2I.Zero;
