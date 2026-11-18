@@ -14,6 +14,20 @@ public partial class Hud : Control
 	public int Dislikes;
 	public int ScoreToWin = 5;
 	public int Score;
+
+
+	public Label InventoryCountLabel;
+	public Label BurgerCountLabel;
+	public Label DishesCountLabel;
+	public Label FriesCountLabel;
+	public Label OrderCountLabel;
+
+	public int InventoryCount = 0;
+	public int BurgerCount = 0;
+	public int DishesCount = 0;
+	public int FriesCount = 0;
+	public int OrderCount = 0;
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -21,6 +35,12 @@ public partial class Hud : Control
 		EmptyStationCount = this.GetNode<Label>("%EmptyStationCount");
 		CustomerCount = this.GetNode<Label>("%CustomerCount");
 		FreeEmployeeCount = this.GetNode<Label>("%FreeEmployeeCount");
+
+		InventoryCountLabel = this.GetNode<Label>("%InventoryCount");
+		BurgerCountLabel = this.GetNode<Label>("%BurgerCount");
+		DishesCountLabel = this.GetNode<Label>("%DishesCount");
+		FriesCountLabel = this.GetNode<Label>("%FriesCount");
+		OrderCountLabel = this.GetNode<Label>("%OrderCount");
 
 		HealthBar = this.GetNode<TextureRect>("%HealthBar");
 		Likes = 0;
@@ -44,8 +64,13 @@ public partial class Hud : Control
 
 	public void updateHUDStats()
 	{
-
+		InventoryCountLabel.Text = InventoryCount.ToString();
+		BurgerCountLabel.Text = BurgerCount.ToString();
+		DishesCountLabel.Text = DishesCount.ToString();
+		FriesCountLabel.Text = FriesCount.ToString();
+		OrderCountLabel.Text = OrderCount.ToString();
 	}
+
 	public void updateHUDStationStats()
 	{
 		WorkingCustomerCount.Text = (GetTree().GetNodesInGroup("WorkingEmployee").Count).ToString();

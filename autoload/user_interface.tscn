@@ -10,16 +10,23 @@ script = ExtResource("1_pjpiv")
 
 [node name="Hud" parent="." unique_id=46260002 instance=ExtResource("2_402pk")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 128)
+offset_right = 0.0
+offset_bottom = 128.0
 
 [node name="Debug" parent="." unique_id=800142232 instance=ExtResource("3_h1gkh")]
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_top = 68.0
-offset_right = 1152.0
-offset_bottom = 68.0
+anchors_preset = -1
+anchor_left = 0.0026041667
+anchor_top = 0.2175926
+anchor_right = 1.0026041
+anchor_bottom = 0.2685185
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 1.0
+offset_bottom = -1.0
 grow_horizontal = 1
 grow_vertical = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="PauseMenu" parent="." unique_id=1831185099 instance=ExtResource("2_h1gkh")]
 unique_name_in_owner = true
