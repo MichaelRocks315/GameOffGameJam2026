@@ -25,6 +25,7 @@ public partial class Global : Node
 		Workstation,
 		CustomerStation,
 		Spawn,
+		Exit,
 		WorkingEmployee,
 		FreeEmployee,
 		Customer

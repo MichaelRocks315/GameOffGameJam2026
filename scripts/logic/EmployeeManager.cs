@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 
 public partial class EmployeeManager : CharacterManager
@@ -19,12 +20,12 @@ public partial class EmployeeManager : CharacterManager
     {
         Playable character = playableScene.Instantiate<Playable>();
         character.CharacterType = Playable.Type.Employee;
-        character.GlobalPosition = Spawns[0].GlobalPosition;
+        character.GlobalPosition = Spawns[GD.RandRange(0, Spawns.Count - 1)].GlobalPosition;
 
-        Workstation station = Stations[0];
+        Workstation station = Stations.Where(s => s.currentWorkers.Count < s.MaxWorkers).OrderBy(s => s.currentWorkers.Count).FirstOrDefault();
+        station?.AddToStation(character);
         // register
         AddChild(character);
         Characters.Add(character);
-        station.AddToStation(character);
     }
 }

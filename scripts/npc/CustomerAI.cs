@@ -29,12 +29,13 @@ public partial class CustomerAI : Node2D
 		var orderAtStation = new OrderAtStation(character, OrderDuration);
 		var waitForOrder = new WaitForOrder(character);
 		var eatingFood = new EatingFood(character, EatDuration);
+		var exitRestaurant = new ExitRestaurant(character);
 
 		enterRestaurant.Next = orderAtStation;
 		goToStation.Next = orderAtStation;
 		orderAtStation.Next = waitForOrder;
 		waitForOrder.Next = eatingFood;
-		eatingFood.Next = orderAtStation;
+		eatingFood.Next = exitRestaurant;
 
 		return new StateMachine<CustomerState>(enterRestaurant);
 	}
@@ -131,5 +132,30 @@ public partial class CustomerAI : Node2D
 		}
 
 		public override bool IsComplete => timer >= duration;
+	}
+
+	public class ExitRestaurant(Playable character) : CustomerState(character)
+	{
+		public override void Enter()
+		{
+			PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
+			Vector2I ExitTile = playableLayer.TileAt(Global.Instance.Main.CustomerManager.GetRandomExitGP());
+			Character.GlobalPosition = Character.CustomerStation.Pathfinder.GlobalPosition;
+			Character.NavigationPath = playableLayer.FindPath(Character.CustomerStation.GridCoordinate, ExitTile);
+
+			Character.IsSeated = false;
+		}
+
+		public override void Update(double delta)
+		{
+			Character.FollowPath(delta);
+		}
+
+		public override void Exit()
+		{
+			Global.Instance.Main.CustomerManager.DespawnCustomer(Character);
+		}
+
+		public override bool IsComplete => Character.NavigationPath.Count == 0;
 	}
 }

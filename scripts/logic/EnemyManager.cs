@@ -5,7 +5,6 @@ using Godot;
 public partial class EnemyManager : CharacterManager
 {
     public List<Spawn> Spawns { get; private set; }
-
     public EnemyAI Ai = new();
     private PackedScene playableScene = GD.Load<PackedScene>("res://scripts/npc/playable.tscn");
 

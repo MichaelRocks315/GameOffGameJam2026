@@ -145,7 +145,7 @@ public partial class Playable : CharacterBody2D
 		// visuals
 		IndicatorManager.MakeVisible(GetIndicator());
 		UpdateAnimation(GetAnimation());
-		UpdateFacing();
+		if (!(CharacterType is Type.Customer && IsSeated)) UpdateFacing();
 	}
 
 	private Sprite2D GetIndicator()
@@ -383,6 +383,10 @@ public partial class Playable : CharacterBody2D
 		GetParent().AddChild(poof);
 
 		// logic
+		if (CharacterType is Type.Enemy)
+		{
+			Global.Instance.Main.EnemyManager.Characters.Remove(this);
+		}
 		if (IsQueuedForDeletion()) return;
 		QueueFree();
 	}

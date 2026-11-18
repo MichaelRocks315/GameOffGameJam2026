@@ -6,6 +6,7 @@ using Godot;
 public partial class CustomerManager : CharacterManager
 {
 	public List<Spawn> Spawns { get; private set; }
+	public List<Exit> Exits { get; private set; }
 	public List<CustomerStation> Stations { get; private set; }
 	public Queue<Playable> Orders { get; private set; } = [];
 
@@ -15,6 +16,7 @@ public partial class CustomerManager : CharacterManager
 	{
 		// register
 		Spawns = Global.FindAllOfType<Spawn>(this);
+		Exits = Global.FindAllOfType<Exit>(this);
 		Stations = Global.FindAllOfType<CustomerStation>(this);
 	}
 
@@ -40,10 +42,19 @@ public partial class CustomerManager : CharacterManager
 	{
 		Playable character = playableScene.Instantiate<Playable>();
 		character.CharacterType = Playable.Type.Customer;
-		character.GlobalPosition = Spawns[0].GlobalPosition;
+		character.GlobalPosition = Spawns[GD.RandRange(0, Spawns.Count - 1)].GlobalPosition;
 
 		// register
 		AddChild(character);
 		Characters.Add(character);
+	}
+
+	public Vector2 GetRandomExitGP() => Exits[GD.RandRange(0, Exits.Count - 1)].GlobalPosition;
+
+	public void DespawnCustomer(Playable character)
+	{
+		Characters.Remove(character);
+		if (character.IsQueuedForDeletion()) return;
+		character.QueueFree();
 	}
 }
