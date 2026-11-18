@@ -77,6 +77,7 @@ public partial class Job : Node2D
 		{
 			// logic
 			timer = 0;
+			Character.GlobalPosition = Character.Workstation.Pathfinder.GlobalPosition;
 		}
 		public override void Update(double delta)
 		{

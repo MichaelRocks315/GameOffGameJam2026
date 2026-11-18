@@ -191,16 +191,35 @@ public partial class Playable : CharacterBody2D
 
 	public void UpdateFacing()
 	{
-		// don't swap within 5% of speed
-		float swap = Speed * 0.05f;
-		if (Velocity.X < -swap)
+		Vector2 mousePos = GetGlobalMousePosition() - GlobalPosition;
+		if (IsPossessed)
 		{
-			Sprite.FlipH = true;
+			const float deadzone = 5f;
+			if (Mathf.Abs(mousePos.X) < deadzone) return;
+
+			if (mousePos.X <= 0)
+			{
+				Sprite.FlipH = true;
+			}
+			else
+			{
+				Sprite.FlipH = false;
+			}
 		}
-		else if (Velocity.X > swap)
+		else
 		{
-			Sprite.FlipH = false;
+			// don't swap within 5% of speed
+			float swap = Speed * 0.05f;
+			if (Velocity.X < -swap)
+			{
+				Sprite.FlipH = true;
+			}
+			else if (Velocity.X > swap)
+			{
+				Sprite.FlipH = false;
+			}
 		}
+
 	}
 
 	public void FollowPath(double delta, Vector2? directTarget = null)

@@ -68,10 +68,6 @@ public partial class Player : CharacterBody2D
 		{
 			// logic
 			this.Velocity = this.Velocity.MoveToward(input_dir * Speed, Acceleration * (float)delta);
-			// move attack hitbox
-			float attackGap = 3;
-			AttackBox.Position = attackOriginalPos + input_dir.Normalized() * (attackGap + attackRadius);
-			AttackBox.Rotation = input_dir.Angle();
 
 			// visuals
 			Sprite.Animation = "walk";
@@ -83,12 +79,22 @@ public partial class Player : CharacterBody2D
 			Sprite.Animation = "idle";
 			Sprite.Play();
 		}
-
 		this.MoveAndSlide();
 
-		// possession 
+		// make character aim at mouse
+		Vector2 mousePos = GetGlobalMousePosition() - GlobalPosition;
+		Vector2 aim = mousePos.Normalized();
+		if (mousePos == Vector2.Zero)
+		{
+			aim = Vector2.Down;
+		}
 
-		// todo, check if in playable area to allow picking up
+		// move attack hitbox
+		float attackGap = 3;
+		AttackBox.Position = attackOriginalPos + aim * (attackGap + attackRadius);
+		AttackBox.Rotation = aim.Angle();
+
+		// possession 
 		if (Input.IsActionJustPressed(Global.UserControls.Possess.ToString()))
 		{
 			if (IsPossessing())
@@ -113,6 +119,10 @@ public partial class Player : CharacterBody2D
 
 			if (Input.IsActionJustPressed(Global.UserControls.Attack.ToString()))
 			{
+				// in pixels
+				int gap = 5;
+				AttackSwipe.Spawn(this, GlobalPosition + aim * gap, aim);
+
 				foreach (Area2D area in AttackBox.GetOverlappingAreas())
 				{
 					if (area is Hitbox box && box.Owner is Playable character)
@@ -123,7 +133,7 @@ public partial class Player : CharacterBody2D
 							character.EnemyStateMachine.ChangeState(character.EnemyStateMachine.LookForTarget);
 
 							Vector2 direction = (character.GlobalPosition - Possessed.GlobalPosition).Normalized();
-							character.Velocity += direction * 300f;
+							character.Velocity += aim * 300f;
 						}
 					}
 				}

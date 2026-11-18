@@ -164,7 +164,7 @@ public partial class Main : Node2D
 			}
 
 			// mod list below so its kind of random
-			List<Color> colors = [Colors.Yellow, Colors.Orange, Colors.GreenYellow];
+			List<Color> colors = [Colors.Yellow, Colors.GreenYellow, Colors.Orange, Colors.OliveDrab, Colors.Red, Colors.DarkRed, Colors.Green, Colors.SeaGreen];
 			for (int i = 0; i < debugNavigationPaths.Count; i++)
 			{
 				Vector2[] path = debugNavigationPaths[i];
