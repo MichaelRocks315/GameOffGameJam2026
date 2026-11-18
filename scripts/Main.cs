@@ -30,7 +30,7 @@ public partial class Main : Node2D
 
 		PlayableLayer = GetNode<PlayableLayer>("%PlayableLayer");
 		CustomerManager = GetNode<CustomerManager>("%CustomerManager");
-		WorkstationManager = GetNode<WorkstationManager>("%EmployeeManager");
+		WorkstationManager = GetNode<WorkstationManager>("%WorkstationManager");
 		EnemyManager = GetNode<EnemyManager>("%EnemyManager");
 	}
 
