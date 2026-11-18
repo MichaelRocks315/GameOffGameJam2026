@@ -47,6 +47,20 @@ custom_minimum_size = Vector2(32, 0)
 layout_mode = 2
 text = "Employees"
 
+[node name="FreeEmployees" type="HBoxContainer" parent="VBoxContainer/Container/HBoxContainer" unique_id=1227686022]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Container/HBoxContainer/FreeEmployees" unique_id=1067903341]
+layout_mode = 2
+texture = ExtResource("7_cuhya")
+expand_mode = 2
+
+[node name="FreeEmployeeCount" type="Label" parent="VBoxContainer/Container/HBoxContainer/FreeEmployees" unique_id=1703699827]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+text = "Employees"
+
 [node name="EmptyWorkstations" type="HBoxContainer" parent="VBoxContainer/Container/HBoxContainer" unique_id=674623271]
 layout_mode = 2
 
@@ -78,20 +92,6 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Customers"
 metadata/_edit_use_anchors_ = true
-
-[node name="FreeEmployees" type="HBoxContainer" parent="VBoxContainer/Container/HBoxContainer" unique_id=1227686022]
-layout_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Container/HBoxContainer/FreeEmployees" unique_id=1067903341]
-layout_mode = 2
-texture = ExtResource("7_cuhya")
-expand_mode = 2
-
-[node name="FreeEmployeeCount" type="Label" parent="VBoxContainer/Container/HBoxContainer/FreeEmployees" unique_id=1703699827]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(32, 0)
-layout_mode = 2
-text = "Employees"
 
 [node name="Debug" parent="." unique_id=800142232 instance=ExtResource("3_h1gkh")]
 anchors_preset = 0
