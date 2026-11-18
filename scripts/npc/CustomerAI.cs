@@ -82,7 +82,7 @@ public partial class CustomerAI : Node2D
 		{
 			// logic
 			timer = 0;
-
+			Character.IsSeated = true;
 		}
 		// can fill visuals based on progress
 		public override void Update(double delta)

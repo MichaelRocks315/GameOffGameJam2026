@@ -50,6 +50,7 @@ public partial class Playable : CharacterBody2D
 	public bool Scared => ScaredBy is not null;
 	private double repathTimer = 0;
 	private bool movedThisFrame = false;
+	public bool IsSeated { get; set; } = false;
 
 	// objects
 	public Workstation Workstation { get; set; }
@@ -57,7 +58,7 @@ public partial class Playable : CharacterBody2D
 	public Queue<Vector2I> NavigationPath { get; set; } = [];
 	public StateMachine<JobState> JobStateMachine { get; set; }
 	public StateMachine<CustomerState> CustomerStateMachine { get; set; }
-	public StateMachine<EnemyState> EnemyStateMachine { get; set; }
+	public EnemyAI.EnemyStateMachine EnemyStateMachine { get; set; }
 
 	public bool OrderServed { get; set; }
 
@@ -68,6 +69,10 @@ public partial class Playable : CharacterBody2D
 	public Area2D WorkArea { get; private set; }
 	public IndicatorManager IndicatorManager { get; private set; }
 	public Area2D Hitbox { get; private set; }
+
+	// visuals
+	private ShaderMaterial damageMat;
+	private Tween damageTween;
 
 
 	// Called when the node enters the scene tree for the first time.
@@ -85,6 +90,7 @@ public partial class Playable : CharacterBody2D
 		PossessionArea.AreaExited += OnAreaExited;
 		WorkArea = GetNode<Area2D>("%WorkArea");
 		Hitbox = GetNode<Area2D>("%Hitbox");
+		damageMat = (Godot.ShaderMaterial)Sprite.Material;
 
 		// type specific code goes here
 		switch (CharacterType)
@@ -99,7 +105,7 @@ public partial class Playable : CharacterBody2D
 				Workable = false;
 				Possessable = false;
 				Speed = 50;
-				MaxHealth = 10;
+				MaxHealth = 3;
 				break;
 			case Type.Customer:
 				Workable = false;
@@ -345,6 +351,7 @@ public partial class Playable : CharacterBody2D
 	public void Damage(int amount)
 	{
 		Health -= amount;
+		FlashDamage();
 		if (Health <= 0)
 		{
 			Die();
@@ -354,6 +361,28 @@ public partial class Playable : CharacterBody2D
 	public void Die()
 	{
 		// visuals
+		CpuParticles2D poof = new()
+		{
+			OneShot = true,
+			Explosiveness = 1f,
+			Amount = 16,
+			Lifetime = 0.5,
+			Spread = 180f,
+			Gravity = Vector2.Zero,
+			InitialVelocityMin = 40f,
+			InitialVelocityMax = 90f,
+			DampingMin = 120f,
+			DampingMax = 160f,
+			ScaleAmountMin = 3f,
+			ScaleAmountMax = 6f,
+			ColorRamp = new Gradient { Colors = [Colors.White, new Color(1, 1, 1, 0)] },
+			GlobalPosition = GlobalPosition,
+			Emitting = true
+		};
+		poof.Finished += poof.QueueFree;
+
+		// add to parent or else it will just die with the below QueueFree
+		GetParent().AddChild(poof);
 
 		// logic
 		if (IsQueuedForDeletion()) return;
@@ -402,5 +431,14 @@ public partial class Playable : CharacterBody2D
 		Target.ScaredBy = null;
 
 		Target.IndicatorManager.Reset();
+	}
+
+	private void FlashDamage(double duration = 0.25)
+	{
+		damageTween?.Kill();
+
+		damageMat.SetShaderParameter("amount", 1.0f);
+		damageTween = CreateTween();
+		damageTween.TweenProperty(damageMat, "shader_parameter/amount", 0.0f, duration);
 	}
 }

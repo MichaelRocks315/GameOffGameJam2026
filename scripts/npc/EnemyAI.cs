@@ -18,15 +18,21 @@ public partial class EnemyAI : Node2D
 	{
 	}
 
-	public StateMachine<EnemyState> Init(Playable character)
+	public class EnemyStateMachine(LookForTarget lookForTarget, TrackTarget trackTarget) : StateMachine<EnemyState>(lookForTarget)
 	{
-		var LookForTarget = new LookForTarget(character);
-		var TrackTarget = new TrackTarget(character, RepathInterval);
+		public LookForTarget LookForTarget { get; } = lookForTarget;
+		public TrackTarget TrackTarget { get; } = trackTarget;
+	}
 
-		LookForTarget.Next = TrackTarget;
-		TrackTarget.Next = LookForTarget;
+	public EnemyStateMachine Init(Playable character)
+	{
+		var lookForTarget = new LookForTarget(character);
+		var trackTarget = new TrackTarget(character, RepathInterval);
 
-		return new StateMachine<EnemyState>(LookForTarget);
+		lookForTarget.Next = trackTarget;
+		trackTarget.Next = lookForTarget;
+
+		return new EnemyStateMachine(lookForTarget, trackTarget);
 	}
 
 	public class LookForTarget(Playable character, double scanInterval = 0.5) : EnemyState(character)
@@ -171,7 +177,12 @@ public partial class EnemyAI : Node2D
 			{
 				timer = 0;
 				PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
-				Character.NavigationPath = playableLayer.FindPath(Character.CurrentGridPosition, target.CurrentGridPosition);
+				Vector2I targetTile = target.CurrentGridPosition;
+				if (target.IsSeated)
+				{
+					targetTile = target.CustomerStation.GridCoordinate;
+				}
+				Character.NavigationPath = playableLayer.FindPath(Character.CurrentGridPosition, targetTile);
 
 				// throw away first one to stop jitter
 				if (Character.NavigationPath.Count > 1)

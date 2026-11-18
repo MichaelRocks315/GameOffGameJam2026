@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://by8arto0suxki"]
 
 [ext_resource type="Script" uid="uid://ci35oknlfbvrh" path="res://scripts/npc/Playable.cs" id="1_3rdpw"]
+[ext_resource type="Shader" uid="uid://dcx7rv6706pdx" path="res://scripts/npc/damage.gdshader" id="1_juwsl"]
 [ext_resource type="Texture2D" uid="uid://c0pq7jdgksrvl" path="res://assets/sprites/Goblin.png" id="2_rg0n6"]
 [ext_resource type="PackedScene" uid="uid://bu1365aljt3ax" path="res://scripts/possession_area.tscn" id="3_rg0n6"]
 [ext_resource type="Script" uid="uid://cavb1pi3o7fq2" path="res://scripts/npc/IndicatorManager.cs" id="4_f44bn"]
@@ -10,6 +11,12 @@
 [ext_resource type="Texture2D" uid="uid://5j2idw8jjsku" path="res://resources/excla.tres" id="8_d1hd4"]
 [ext_resource type="Script" uid="uid://dea30go0u65so" path="res://scripts/npc/Hitbox.cs" id="8_spgf0"]
 [ext_resource type="Texture2D" uid="uid://doa7yjrhyvxhb" path="res://resources/scaring.tres" id="9_n4g7w"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n4g7w"]
+resource_local_to_scene = true
+shader = ExtResource("1_juwsl")
+shader_parameter/flash_color = Color(1, 0, 0, 1)
+shader_parameter/flash_amount = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rg0n6"]
 atlas = ExtResource("2_rg0n6")
@@ -56,9 +63,9 @@ animations = [{
 resource_local_to_scene = true
 size = Vector2(11, 3)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_spgf0"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_n4g7w"]
 resource_local_to_scene = true
-radius = 27.166155
+radius = 25.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rg0n6"]
 radius = 23.194826
@@ -72,6 +79,7 @@ script = ExtResource("1_3rdpw")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1064881100]
 unique_name_in_owner = true
+material = SubResource("ShaderMaterial_n4g7w")
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_qq81q")
 animation = &"idle"
@@ -87,7 +95,7 @@ unique_name_in_owner = true
 position = Vector2(0, -16)
 
 [node name="CollisionShape2D" parent="PossessionArea" index="0" unique_id=372965249]
-shape = SubResource("CircleShape2D_spgf0")
+shape = SubResource("CircleShape2D_n4g7w")
 
 [node name="WorkArea" type="Area2D" parent="." unique_id=2074416574]
 unique_name_in_owner = true
