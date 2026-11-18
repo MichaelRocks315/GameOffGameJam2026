@@ -9,7 +9,7 @@ public partial class Main : Node2D
 {
 	public PlayableLayer PlayableLayer { get; private set; }
 	public CustomerManager CustomerManager { get; private set; }
-	public EmployeeManager EmployeeManager { get; private set; }
+	public WorkstationManager WorkstationManager { get; private set; }
 	public EnemyManager EnemyManager { get; private set; }
 	public bool DrawPlayableArea { get; set; } = false;
 	public bool DrawDebugNavigationPaths { get; set; } = false;
@@ -30,7 +30,7 @@ public partial class Main : Node2D
 
 		PlayableLayer = GetNode<PlayableLayer>("%PlayableLayer");
 		CustomerManager = GetNode<CustomerManager>("%CustomerManager");
-		EmployeeManager = GetNode<EmployeeManager>("%EmployeeManager");
+		WorkstationManager = GetNode<WorkstationManager>("%EmployeeManager");
 		EnemyManager = GetNode<EnemyManager>("%EnemyManager");
 	}
 

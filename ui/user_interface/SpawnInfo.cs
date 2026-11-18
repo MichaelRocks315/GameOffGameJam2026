@@ -16,7 +16,7 @@ public partial class SpawnInfo : CheckButton
 			spawn.DebugSprite.Visible = toggled;
 		}
 
-		foreach (Spawn spawn in Global.Instance.Main.EmployeeManager.Spawns)
+		foreach (Spawn spawn in Global.Instance.Main.WorkstationManager.Spawns)
 		{
 			spawn.DebugSprite.Visible = toggled;
 		}

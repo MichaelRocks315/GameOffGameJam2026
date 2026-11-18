@@ -99,7 +99,7 @@ public partial class EnemyAI : Node2D
 
 			candidates.Clear();
 			AddInRange(Global.Instance.Main.CustomerManager.Characters, rangeSq);
-			AddInRange(Global.Instance.Main.EmployeeManager.Characters, rangeSq);
+			AddInRange(Global.Instance.Main.WorkstationManager.Characters, rangeSq);
 
 			return candidates.Count == 0 ? null : candidates[GD.RandRange(0, candidates.Count - 1)];
 		}

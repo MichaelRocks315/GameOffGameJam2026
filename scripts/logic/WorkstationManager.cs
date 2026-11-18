@@ -4,35 +4,36 @@ using System.Linq;
 using game.ui.user_interface;
 using Godot;
 
-public partial class WorkstationManager : Node
+public partial class WorkstationManager : CharacterManager
 {
-	public List<Workstation> WorkStations { get; private set; }
-	private PackedScene workstation = GD.Load<PackedScene>("res://scenes/workstation.tscn");
-	private int BurgerCount = 0;
+	public List<Spawn> Spawns { get; private set; }
+	public List<Workstation> Stations { get; private set; }
+	private PackedScene playableScene = GD.Load<PackedScene>("res://scripts/npc/playable.tscn");
 
 	public override void _Ready()
 	{
 		// register
-		WorkStations = GetTree().GetNodesInGroup("Workstation").OfType<Workstation>().ToList();
+		Spawns = Global.FindAllOfType<Spawn>(this);
+		Stations = Global.FindAllOfType<Workstation>(this);
 	}
 
 	public override void _Process(double delta)
 	{
-		// foreach(Workstation WStation in WorkStations)
-		// {
-		// 	switch (WStation.WorkstationType)
-		// 	{
-		// 		case Workstation.Type.Burger:
-		// 			BurgerCount
-		// 			break;
-
-		// 	}
-		// }
-
 		//WIP
-		int BurgersDone = WorkStations.Sum(Station => Station.TimesCompleted);
+		int BurgersDone = Stations.Where(Station => Station.WorkstationType == Workstation.Type.Burger).Sum(Station => Station.TimesCompleted);
 		UserInterface.Instance.Hud.BurgerCount = BurgersDone;
-
 	}
-	
+
+	public void SpawnEmployee()
+	{
+		Playable character = playableScene.Instantiate<Playable>();
+		character.CharacterType = Playable.Type.Employee;
+		character.GlobalPosition = Spawns[GD.RandRange(0, Spawns.Count - 1)].GlobalPosition;
+
+		Workstation station = Stations.Where(s => s.currentWorkers.Count < s.MaxWorkers).OrderBy(s => s.currentWorkers.Count).FirstOrDefault();
+		station?.AddToStation(character);
+		// register
+		AddChild(character);
+		Characters.Add(character);
+	}
 }

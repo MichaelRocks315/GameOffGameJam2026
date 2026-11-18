@@ -11,6 +11,6 @@ public partial class SpawnEmployee : Button
 
 	private void OnPressed()
 	{
-		Global.Instance.Main.EmployeeManager.SpawnEmployee();
+		Global.Instance.Main.WorkstationManager.SpawnEmployee();
 	}
 }
