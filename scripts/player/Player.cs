@@ -113,15 +113,17 @@ public partial class Player : CharacterBody2D
 
 			if (Input.IsActionJustPressed(Global.UserControls.Attack.ToString()))
 			{
-				GD.Print("Attack");
 				foreach (Area2D area in AttackBox.GetOverlappingAreas())
 				{
-					GD.Print(area.Name);
 					if (area is Hitbox box && box.Owner is Playable character)
 					{
 						if (character != Possessed && character.CharacterType != Playable.Type.Employee && character.CharacterType != Playable.Type.Customer)
 						{
-							character.Damage(5);
+							character.Damage(1);
+							character.EnemyStateMachine.ChangeState(character.EnemyStateMachine.LookForTarget);
+
+							Vector2 direction = (character.GlobalPosition - Possessed.GlobalPosition).Normalized();
+							character.Velocity += direction * 300f;
 						}
 					}
 				}
@@ -166,7 +168,7 @@ public partial class Player : CharacterBody2D
 		// visuals
 		Sprite.Visible = false;
 		ToggleWorkstationCircles(true);
-		
+
 	}
 
 	public void UnPossess()
@@ -203,7 +205,7 @@ public partial class Player : CharacterBody2D
 
 	public void ToggleWorkstationCircles(bool on)
 	{
-			foreach (Workstation station in GetTree().GetNodesInGroup(Global.NodeGroup.Workstation.ToString()).OfType<Workstation>().ToList())
+		foreach (Workstation station in GetTree().GetNodesInGroup(Global.NodeGroup.Workstation.ToString()).OfType<Workstation>().ToList())
 		{
 			if (on)
 			{

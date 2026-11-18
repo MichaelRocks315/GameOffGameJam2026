@@ -4,7 +4,7 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3rdpw"]
 resource_local_to_scene = true
-radius = 50.0
+radius = 30.0
 
 [node name="PossessionArea" type="Area2D" unique_id=90696150]
 script = ExtResource("1_31rwq")

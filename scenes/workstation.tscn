@@ -47,7 +47,7 @@ atlas = ExtResource("3_10ak5")
 region = Rect2(298, 21, 55, 5)
 margin = Rect2(1, 1, 1, 1)
 
-[sub_resource type="Curve2D" id="Curve2D_awt8d"]
+[sub_resource type="Curve2D" id="Curve2D_hs6r8"]
 resource_local_to_scene = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qq81q"]
@@ -95,7 +95,7 @@ texture_progress = SubResource("AtlasTexture_espe2")
 unique_name_in_owner = true
 
 [node name="Path" parent="Job" index="0" unique_id=578692772]
-curve = SubResource("Curve2D_awt8d")
+curve = SubResource("Curve2D_hs6r8")
 
 [node name="Pathfinder" type="Node2D" parent="." unique_id=379674269]
 unique_name_in_owner = true
