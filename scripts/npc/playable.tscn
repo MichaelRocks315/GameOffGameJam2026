@@ -15,8 +15,8 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_n4g7w"]
 resource_local_to_scene = true
 shader = ExtResource("1_juwsl")
-shader_parameter/flash_color = Color(1, 0, 0, 1)
-shader_parameter/flash_amount = 0.0
+shader_parameter/color = Color(1, 0, 0, 1)
+shader_parameter/amount = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rg0n6"]
 atlas = ExtResource("2_rg0n6")
@@ -63,7 +63,7 @@ animations = [{
 resource_local_to_scene = true
 size = Vector2(11, 3)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_n4g7w"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_juwsl"]
 resource_local_to_scene = true
 radius = 25.0
 
@@ -95,7 +95,7 @@ unique_name_in_owner = true
 position = Vector2(0, -16)
 
 [node name="CollisionShape2D" parent="PossessionArea" index="0" unique_id=372965249]
-shape = SubResource("CircleShape2D_n4g7w")
+shape = SubResource("CircleShape2D_juwsl")
 
 [node name="WorkArea" type="Area2D" parent="." unique_id=2074416574]
 unique_name_in_owner = true
