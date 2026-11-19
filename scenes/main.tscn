@@ -33,6 +33,7 @@ tile_data = PackedInt32Array(0, 851971, 3, 65536, 851971, 4, 1, 983043, 3, 65537
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o6xl0"]
 texture = ExtResource("3_tbgi4")
 0:0/0 = 0
+0:0/0/custom_data_0 = true
 1:0/0 = 0
 2:0/0 = 0
 3:0/0 = 0

@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bwpwd3xc43oxg" path="res://icon.svg" id="6_4jjvr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cyvy0"]
+resource_local_to_scene = true
 size = Vector2(110, 113)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6pw32"]
