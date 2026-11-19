@@ -64,5 +64,24 @@ public partial class PlayableLayer : TileMapLayer
 		}
 		return path;
 	}
+
+	public List<Vector2I> PlayableTilesAround(Vector2I tile, int range)
+	{
+		List<Vector2I> return_list = [];
+		for (int x = -range; x <= range; x++)
+		{
+			for (int y = -range; y <= range; y++)
+			{
+				Vector2I new_tile = tile + new Vector2I(x, y);
+				if (IsPlayable(new_tile))
+				{
+					return_list.Add(new_tile);
+				}
+			}
+		}
+		return return_list;
+	}
+
 	public Vector2I TileAt(Vector2 global_position) => LocalToMap(ToLocal(global_position));
+	public Vector2 PositionAt(Vector2I tile) => ToGlobal(MapToLocal(tile));
 }

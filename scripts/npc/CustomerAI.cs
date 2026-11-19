@@ -115,6 +115,7 @@ public partial class CustomerAI : Node2D
 	public class EatingFood(Playable character, double duration) : CustomerState(character)
 	{
 		private double timer;
+
 		public override void Enter()
 		{
 			// logic
@@ -128,7 +129,13 @@ public partial class CustomerAI : Node2D
 
 		public override void Exit()
 		{
-			// connect it to score
+			// generate clutter
+			PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
+			var tiles = playableLayer.PlayableTilesAround(Character.CustomerStation.GridCoordinate, 3);
+			var trash_tile = tiles[GD.RandRange(0, tiles.Count - 1)];
+			Global.Instance.Main.CustomerManager.SpawnTrash(trash_tile);
+
+			// TODO: connect it to score
 		}
 
 		public override bool IsComplete => timer >= duration;

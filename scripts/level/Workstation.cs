@@ -12,7 +12,7 @@ public partial class Workstation : StaticBody2D
 		Burger,
 		Fries,
 		Dishes,
-
+		Janitor,
 	}
 
 	[ExportGroup("Workstation")]
@@ -91,9 +91,7 @@ public partial class Workstation : StaticBody2D
 			case Type.Burger:
 				WorkValue = 200.00f;
 				WorkDoneProgressBar.MaxValue = WorkValue;
-
 				break;
-
 		}
 
 		// figure out how to get this stuff better
@@ -200,6 +198,9 @@ public partial class Workstation : StaticBody2D
 				break;
 			case Type.Fries:
 				character.JobStateMachine = EmployeeAI.InitTest(character);
+				break;
+			case Type.Janitor:
+				character.JobStateMachine = EmployeeAI.Janitor(character);
 				break;
 		}
 	}

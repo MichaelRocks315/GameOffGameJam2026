@@ -10,7 +10,11 @@ public partial class CustomerManager : CharacterManager
 	public List<CustomerStation> Stations { get; private set; }
 	public Queue<Playable> Orders { get; private set; } = [];
 
-	private PackedScene playableScene = GD.Load<PackedScene>("res://scripts/npc/playable.tscn");
+	public Queue<Trash> Trash { get; private set; } = [];
+
+	private readonly PackedScene playableScene = GD.Load<PackedScene>("res://scripts/npc/playable.tscn");
+	private readonly PackedScene trashScene = GD.Load<PackedScene>("res://scenes/trash.tscn");
+
 
 	public override void _Ready()
 	{
@@ -22,6 +26,7 @@ public partial class CustomerManager : CharacterManager
 
 	public override void _PhysicsProcess(double delta)
 	{
+		GD.Print(Trash.Count);
 		// assign waiting customers to an open station
 		var openStations = Stations.Where(s => !s.IsFull()).ToList();
 		foreach (Playable character in Characters)
@@ -36,6 +41,8 @@ public partial class CustomerManager : CharacterManager
 				if (station.IsFull()) openStations.Remove(station);
 			}
 		}
+
+		// TODO: affects score somehow
 	}
 
 	public void SpawnCustomer()
@@ -56,5 +63,16 @@ public partial class CustomerManager : CharacterManager
 		Characters.Remove(character);
 		if (character.IsQueuedForDeletion()) return;
 		character.QueueFree();
+	}
+
+	public void SpawnTrash(Vector2I coordinate)
+	{
+		PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
+		Trash trash = trashScene.Instantiate<Trash>();
+		trash.GlobalPosition = playableLayer.PositionAt(coordinate);
+
+		// register
+		AddChild(trash);
+		Trash.Enqueue(trash);
 	}
 }

@@ -17,6 +17,8 @@ public partial class EmployeeAI : Node2D
 	[Export]
 	public double ServerAtTableDuration { get; private set; } = 2.0;
 	[Export]
+	public int JanitorMaxTrash { get; private set; } = 10;
+	[Export]
 	public bool Direction { get; private set; } = false;
 	public Path2D Path { get; private set; }
 
@@ -51,6 +53,19 @@ public partial class EmployeeAI : Node2D
 		workAtStation.Next = serveCustomer;
 		serveCustomer.Next = atTable;
 		atTable.Next = goToWorkstation;
+
+		return new StateMachine<EmployeeState>(goToWorkstation);
+	}
+
+	public StateMachine<EmployeeState> Janitor(Playable character)
+	{
+		var goToWorkstation = new GoToWorkstation(character);
+		var waitForTrash = new WaitForTrash(character);
+		var cleanTrash = new CleanTrash(character, JanitorMaxTrash);
+
+		goToWorkstation.Next = waitForTrash;
+		waitForTrash.Next = cleanTrash;
+		cleanTrash.Next = goToWorkstation;
 
 		return new StateMachine<EmployeeState>(goToWorkstation);
 	}
@@ -147,11 +162,12 @@ public partial class EmployeeAI : Node2D
 		{
 			if (!customerFound && Global.Instance.Main.CustomerManager.Orders.Count > 0)
 			{
-				Playable customer = Global.Instance.Main.CustomerManager.Orders.Dequeue(); PlayableLayer PlayableLayer = Global.Instance.Main.PlayableLayer;
-				Vector2I from = PlayableLayer.TileAt(Character.GlobalPosition);
+				Playable customer = Global.Instance.Main.CustomerManager.Orders.Dequeue();
+				PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
+				Vector2I from = playableLayer.TileAt(Character.GlobalPosition);
 				Vector2I to = customer.CustomerStation.GridCoordinate;
 
-				Character.NavigationPath = PlayableLayer.FindPath(from, to);
+				Character.NavigationPath = playableLayer.FindPath(from, to);
 				context.Customer = customer;
 				customerFound = true;
 			}
@@ -184,5 +200,60 @@ public partial class EmployeeAI : Node2D
 			context.Customer = null;
 		}
 		public override bool IsComplete => timer >= duration;
+	}
+
+	public class WaitForTrash(Playable character) : EmployeeState(character)
+	{
+		public override bool IsComplete => Global.Instance.Main.CustomerManager.Trash.Count > 0;
+	}
+
+	public class CleanTrash(Playable character, int max) : EmployeeState(character)
+	{
+		Trash trash;
+		private int count;
+		public override void Enter()
+		{
+			trash = null;
+			count = 0;
+			Character.NavigationPath.Clear();
+		}
+
+		public override void Update(double delta)
+		{
+			CustomerManager customerManager = Global.Instance.Main.CustomerManager;
+			PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
+
+			if (trash is null)
+			{
+				if (customerManager.Trash.Count > 0) trash = customerManager.Trash.Dequeue();
+
+				if (trash is not null)
+				{
+					Character.NavigationPath = playableLayer.FindPath(Character.CurrentGridPosition, playableLayer.TileAt(trash.GlobalPosition));
+					if (Character.NavigationPath.Count > 1) Character.NavigationPath.Dequeue();
+				}
+			}
+
+			Character.FollowPath(delta);
+
+			if (trash is not null && Character.NavigationPath.Count == 0)
+			{
+				trash.QueueFree();
+				trash = null;
+				count++;
+			}
+		}
+
+		public override void Exit()
+		{
+			// if player possesses during pickup
+			if (trash is not null && !trash.IsQueuedForDeletion())
+			{
+				Global.Instance.Main.CustomerManager.Trash.Enqueue(trash);
+			}
+			Character.NavigationPath.Clear();
+		}
+
+		public override bool IsComplete => count >= max || (trash is null && Global.Instance.Main.CustomerManager.Trash.Count == 0);
 	}
 }
