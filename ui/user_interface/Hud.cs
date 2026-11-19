@@ -22,7 +22,7 @@ public partial class Hud : Control
 	public Label FriesCountLabel;
 	public Label OrderCountLabel;
 
-	public int InventoryCount = 0;
+	public int InventoryCount = 10;
 	public int BurgerCount = 0;
 	public int DishesCount = 0;
 	public int FriesCount = 0;
@@ -45,6 +45,7 @@ public partial class Hud : Control
 		HealthBar = this.GetNode<TextureRect>("%HealthBar");
 		Likes = 0;
 		Dislikes = 0;
+		InventoryCount = 10;
 	}
 
 	public void updateHUDHealth()

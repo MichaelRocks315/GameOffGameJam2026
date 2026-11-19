@@ -9,7 +9,10 @@ public partial class Workstation : StaticBody2D
 	{
 		Test,
 		Server,
-		Burger
+		Burger,
+		Fries,
+		Dishes,
+
 	}
 
 	[ExportGroup("Workstation")]
@@ -28,7 +31,7 @@ public partial class Workstation : StaticBody2D
 	[Export]
 	public virtual float FireBurnRate { get; private set; } = 0.02f;
 	public virtual float WorkValue { get; private set; } = 100.00f;
-	public virtual int TimesCompleted { get; private set; } = 0;
+	public virtual int TimesCompleted { get; set; } = 0;
 
 
 	public WorkstationArea WorkstationArea { get; private set; }
@@ -88,12 +91,10 @@ public partial class Workstation : StaticBody2D
 			case Type.Burger:
 				WorkValue = 200.00f;
 				WorkDoneProgressBar.MaxValue = WorkValue;
-				//do we want specific workstation groups :think:
-				//AddToGroup(Global.NodeGroup.FreeEmployee.ToString());
+				
 				break;
 
 		}
-
 
 		// figure out how to get this stuff better
 		GridCoordinate = Global.Instance.Main.PlayableLayer.TileAt(Pathfinder.GlobalPosition);
@@ -148,11 +149,11 @@ public partial class Workstation : StaticBody2D
 		float WorkDone = currentWorkers.Sum(worker => worker.WorkRate);
 		WorkDoneProgressBar.Value += WorkDone;
 
-		GD.Print(WorkDoneProgressBar.Value);
-		if (WorkDoneProgressBar.Value == WorkValue)
+		//GD.Print(WorkDoneProgressBar.Value);
+		if (WorkDoneProgressBar.Value >= WorkValue)
 		{
 			CompletedCycle();
-			GD.Print("Cycle completed");
+			Global.Instance.Main.WorkstationManager.IncrementWorkstationScore(this);
 		}
 
 		//lowkey this is obsolete but I might want it later
@@ -161,7 +162,7 @@ public partial class Workstation : StaticBody2D
 
 	protected virtual void CompletedCycle()
 	{
-		WorkDoneProgressBar.Value = IdleProgressBar.MinValue;
+		WorkDoneProgressBar.Value = WorkDoneProgressBar.MinValue;
 		TimesCompleted++;
 	}
 
