@@ -345,6 +345,7 @@ public partial class Playable : CharacterBody2D
 		// logic
 		IsPossessed = true;
 		JobStateMachine?.Reset();
+		NavigationPath.Clear();
 	}
 
 	public void UnPossessMe()

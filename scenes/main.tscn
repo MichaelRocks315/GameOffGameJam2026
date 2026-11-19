@@ -662,7 +662,7 @@ point_count = 2
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_t5ykj"]
 resource_local_to_scene = true
-radius = 240.0
+radius = 23.086792
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_muem4"]
 resource_local_to_scene = true
@@ -688,7 +688,7 @@ point_count = 2
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jscy8"]
 resource_local_to_scene = true
-radius = 240.0
+radius = 19.646883
 
 [node name="Main" type="Node2D" unique_id=917963583]
 z_as_relative = false

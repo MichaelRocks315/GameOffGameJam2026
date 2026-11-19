@@ -153,7 +153,8 @@ public partial class EnemyAI : Node2D
 				}
 				Character.Unscare();
 			}
-			else if (inScareRange && !target.IsPossessed && !target.Scared)
+			// in scare range AND can see them
+			else if (inScareRange && Character.LOS(target.GlobalPosition) && !target.IsPossessed && !target.Scared)
 			{
 				Character.Velocity = Vector2.Zero;
 				Character.Scare();
