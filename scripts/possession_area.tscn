@@ -9,5 +9,6 @@ radius = 30.0
 [node name="PossessionArea" type="Area2D" unique_id=90696150]
 script = ExtResource("1_31rwq")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=372965249]
+[node name="Circle" type="CollisionShape2D" parent="." unique_id=372965249]
+unique_name_in_owner = true
 shape = SubResource("CircleShape2D_3rdpw")

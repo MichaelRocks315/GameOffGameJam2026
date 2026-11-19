@@ -3,9 +3,11 @@ using Godot;
 
 public partial class PossessionArea : Area2D
 {
+	public CollisionShape2D Circle;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		Circle = GetNode<CollisionShape2D>("%Circle");
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -94,7 +94,7 @@ debug_color = Color(1, 1, 1, 0.54901963)
 unique_name_in_owner = true
 position = Vector2(0, -16)
 
-[node name="CollisionShape2D" parent="PossessionArea" index="0" unique_id=372965249]
+[node name="Circle" parent="PossessionArea" index="0" unique_id=372965249]
 shape = SubResource("CircleShape2D_juwsl")
 
 [node name="WorkArea" type="Area2D" parent="." unique_id=2074416574]

@@ -18,8 +18,11 @@ public partial class Player : CharacterBody2D
 
 	// possession
 	public Playable Possessed { get; set; }
-	public Area2D PossessionArea { get; private set; }
+	public PossessionArea PossessionArea { get; private set; }
 	private readonly List<Playable> possesionCandidates = [];
+	public bool DrawPossesionTargeting { get; set; } = false;
+	public bool DrawAssignmentTargeting { get; set; } = false;
+
 
 	public AttackBox AttackBox { get; private set; }
 	private Vector2 attackOriginalPos;
@@ -38,7 +41,7 @@ public partial class Player : CharacterBody2D
 		ProcessPriority = 0;
 
 		Sprite = GetNode<AnimatedSprite2D>("%AnimatedSprite2D");
-		PossessionArea = GetNode<Area2D>("%PossessionArea");
+		PossessionArea = GetNode<PossessionArea>("%PossessionArea");
 		PossessionArea.AreaEntered += OnAreaEntered;
 		PossessionArea.AreaExited += OnAreaExited;
 
@@ -95,7 +98,7 @@ public partial class Player : CharacterBody2D
 		AttackBox.Rotation = aim.Angle();
 
 		// possession 
-		if (Input.IsActionJustPressed(Global.UserControls.Possess.ToString()))
+		if (Input.IsActionJustPressed(Global.UserControls.Possess.ToString()) && playableLayer.IsPlayable(CurrentGridPosition))
 		{
 			if (IsPossessing())
 			{
@@ -149,6 +152,33 @@ public partial class Player : CharacterBody2D
 
 		// visuals
 		UpdateFacing();
+		DrawPossesionTargeting = Possessed is null && possesionCandidates.Count > 0 && playableLayer.IsPlayable(CurrentGridPosition);
+		DrawAssignmentTargeting = Possessed is not null;
+		// maybe check if needed if its too expensive, idk its 1 node doing it its probably fine
+		QueueRedraw();
+	}
+
+	public override void _Draw()
+	{
+		base._Draw();
+
+		if (DrawPossesionTargeting)
+		{
+			var closest = possesionCandidates.MinBy(x => GlobalPosition.DistanceSquaredTo(x.GlobalPosition));
+			Vector2 center = PossessionArea.Position + PossessionArea.Circle.Position;
+
+			DrawDashedLine(center, ToLocal(closest.Sprite.GlobalPosition), new Color(0.5f, 0.1f, 0.55f, 0.5f), width: 1);
+		}
+
+		if (DrawAssignmentTargeting)
+		{
+			if (Possessed.Workstation is not null)
+			{
+				Vector2 center = PossessionArea.Position + PossessionArea.Circle.Position;
+
+				DrawDashedLine(center, ToLocal(Possessed.Workstation.GlobalPosition), new Color(0.1f, 0.55f, 0.25f, 0.5f), width: 1);
+			}
+		}
 	}
 
 	public void UpdateFacing()
@@ -172,13 +202,13 @@ public partial class Player : CharacterBody2D
 
 		// logic
 		Possessed = character;
+		GlobalPosition = Possessed.GlobalPosition;
 		// look for collision
 		SetCollisionMaskValue(1, true);
 
 		// visuals
 		Sprite.Visible = false;
 		ToggleWorkstationCircles(true);
-
 	}
 
 	public void UnPossess()

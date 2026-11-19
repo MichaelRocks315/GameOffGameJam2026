@@ -72,7 +72,7 @@ shape = SubResource("RectangleShape2D_3rdpw")
 unique_name_in_owner = true
 position = Vector2(0, -16)
 
-[node name="CollisionShape2D" parent="PossessionArea" index="0" unique_id=372965249]
+[node name="Circle" parent="PossessionArea" index="0" unique_id=372965249]
 shape = SubResource("CircleShape2D_kai5h")
 
 [node name="AttackBox" parent="." unique_id=1624880024 instance=ExtResource("4_kai5h")]
