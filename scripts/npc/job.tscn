@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://7soaltcyqn7y"]
 
-[ext_resource type="Script" uid="uid://xvfn8k72d48j" path="res://scripts/npc/Job.cs" id="1_it601"]
+[ext_resource type="Script" uid="uid://62u1v41b1ep6" path="res://scripts/npc/EmployeeAI.cs" id="1_it601"]
 
 [sub_resource type="Curve2D" id="Curve2D_it601"]
 
-[node name="Job" type="Node2D" unique_id=1046830467]
+[node name="EmployeeAI" type="Node2D" unique_id=1046830467]
 script = ExtResource("1_it601")
 
 [node name="Path" type="Path2D" parent="." unique_id=578692772]

@@ -37,7 +37,7 @@ public partial class Workstation : StaticBody2D
 	public WorkstationArea WorkstationArea { get; private set; }
 	public Vector2I GridCoordinate { get; private set; }
 	public Node2D Pathfinder { get; private set; }
-	public Job Job { get; private set; }
+	public EmployeeAI EmployeeAI { get; private set; }
 	protected TextureProgressBar IdleProgressBar;
 	protected TextureProgressBar WorkDoneProgressBar;
 	protected Timer Timer;
@@ -65,7 +65,7 @@ public partial class Workstation : StaticBody2D
 		base._Ready();
 		AddToGroup(Global.NodeGroup.Workstation.ToString());
 
-		Job = GetNode<Job>("%Job");
+		EmployeeAI = GetNode<EmployeeAI>("%EmployeeAI");
 		IdleProgressBar = GetNode<TextureProgressBar>("%IdleProgressBar");
 		WorkDoneProgressBar = GetNode<TextureProgressBar>("%WorkDoneProgressBar");
 		WorkDoneProgressBar.MaxValue = WorkValue;
@@ -91,7 +91,7 @@ public partial class Workstation : StaticBody2D
 			case Type.Burger:
 				WorkValue = 200.00f;
 				WorkDoneProgressBar.MaxValue = WorkValue;
-				
+
 				break;
 
 		}
@@ -190,13 +190,16 @@ public partial class Workstation : StaticBody2D
 		switch (WorkstationType)
 		{
 			case Type.Test:
-				character.JobStateMachine = Job.InitTest(character);
+				character.JobStateMachine = EmployeeAI.InitTest(character);
 				break;
 			case Type.Server:
-				character.JobStateMachine = Job.Server(character);
+				character.JobStateMachine = EmployeeAI.Server(character);
 				break;
 			case Type.Burger:
-				character.JobStateMachine = Job.InitTest(character);
+				character.JobStateMachine = EmployeeAI.InitTest(character);
+				break;
+			case Type.Fries:
+				character.JobStateMachine = EmployeeAI.InitTest(character);
 				break;
 		}
 	}

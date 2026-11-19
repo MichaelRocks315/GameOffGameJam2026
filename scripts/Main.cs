@@ -84,18 +84,18 @@ public partial class Main : Node2D
 
 			foreach (Workstation workstation in workstations)
 			{
-				if (workstation.Job.Path.Curve.PointCount == 0) continue;
+				if (workstation.EmployeeAI.Path.Curve.PointCount == 0) continue;
 				List<Vector2I> tiles = [];
 
-				int count = workstation.Job.Path.Curve.PointCount;
+				int count = workstation.EmployeeAI.Path.Curve.PointCount;
 				for (int i = 0; i < count; i++)
 				{
 					if (i == 0) continue;
 
 					// transformation: Line local -> global -> PlayableLayer local
-					Vector2I from = PlayableLayer.TileAt(workstation.Job.Path.ToGlobal(workstation.Job.Path.Curve.GetPointPosition(i - 1)));
+					Vector2I from = PlayableLayer.TileAt(workstation.EmployeeAI.Path.ToGlobal(workstation.EmployeeAI.Path.Curve.GetPointPosition(i - 1)));
 					// transformation: Line local -> global -> PlayableLayer local
-					Vector2I to = PlayableLayer.TileAt(workstation.Job.Path.ToGlobal(workstation.Job.Path.Curve.GetPointPosition(i)));
+					Vector2I to = PlayableLayer.TileAt(workstation.EmployeeAI.Path.ToGlobal(workstation.EmployeeAI.Path.Curve.GetPointPosition(i)));
 
 					// build path of tiles for each in between point
 					foreach (Vector2I tile in PlayableLayer.FindPath(from, to))
@@ -109,9 +109,9 @@ public partial class Main : Node2D
 
 				// draw end of line to start
 				// transformation: Line local -> global -> PlayableLayer local
-				Vector2I ending_point = PlayableLayer.TileAt(workstation.Job.Path.ToGlobal(workstation.Job.Path.Curve.GetPointPosition(count - 1)));
+				Vector2I ending_point = PlayableLayer.TileAt(workstation.EmployeeAI.Path.ToGlobal(workstation.EmployeeAI.Path.Curve.GetPointPosition(count - 1)));
 				// transformation: Line local -> global -> PlayableLayer local
-				Vector2I starting_point = PlayableLayer.TileAt(workstation.Job.Path.ToGlobal(workstation.Job.Path.Curve.GetPointPosition(0)));
+				Vector2I starting_point = PlayableLayer.TileAt(workstation.EmployeeAI.Path.ToGlobal(workstation.EmployeeAI.Path.Curve.GetPointPosition(0)));
 				foreach (Vector2I tile in PlayableLayer.FindPath(ending_point, starting_point))
 				{
 					if (tiles.Count == 0 || tiles[tiles.Count - 1] != tile)

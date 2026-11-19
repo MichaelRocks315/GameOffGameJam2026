@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dmgi4df48vyit" path="res://scripts/level/Workstation.cs" id="1_dn5qc"]
 [ext_resource type="Texture2D" uid="uid://l5lxatawunud" path="res://assets/sprites/Hud.png" id="3_10ak5"]
 [ext_resource type="Script" uid="uid://bgb6h7ctfxby2" path="res://scripts/level/WorkstationArea.cs" id="3_hs6r8"]
+[ext_resource type="Script" uid="uid://62u1v41b1ep6" path="res://scripts/npc/EmployeeAI.cs" id="4_uckis"]
 [ext_resource type="PackedScene" uid="uid://7soaltcyqn7y" path="res://scripts/npc/job.tscn" id="5_hs6r8"]
 [ext_resource type="Texture2D" uid="uid://dpq40vxg1a804" path="res://assets/sprites/StandZone.png" id="5_uckis"]
 
@@ -47,7 +48,7 @@ atlas = ExtResource("3_10ak5")
 region = Rect2(298, 21, 55, 5)
 margin = Rect2(1, 1, 1, 1)
 
-[sub_resource type="Curve2D" id="Curve2D_hs6r8"]
+[sub_resource type="Curve2D" id="Curve2D_uckis"]
 resource_local_to_scene = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qq81q"]
@@ -109,11 +110,13 @@ value = 70.0
 texture_under = SubResource("AtlasTexture_cclyl")
 texture_progress = SubResource("AtlasTexture_espe2")
 
-[node name="Job" parent="." unique_id=1046830467 instance=ExtResource("5_hs6r8")]
+[node name="EmployeeAI" parent="." unique_id=1046830467 instance=ExtResource("5_hs6r8")]
 unique_name_in_owner = true
+script = ExtResource("4_uckis")
 
-[node name="Path" parent="Job" index="0" unique_id=578692772]
-curve = SubResource("Curve2D_hs6r8")
+[node name="Path" parent="EmployeeAI" index="0" unique_id=578692772]
+unique_name_in_owner = true
+curve = SubResource("Curve2D_uckis")
 
 [node name="Pathfinder" type="Node2D" parent="." unique_id=379674269]
 unique_name_in_owner = true
@@ -133,4 +136,4 @@ unique_name_in_owner = true
 shape = SubResource("CircleShape2D_qq81q")
 debug_color = Color(0.5921237, 0.37612724, 1, 0.41960785)
 
-[editable path="Job"]
+[editable path="EmployeeAI"]

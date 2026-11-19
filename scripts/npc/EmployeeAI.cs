@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using game.scripts.logic;
 using Godot;
 
-public abstract class JobState(Playable character) : State<JobState>
+public abstract class EmployeeState(Playable character) : State<EmployeeState>
 {
 	protected Playable Character { get; } = character;
 }
 
-public partial class Job : Node2D
+public partial class EmployeeAI : Node2D
 {
 	[Export]
 	public double TestWorkDuration { get; private set; } = 3.0;
@@ -25,7 +25,7 @@ public partial class Job : Node2D
 		Path = GetNode<Path2D>("%Path");
 	}
 
-	public StateMachine<JobState> InitTest(Playable character)
+	public StateMachine<EmployeeState> InitTest(Playable character)
 	{
 		var goToWorkstation = new GoToWorkstation(character);
 		var workAtStation = new WorkAtStation(character, TestWorkDuration);
@@ -35,10 +35,10 @@ public partial class Job : Node2D
 		workAtStation.Next = walkLine;
 		walkLine.Next = goToWorkstation;
 
-		return new StateMachine<JobState>(goToWorkstation);
+		return new StateMachine<EmployeeState>(goToWorkstation);
 	}
 
-	public StateMachine<JobState> Server(Playable character)
+	public StateMachine<EmployeeState> Server(Playable character)
 	{
 		var context = new ServerContext();
 
@@ -52,10 +52,10 @@ public partial class Job : Node2D
 		serveCustomer.Next = atTable;
 		atTable.Next = goToWorkstation;
 
-		return new StateMachine<JobState>(goToWorkstation);
+		return new StateMachine<EmployeeState>(goToWorkstation);
 	}
 
-	public class GoToWorkstation(Playable character) : JobState(character)
+	public class GoToWorkstation(Playable character) : EmployeeState(character)
 	{
 		public override void Enter()
 		{
@@ -70,7 +70,7 @@ public partial class Job : Node2D
 		public override bool IsComplete => Character.NavigationPath.Count == 0;
 	}
 
-	public class WorkAtStation(Playable character, double duration) : JobState(character)
+	public class WorkAtStation(Playable character, double duration) : EmployeeState(character)
 	{
 		private double timer;
 		public override void Enter()
@@ -86,7 +86,7 @@ public partial class Job : Node2D
 		public override bool IsComplete => timer >= duration;
 	}
 
-	public class WalkLine(Playable character, Path2D path, bool direction = false) : JobState(character)
+	public class WalkLine(Playable character, Path2D path, bool direction = false) : EmployeeState(character)
 	{
 		public override void Enter()
 		{
@@ -134,7 +134,7 @@ public partial class Job : Node2D
 	}
 
 
-	public class ServeCustomer(Playable character, ServerContext context) : JobState(character)
+	public class ServeCustomer(Playable character, ServerContext context) : EmployeeState(character)
 	{
 		private bool customerFound;
 		public override void Enter()
@@ -166,7 +166,7 @@ public partial class Job : Node2D
 		public override bool IsComplete => Character.NavigationPath.Count == 0 && customerFound == true;
 	}
 
-	public class AtTable(Playable character, ServerContext context, double duration) : JobState(character)
+	public class AtTable(Playable character, ServerContext context, double duration) : EmployeeState(character)
 	{
 		private double timer;
 		public override void Enter()

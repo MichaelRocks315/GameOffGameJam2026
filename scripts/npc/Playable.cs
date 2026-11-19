@@ -56,7 +56,7 @@ public partial class Playable : CharacterBody2D
 	public Workstation Workstation { get; set; }
 	public CustomerStation CustomerStation { get; set; }
 	public Queue<Vector2I> NavigationPath { get; set; } = [];
-	public StateMachine<JobState> JobStateMachine { get; set; }
+	public StateMachine<EmployeeState> JobStateMachine { get; set; }
 	public StateMachine<CustomerState> CustomerStateMachine { get; set; }
 	public EnemyAI.EnemyStateMachine EnemyStateMachine { get; set; }
 
