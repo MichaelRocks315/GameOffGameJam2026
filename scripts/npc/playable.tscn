@@ -87,7 +87,7 @@ animations = [{
 resource_local_to_scene = true
 size = Vector2(11, 3)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_471we"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_juwsl"]
 resource_local_to_scene = true
 radius = 25.0
 
@@ -107,6 +107,7 @@ material = SubResource("ShaderMaterial_n4g7w")
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_qq81q")
 animation = &"backward"
+frame_progress = 0.24766953
 
 [node name="CollisionHitbox" type="CollisionShape2D" parent="." unique_id=2008068879]
 unique_name_in_owner = true
@@ -119,7 +120,7 @@ unique_name_in_owner = true
 position = Vector2(0, -16)
 
 [node name="Circle" parent="PossessionArea" index="0" unique_id=372965249]
-shape = SubResource("CircleShape2D_471we")
+shape = SubResource("CircleShape2D_juwsl")
 
 [node name="WorkArea" type="Area2D" parent="." unique_id=2074416574]
 unique_name_in_owner = true

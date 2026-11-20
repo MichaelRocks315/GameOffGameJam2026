@@ -26,7 +26,6 @@ public partial class CustomerManager : CharacterManager
 
 	public override void _PhysicsProcess(double delta)
 	{
-		GD.Print(Trash.Count);
 		// assign waiting customers to an open station
 		var openStations = Stations.Where(s => !s.IsFull()).ToList();
 		foreach (Playable character in Characters)
@@ -70,6 +69,7 @@ public partial class CustomerManager : CharacterManager
 		PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
 		Trash trash = trashScene.Instantiate<Trash>();
 		trash.GlobalPosition = playableLayer.PositionAt(coordinate);
+		trash.FlipH = GD.Randf() >= 0.5f;
 
 		// register
 		AddChild(trash);

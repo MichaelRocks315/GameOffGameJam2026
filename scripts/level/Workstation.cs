@@ -113,6 +113,11 @@ public partial class Workstation : StaticBody2D
 				WorkValue = 10.00f;
 				WorkDoneProgressBar.MaxValue = WorkValue;
 				break;
+			case Type.Janitor:
+				IdleProgressBar.Visible = false;
+				WorkDoneProgressBar.Visible = false;
+
+				break;
 		}
 
 		// figure out how to get this stuff better
@@ -149,8 +154,10 @@ public partial class Workstation : StaticBody2D
 
 	protected virtual void OnTimerTimeout()
 	{
+		if (WorkstationType == Type.Janitor) return;
+
 		bool worked = currentWorkers.Any(w => !w.IsPossessed);
-		
+
 		if (needsDishes && Dishes <= 0)
 		{
 			GD.Print("No Dishes");
