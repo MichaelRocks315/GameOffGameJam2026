@@ -42,6 +42,22 @@ region = Rect2(0, 0, 16, 32)
 atlas = ExtResource("2_rg0n6")
 region = Rect2(32, 0, 16, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_471we"]
+atlas = ExtResource("2_rg0n6")
+region = Rect2(112, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hkdf4"]
+atlas = ExtResource("2_rg0n6")
+region = Rect2(128, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_57lmg"]
+atlas = ExtResource("2_rg0n6")
+region = Rect2(64, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61hlr"]
+atlas = ExtResource("2_rg0n6")
+region = Rect2(80, 0, 16, 32)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_qq81q"]
 animations = [{
 "frames": [{
@@ -81,13 +97,35 @@ animations = [{
 "loop": 1,
 "name": &"walk",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_471we")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hkdf4")
+}],
+"loop": 1,
+"name": &"walk_backward",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_57lmg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_61hlr")
+}],
+"loop": 1,
+"name": &"walk_forward",
+"speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3rdpw"]
 resource_local_to_scene = true
 size = Vector2(11, 3)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_juwsl"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_5uyc6"]
 resource_local_to_scene = true
 radius = 25.0
 
@@ -106,8 +144,7 @@ unique_name_in_owner = true
 material = SubResource("ShaderMaterial_n4g7w")
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_qq81q")
-animation = &"backward"
-frame_progress = 0.24766953
+animation = &"walk_backward"
 
 [node name="CollisionHitbox" type="CollisionShape2D" parent="." unique_id=2008068879]
 unique_name_in_owner = true
@@ -120,7 +157,7 @@ unique_name_in_owner = true
 position = Vector2(0, -16)
 
 [node name="Circle" parent="PossessionArea" index="0" unique_id=372965249]
-shape = SubResource("CircleShape2D_juwsl")
+shape = SubResource("CircleShape2D_5uyc6")
 
 [node name="WorkArea" type="Area2D" parent="." unique_id=2074416574]
 unique_name_in_owner = true
