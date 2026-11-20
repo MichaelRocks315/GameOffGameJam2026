@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cx6lw4683n6nb"]
 
-[ext_resource type="Texture2D" uid="uid://bi8i0v2rdiw4n" path="res://assets/trashbag.png" id="1_exrr5"]
+[ext_resource type="Texture2D" uid="uid://bdi70lqtaa3x3" path="res://assets/sprites/trashbag.png" id="1_exrr5"]
 [ext_resource type="Script" uid="uid://xd3dp2uyy1xy" path="res://scripts/Trash.cs" id="2_exrr5"]
 
 [node name="Trash" type="Sprite2D" unique_id=387337695]
-scale = Vector2(0.25, 0.25)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_exrr5")
 script = ExtResource("2_exrr5")

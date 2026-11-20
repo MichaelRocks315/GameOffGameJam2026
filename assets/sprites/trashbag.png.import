@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bi8i0v2rdiw4n"
-path="res://.godot/imported/trashbag.png-2520b16f04860398b48daa191a667310.ctex"
+uid="uid://bdi70lqtaa3x3"
+path="res://.godot/imported/trashbag.png-c34a5d55c3e355797f0626745842e50a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/trashbag.png"
-dest_files=["res://.godot/imported/trashbag.png-2520b16f04860398b48daa191a667310.ctex"]
+source_file="res://assets/sprites/trashbag.png"
+dest_files=["res://.godot/imported/trashbag.png-c34a5d55c3e355797f0626745842e50a.ctex"]
 
 [params]
 
