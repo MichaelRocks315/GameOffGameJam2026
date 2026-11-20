@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using CommunityToolkit.HighPerformance;
 using Godot;
 
 public partial class Workstation : StaticBody2D
@@ -13,6 +14,9 @@ public partial class Workstation : StaticBody2D
 		Fries,
 		Dishes,
 		Janitor,
+		FoodPrep,
+
+
 	}
 
 	[ExportGroup("Workstation")]
@@ -33,6 +37,11 @@ public partial class Workstation : StaticBody2D
 	public virtual float WorkValue { get; private set; } = 100.00f;
 	public virtual int TimesCompleted { get; set; } = 0;
 
+	public int Dishes => Global.Instance.Main.WorkstationManager.Dishes;
+	public int Inventory => Global.Instance.Main.WorkstationManager.Inventory;
+
+	public bool needsDishes = false;
+	public bool needsInventory = false;
 
 	public WorkstationArea WorkstationArea { get; private set; }
 	public Vector2I GridCoordinate { get; private set; }
@@ -89,7 +98,19 @@ public partial class Workstation : StaticBody2D
 		switch (WorkstationType)
 		{
 			case Type.Burger:
-				WorkValue = 200.00f;
+				WorkValue = 10.00f;
+				WorkDoneProgressBar.MaxValue = WorkValue;
+				needsDishes = true;
+				needsInventory = true;
+				break;
+			case Type.Fries:
+				WorkValue = 10.00f;
+				WorkDoneProgressBar.MaxValue = WorkValue;
+				needsDishes = false;
+				needsInventory = true;
+				break;
+			case Type.Dishes:
+				WorkValue = 10.00f;
 				WorkDoneProgressBar.MaxValue = WorkValue;
 				break;
 		}
@@ -129,6 +150,22 @@ public partial class Workstation : StaticBody2D
 	protected virtual void OnTimerTimeout()
 	{
 		bool worked = currentWorkers.Any(w => !w.IsPossessed);
+		
+		if (needsDishes && Dishes <= 0)
+		{
+			GD.Print("No Dishes");
+			return;
+		}
+		if (needsInventory && Inventory <= 0)
+		{
+			GD.Print("No Inventory Space");
+			return;
+		}
+		if (WorkstationType == Type.Dishes && Dishes == Global.Instance.Main.WorkstationManager.MaxDishes)
+		{
+			return;
+		}
+
 		if (worked)
 		{
 			StationWorked();

@@ -10,23 +10,34 @@ public partial class Hud : Control
 
 	public TextureRect HealthBar;
 
-	public int Likes;
-	public int Dislikes;
-	public int ScoreToWin = 5;
-	public int Score;
-
-
 	public Label InventoryCountLabel;
 	public Label BurgerCountLabel;
 	public Label DishesCountLabel;
 	public Label FriesCountLabel;
 	public Label OrderCountLabel;
 
-	public int InventoryCount = 10;
-	public int BurgerCount = 0;
-	public int DishesCount = 0;
-	public int FriesCount = 0;
-	public int OrderCount = 0;
+	private WorkstationManager StationManager => Global.Instance.Main.WorkstationManager;
+
+	public int Dislikes
+		{
+			get => StationManager.Dislikes;
+			set => StationManager.Dislikes = value;
+		}
+
+	public int Likes
+		{
+			get => StationManager.Likes;
+			set => StationManager.Likes = value;
+		}
+
+	public int ScoreToWin => StationManager.ScoreToWin;
+	public int Score => StationManager.Score;
+	public int Dishes => StationManager.Dishes;
+	public int Inventory => StationManager.Inventory;
+	public int Burgers => StationManager.Burgers;
+	public int Fries => StationManager.Fries;
+	//uh this is probably not going to come from stationmanager
+	public int Orders => StationManager.Orders;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -43,9 +54,7 @@ public partial class Hud : Control
 		OrderCountLabel = this.GetNode<Label>("%OrderCount");
 
 		HealthBar = this.GetNode<TextureRect>("%HealthBar");
-		Likes = 0;
-		Dislikes = 0;
-		InventoryCount = 10;
+
 	}
 
 	public void updateHUDHealth()
@@ -65,11 +74,11 @@ public partial class Hud : Control
 
 	public void updateHUDStats()
 	{
-		InventoryCountLabel.Text = InventoryCount.ToString();
-		BurgerCountLabel.Text = BurgerCount.ToString();
-		DishesCountLabel.Text = DishesCount.ToString();
-		FriesCountLabel.Text = FriesCount.ToString();
-		OrderCountLabel.Text = OrderCount.ToString();
+		InventoryCountLabel.Text = Inventory.ToString();
+		BurgerCountLabel.Text = Burgers.ToString();
+		DishesCountLabel.Text = Dishes.ToString();
+		FriesCountLabel.Text = Fries.ToString();
+		OrderCountLabel.Text = Orders.ToString();
 	}
 
 	public void updateHUDStationStats()
@@ -83,6 +92,8 @@ public partial class Hud : Control
 	//generic update all elements of HUD b/c im a lazy ass
 	public void updateHUD()
 	{
+		 if (Global.Instance?.Main?.WorkstationManager == null)
+			return;
 		updateHUDHealth();
 		updateHUDStats();
 		updateHUDStationStats();

@@ -11,6 +11,18 @@ public partial class WorkstationManager : CharacterManager
 	public List<Workstation> Stations { get; private set; }
 	private PackedScene playableScene = GD.Load<PackedScene>("res://scripts/npc/playable.tscn");
 
+	public int Likes { get; set; } = 10;
+	public int Dislikes { get; set; } = 0;
+	public int ScoreToWin { get; set; } = 5;
+	public int Score { get; set; } = 0;
+	public int MaxDishes { get; set; } = 10;
+	public int Dishes { get; set; } = 10;
+	public int Inventory { get; set; } = 20;
+	public int Burgers { get; set; } = 0;
+	public int Fries { get; set; } = 0;
+	public int Orders { get; set; } = 0;
+	
+
 	private Dictionary<Workstation.Type, List<Workstation>>WorkstationsByType = new();
 	public override void _Ready()
 	{
@@ -40,27 +52,25 @@ public partial class WorkstationManager : CharacterManager
 		switch(Station.WorkstationType)
 				{
 					case Workstation.Type.Burger:
-
-						if (UserInterface.Instance.Hud.InventoryCount > 0)
-						{
-							UserInterface.Instance.Hud.BurgerCount ++;
-							UserInterface.Instance.Hud.InventoryCount--;
-						}
-						else
-						{
-							GD.Print("No room for Burger");
-						}
+						Burgers++;
+						Dishes--;
+						Inventory--;
 						break;
 
 					case Workstation.Type.Fries:
-						UserInterface.Instance.Hud.FriesCount ++;
-						UserInterface.Instance.Hud.InventoryCount--;
+						Fries++;
+						Inventory--;
 						break;
 
+					case Workstation.Type.Dishes:
+						Dishes++;
+						break;
 					default:
 						return;
 				}
 	}
+
+
 
 	public void SpawnEmployee()
 	{
@@ -74,4 +84,10 @@ public partial class WorkstationManager : CharacterManager
 		AddChild(character);
 		Characters.Add(character);
 	}
+
+	public void ManageShifts()
+	{
+		
+	}
+
 }
