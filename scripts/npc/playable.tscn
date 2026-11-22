@@ -125,7 +125,7 @@ animations = [{
 resource_local_to_scene = true
 size = Vector2(11, 3)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_5uyc6"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_juwsl"]
 resource_local_to_scene = true
 radius = 25.0
 
@@ -157,7 +157,7 @@ unique_name_in_owner = true
 position = Vector2(0, -16)
 
 [node name="Circle" parent="PossessionArea" index="0" unique_id=372965249]
-shape = SubResource("CircleShape2D_5uyc6")
+shape = SubResource("CircleShape2D_juwsl")
 
 [node name="WorkArea" type="Area2D" parent="." unique_id=2074416574]
 unique_name_in_owner = true

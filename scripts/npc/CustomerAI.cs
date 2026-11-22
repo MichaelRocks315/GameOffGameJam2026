@@ -13,8 +13,8 @@ public abstract class CustomerState(Playable character) : State<CustomerState>
 public partial class CustomerAI : Node2D
 {
 	[Export]
-	public double OrderDuration { get; private set; } = 3.0;
-	public double EatDuration { get; private set; } = 5.0;
+	public double OrderDuration { get; private set; } = 10;
+	public double EatDuration { get; private set; } = 10;
 	[Export]
 	public bool Direction { get; private set; } = false;
 

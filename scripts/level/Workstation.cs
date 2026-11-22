@@ -14,7 +14,7 @@ public partial class Workstation : StaticBody2D
 		Dishes,
 		Janitor,
 		FoodPrep,
-
+		Condiments
 
 	}
 
@@ -115,7 +115,11 @@ public partial class Workstation : StaticBody2D
 			case Type.Janitor:
 				IdleProgressBar.Visible = false;
 				WorkDoneProgressBar.Visible = false;
-
+				break;
+			case Type.Condiments:
+				WorkValue = 10.00f;
+				IdleProgressBar.Visible = false;
+				WorkDoneProgressBar.Visible = false;
 				break;
 		}
 
@@ -153,7 +157,7 @@ public partial class Workstation : StaticBody2D
 
 	protected virtual void OnTimerTimeout()
 	{
-		if (WorkstationType == Type.Janitor) return;
+		if (WorkstationType == Type.Janitor || WorkstationType == Type.Condiments) return;
 
 		bool worked = currentWorkers.Any(w => !w.IsPossessed);
 
@@ -244,6 +248,9 @@ public partial class Workstation : StaticBody2D
 				break;
 			case Type.Janitor:
 				character.JobStateMachine = EmployeeAI.Janitor(character);
+				break;
+			case Type.Condiments:
+				character.JobStateMachine = EmployeeAI.InitTest(character);
 				break;
 		}
 	}

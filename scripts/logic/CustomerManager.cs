@@ -68,6 +68,7 @@ public partial class CustomerManager : CharacterManager
 	{
 		PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
 		Trash trash = trashScene.Instantiate<Trash>();
+		trash.ZIndex = -1;
 		trash.GlobalPosition = playableLayer.PositionAt(coordinate);
 		trash.FlipH = GD.Randf() >= 0.5f;
 
