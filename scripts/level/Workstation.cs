@@ -250,7 +250,7 @@ public partial class Workstation : StaticBody2D
 				character.JobStateMachine = EmployeeAI.Janitor(character);
 				break;
 			case Type.Condiments:
-				character.JobStateMachine = EmployeeAI.InitTest(character);
+				character.JobStateMachine = EmployeeAI.Condiments(character);
 				break;
 		}
 	}

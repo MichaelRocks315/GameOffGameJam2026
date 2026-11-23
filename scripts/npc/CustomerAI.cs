@@ -78,7 +78,7 @@ public partial class CustomerAI : Node2D
 
 	public class OrderAtStation(Playable character, double duration) : CustomerState(character)
 	{
-		private double timer;
+		public double timer;
 		public override void Enter()
 		{
 			// logic
@@ -114,7 +114,7 @@ public partial class CustomerAI : Node2D
 
 	public class EatingFood(Playable character, double duration) : CustomerState(character)
 	{
-		private double timer;
+		public double timer;
 
 		public override void Enter()
 		{

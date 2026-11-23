@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using game.scripts.logic;
 using Godot;
 
@@ -66,6 +67,21 @@ public partial class EmployeeAI : Node2D
 		goToWorkstation.Next = waitForTrash;
 		waitForTrash.Next = cleanTrash;
 		cleanTrash.Next = goToWorkstation;
+
+		return new StateMachine<EmployeeState>(goToWorkstation);
+	}
+
+	public StateMachine<EmployeeState> Condiments(Playable character)
+	{
+		var goToWorkstation = new GoToWorkstation(character);
+		var workAtStation = new WorkAtStation(character, 1);
+		var waitForCustomer = new WaitForCustomer(character);
+		var serveCondiments = new ServeCondiments(character);
+
+		goToWorkstation.Next = workAtStation;
+		workAtStation.Next = waitForCustomer;
+		waitForCustomer.Next = serveCondiments;
+		serveCondiments.Next = goToWorkstation;
 
 		return new StateMachine<EmployeeState>(goToWorkstation);
 	}
@@ -255,5 +271,75 @@ public partial class EmployeeAI : Node2D
 		}
 
 		public override bool IsComplete => count >= max || (trash is null && Global.Instance.Main.CustomerManager.Trash.Count == 0);
+	}
+
+	public class ServeCondiments(Playable character) : EmployeeState(character)
+	{
+		int currentIndex;
+		CustomerStation station;
+		public override void Enter()
+		{
+			currentIndex = 0;
+			station = null;
+			Character.NavigationPath.Clear();
+		}
+
+		public override void Update(double delta)
+		{
+			CustomerManager customerManager = Global.Instance.Main.CustomerManager;
+			PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
+
+			if (station is null)
+			{
+				station = customerManager.Stations[currentIndex];
+				if (station.currentCustomers.Any(c => c.CustomerStateMachine.Current is CustomerAI.EatingFood or CustomerAI.OrderAtStation))
+				{
+					Character.NavigationPath = playableLayer.FindPath(Character.CurrentGridPosition, station.GridCoordinate);
+				}
+				else
+				{
+					station = null;
+					currentIndex++;
+				}
+			}
+
+			Character.FollowPath(delta);
+
+			if (station is not null && Character.NavigationPath.Count == 0)
+			{
+				foreach (Playable character in customerManager.Stations[currentIndex].currentCustomers)
+				{
+					if (character.CustomerStateMachine.Current is CustomerAI.OrderAtStation s1)
+					{
+						GD.Print($"before:{s1.timer}");
+						s1.timer += 5f;
+						GD.Print($"after:{s1.timer}");
+					}
+					if (character.CustomerStateMachine.Current is CustomerAI.EatingFood s2)
+					{
+						GD.Print($"before:{s2.timer}");
+						s2.timer += 3f;
+						GD.Print($"after:{s2.timer}");
+					}
+				}
+
+				station = null;
+				currentIndex++;
+			}
+		}
+
+		public override void Exit()
+		{
+			// if player possesses during pickup
+			station = null;
+			Character.NavigationPath.Clear();
+		}
+
+		public override bool IsComplete => currentIndex >= Global.Instance.Main.CustomerManager.Stations.Count - 1;
+	}
+
+	public class WaitForCustomer(Playable character) : EmployeeState(character)
+	{
+		public override bool IsComplete => Global.Instance.Main.CustomerManager.Stations.Any(s => s.currentCustomers.Any(c => c.CustomerStateMachine.Current is CustomerAI.OrderAtStation or CustomerAI.EatingFood));
 	}
 }
