@@ -40,6 +40,11 @@ public partial class Playable : CharacterBody2D
 
 	public float WorkRate { get; private set; } = 5.00f;
 
+	public Timer HoursWorked;
+
+	private const int MaxHours = 2400;
+	private const int MinHours = 120;
+
 	// internal data
 	public Vector2I PreviousGridPosition { get; private set; } = Vector2I.Zero;
 	public Vector2I CurrentGridPosition { get; private set; } = Vector2I.Zero;
@@ -100,6 +105,13 @@ public partial class Playable : CharacterBody2D
 				Possessable = true;
 				MaxHealth = 20;
 				AddToGroup(Global.NodeGroup.FreeEmployee.ToString());
+
+				HoursWorked = new Timer();
+				HoursWorked.WaitTime = GD.RandRange(10, 20);
+				HoursWorked.OneShot = true;
+				HoursWorked.Autostart = true;
+				AddChild(HoursWorked);
+				HoursWorked.Timeout += ShiftEnd;
 				break;
 			case Type.Enemy:
 				Workable = false;
@@ -148,6 +160,15 @@ public partial class Playable : CharacterBody2D
 		IndicatorManager.MakeVisible(GetIndicator());
 		UpdateAnimation(GetAnimation());
 		if (!(CharacterType is Type.Customer && IsSeated)) UpdateFacing();
+	}
+
+	public void ShiftEnd()
+	{
+
+		QuitCustomerAI();
+		Workstation.RemoveFromStation(this);
+		Global.Instance.Main.WorkstationManager.DespawnEmployee(this);
+		//clear from employee list
 	}
 
 	private Sprite2D GetIndicator()

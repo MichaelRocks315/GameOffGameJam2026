@@ -14,7 +14,8 @@ public partial class Workstation : StaticBody2D
 		Dishes,
 		Janitor,
 		FoodPrep,
-		Condiments
+		Condiments,
+		Breakroom
 
 	}
 
@@ -121,6 +122,13 @@ public partial class Workstation : StaticBody2D
 				IdleProgressBar.Visible = false;
 				WorkDoneProgressBar.Visible = false;
 				break;
+			case Type.Breakroom:
+				WorkValue = 10000.00f;
+				IdleProgressBar.Visible = false;
+				WorkDoneProgressBar.Visible = false;
+				GetNode<CollisionShape2D>("CollisionShape2D").Disabled = true;
+				Fire.Emitting = false;
+				break;
 		}
 
 		// figure out how to get this stuff better
@@ -185,7 +193,10 @@ public partial class Workstation : StaticBody2D
 			StationIdle();
 		}
 
-		Fire.AmountRatio = (float)((IdleProgressBar.MaxValue / 2 - IdleProgressBar.Value) / (IdleProgressBar.MaxValue / 2));
+		if (WorkstationType != Type.Breakroom)
+		{
+			Fire.AmountRatio = (float)((IdleProgressBar.MaxValue / 2 - IdleProgressBar.Value) / (IdleProgressBar.MaxValue / 2));
+		}
 	}
 
 	protected virtual void StationWorked()

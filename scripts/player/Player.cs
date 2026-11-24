@@ -59,6 +59,8 @@ public partial class Player : CharacterBody2D
 		PreviousGridPosition = CurrentGridPosition;
 		CurrentGridPosition = playableLayer.TileAt(GlobalPosition);
 
+		CleanPossessionCandidates();
+
 		// movement
 		Vector2 input_dir = Input.GetVector(
 			Global.UserControls.MoveDown.ToString(),
@@ -242,6 +244,15 @@ public partial class Player : CharacterBody2D
 			if (possesionCandidates.Contains(character)) possesionCandidates.Remove(character);
 		}
 	}
+
+	private void CleanPossessionCandidates()
+{
+    possesionCandidates.RemoveAll(character =>
+        !GodotObject.IsInstanceValid(character) ||
+        character.IsQueuedForDeletion() ||
+        !character.Possessable
+    );
+}
 
 	public void ToggleWorkstationCircles(bool on)
 	{

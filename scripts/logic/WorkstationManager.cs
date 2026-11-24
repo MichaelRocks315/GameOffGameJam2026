@@ -11,6 +11,8 @@ public partial class WorkstationManager : CharacterManager
 	public List<Workstation> Stations { get; private set; }
 	private PackedScene playableScene = GD.Load<PackedScene>("res://scripts/npc/playable.tscn");
 
+	private const int STARTINGEMPLOYEECOUNT = 2;
+
 	public int Likes { get; set; } = 10;
 	public int Dislikes { get; set; } = 0;
 	public int ScoreToWin { get; set; } = 5;
@@ -39,6 +41,11 @@ public partial class WorkstationManager : CharacterManager
 		foreach (Workstation W in Stations)
 		{
 			WorkstationsByType[W.WorkstationType].Add(W);
+		}
+
+		for (int i = 0; i < STARTINGEMPLOYEECOUNT; i++)
+		{
+			SpawnEmployee();	
 		}
 	}
 
@@ -85,9 +92,15 @@ public partial class WorkstationManager : CharacterManager
 		Characters.Add(character);
 	}
 
+	public void DespawnEmployee(Playable character)
+	{
+		Characters.Remove(character);
+		if (character.IsQueuedForDeletion()) return;
+		character.QueueFree();
+	}
+
 	public void ManageShifts()
 	{
 		
 	}
-
 }
