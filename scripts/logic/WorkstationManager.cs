@@ -23,9 +23,9 @@ public partial class WorkstationManager : CharacterManager
 	public int Burgers { get; set; } = 0;
 	public int Fries { get; set; } = 0;
 	public int Orders { get; set; } = 0;
-	
 
-	private Dictionary<Workstation.Type, List<Workstation>>WorkstationsByType = new();
+
+	private Dictionary<Workstation.Type, List<Workstation>> WorkstationsByType = new();
 	public override void _Ready()
 	{
 		// register
@@ -45,36 +45,36 @@ public partial class WorkstationManager : CharacterManager
 
 		for (int i = 0; i < STARTINGEMPLOYEECOUNT; i++)
 		{
-			SpawnEmployee();	
+			SpawnEmployee();
 		}
 	}
 
 	public override void _Process(double delta)
 	{
-		
+
 	}
 
 	public void IncrementWorkstationScore(Workstation Station)
 	{
-		switch(Station.WorkstationType)
-				{
-					case Workstation.Type.Burger:
-						Burgers++;
-						Dishes--;
-						Inventory--;
-						break;
+		switch (Station.WorkstationType)
+		{
+			case Workstation.Type.Burger:
+				Burgers++;
+				Dishes--;
+				Inventory--;
+				break;
 
-					case Workstation.Type.Fries:
-						Fries++;
-						Inventory--;
-						break;
+			case Workstation.Type.Fries:
+				Fries++;
+				Inventory--;
+				break;
 
-					case Workstation.Type.Dishes:
-						Dishes++;
-						break;
-					default:
-						return;
-				}
+			case Workstation.Type.Dishes:
+				Dishes++;
+				break;
+			default:
+				return;
+		}
 	}
 
 
@@ -94,6 +94,7 @@ public partial class WorkstationManager : CharacterManager
 
 	public void DespawnEmployee(Playable character)
 	{
+		character.Workstation?.RemoveFromStation(character);
 		Characters.Remove(character);
 		if (character.IsQueuedForDeletion()) return;
 		character.QueueFree();
@@ -101,6 +102,6 @@ public partial class WorkstationManager : CharacterManager
 
 	public void ManageShifts()
 	{
-		
+
 	}
 }

@@ -164,11 +164,7 @@ public partial class Playable : CharacterBody2D
 
 	public void ShiftEnd()
 	{
-
-		QuitCustomerAI();
-		Workstation.RemoveFromStation(this);
 		Global.Instance.Main.WorkstationManager.DespawnEmployee(this);
-		//clear from employee list
 	}
 
 	private Sprite2D GetIndicator()

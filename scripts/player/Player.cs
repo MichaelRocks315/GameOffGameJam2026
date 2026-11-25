@@ -246,13 +246,10 @@ public partial class Player : CharacterBody2D
 	}
 
 	private void CleanPossessionCandidates()
-{
-    possesionCandidates.RemoveAll(character =>
-        !GodotObject.IsInstanceValid(character) ||
-        character.IsQueuedForDeletion() ||
-        !character.Possessable
-    );
-}
+	{
+		// needed for if employee despawns in range of player possesion
+		possesionCandidates.RemoveAll(character => !IsInstanceValid(character) || character.IsQueuedForDeletion());
+	}
 
 	public void ToggleWorkstationCircles(bool on)
 	{
