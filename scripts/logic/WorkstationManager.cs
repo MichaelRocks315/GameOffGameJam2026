@@ -13,6 +13,8 @@ public partial class WorkstationManager : CharacterManager
 
 
 	private const int STARTINGEMPLOYEECOUNT = 2;
+	private const int MAXEMPLOYEECOUNT = 7;
+	private const int MINEMPLOYEECOUNT = 2;
 	private Timer ShiftTimer;
 
 	public int Likes { get; set; } = 10;
@@ -35,8 +37,11 @@ public partial class WorkstationManager : CharacterManager
 		Stations = Global.FindAllOfType<Workstation>(this);
 
 		ShiftTimer = new Timer();
-		ShiftTimer.WaitTime = 720;
+		ShiftTimer.WaitTime = 30;
 		ShiftTimer.Autostart = true;
+		ShiftTimer.Timeout += ManageShifts;
+		AddChild(ShiftTimer);
+		ShiftTimer.Start();
 
 		foreach (Workstation.Type type in Enum.GetValues<Workstation.Type>())
 		{
@@ -114,6 +119,21 @@ public partial class WorkstationManager : CharacterManager
 
 	public void ManageShifts()
 	{
-		
+		int EmployeeCount = GetTree().GetNodesInGroup(Global.NodeGroup.WorkingEmployee.ToString()).Count +
+		GetTree().GetNodesInGroup(Global.NodeGroup.FreeEmployee.ToString()).Count;
+
+		if (EmployeeCount >= MAXEMPLOYEECOUNT){return;}
+		else if (EmployeeCount <= MINEMPLOYEECOUNT)
+		{
+			SpawnEmployee();
+			return;
+		}
+
+		float SpawnChance = 1f - ((float)EmployeeCount/MAXEMPLOYEECOUNT);
+		if (GD.Randf() <= SpawnChance)
+		{
+			SpawnEmployee();
+		}
+
 	}
 }

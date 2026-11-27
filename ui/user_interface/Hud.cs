@@ -12,7 +12,7 @@ public partial class Hud : Control
 
 	public Label InventoryCountLabel;
 	public Label BurgerCountLabel;
-	public Label DishesCountLabel;
+	public RichTextLabel DishesCountLabel;
 	public Label FriesCountLabel;
 	public Label OrderCountLabel;
 
@@ -49,7 +49,7 @@ public partial class Hud : Control
 
 		InventoryCountLabel = this.GetNode<Label>("%InventoryCount");
 		BurgerCountLabel = this.GetNode<Label>("%BurgerCount");
-		DishesCountLabel = this.GetNode<Label>("%DishesCount");
+		DishesCountLabel = this.GetNode<RichTextLabel>("%DishesCount");
 		FriesCountLabel = this.GetNode<Label>("%FriesCount");
 		OrderCountLabel = this.GetNode<Label>("%OrderCount");
 
@@ -76,7 +76,13 @@ public partial class Hud : Control
 	{
 		InventoryCountLabel.Text = Inventory.ToString();
 		BurgerCountLabel.Text = Burgers.ToString();
-		DishesCountLabel.Text = Dishes.ToString();
+		if (Dishes >= StationManager.MaxDishes)
+		{
+			DishesCountLabel.Text = "[color=green]" + Dishes.ToString() + "[/color]";
+		}
+		else {
+			DishesCountLabel.Text = Dishes.ToString();
+		}
 		FriesCountLabel.Text = Fries.ToString();
 		OrderCountLabel.Text = Orders.ToString();
 	}

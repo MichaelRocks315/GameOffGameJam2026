@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://baqhhvagvt3ng"]
 
-[ext_resource type="Texture2D" uid="uid://dhteeg284qer1" path="res://resources/chef.tres" id="1_75v3a"]
 [ext_resource type="Script" uid="uid://c00x3h683af45" path="res://scripts/npc/EmployeeTimecard.cs" id="1_nofd4"]
+[ext_resource type="Texture2D" uid="uid://cr04fakdih5o" path="res://assets/sprites/Icons.png" id="2_nofd4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ps316"]
+atlas = ExtResource("2_nofd4")
+region = Rect2(0, 6, 5, 8)
 
 [node name="EmployeeTimecard" type="HBoxContainer" unique_id=459931149]
 custom_minimum_size = Vector2(0, 36)
@@ -17,7 +21,7 @@ custom_maximum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("1_75v3a")
+texture = SubResource("AtlasTexture_ps316")
 expand_mode = 2
 
 [node name="TimerLabel" type="Label" parent="." unique_id=84670962]

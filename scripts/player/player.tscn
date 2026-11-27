@@ -60,6 +60,7 @@ script = ExtResource("1_enrq2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1445357767]
 unique_name_in_owner = true
+clip_children = 2
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_qq81q")
 animation = &"idle"

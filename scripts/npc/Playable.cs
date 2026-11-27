@@ -110,7 +110,7 @@ public partial class Playable : CharacterBody2D
 				AddToGroup(Global.NodeGroup.FreeEmployee.ToString());
 
 				HoursWorked = new Timer();
-				HoursWorked.WaitTime = GD.RandRange(10, 20);
+				HoursWorked.WaitTime = GD.RandRange(30, 80);
 				HoursWorked.OneShot = true;
 				HoursWorked.Autostart = true;
 				AddChild(HoursWorked);

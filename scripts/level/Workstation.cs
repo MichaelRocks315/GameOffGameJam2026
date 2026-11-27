@@ -15,7 +15,8 @@ public partial class Workstation : StaticBody2D
 		Janitor,
 		FoodPrep,
 		Condiments,
-		Breakroom
+		Breakroom,
+		Register
 
 	}
 
@@ -99,21 +100,21 @@ public partial class Workstation : StaticBody2D
 		switch (WorkstationType)
 		{
 			case Type.Burger:
-				WorkValue = 10.00f;
+				WorkValue = 50.00f;
 				WorkDoneProgressBar.MaxValue = WorkValue;
 				needsDishes = true;
 				needsInventory = true;
 				JobIcon = GD.Load<AtlasTexture>("res://resources/eating.tres");
 				break;
 			case Type.Fries:
-				WorkValue = 10.00f;
+				WorkValue = 40.00f;
 				WorkDoneProgressBar.MaxValue = WorkValue;
 				needsDishes = false;
 				needsInventory = true;
 				JobIcon = GD.Load<AtlasTexture>("res://resources/fries.tres");
 				break;
 			case Type.Dishes:
-				WorkValue = 10.00f;
+				WorkValue = 20.00f;
 				WorkDoneProgressBar.MaxValue = WorkValue;
 				JobIcon = GD.Load<AtlasTexture>("res://resources/sink.tres");
 				break;
@@ -138,6 +139,21 @@ public partial class Workstation : StaticBody2D
 				break;
 			case Type.Server:
 				JobIcon = GD.Load<AtlasTexture>("res://resources/plate.tres");
+				WorkDoneProgressBar.Visible = false;
+				IdleProgressBar.Visible = false;
+				Fire.Emitting = false;
+				break;
+			case Type.FoodPrep:
+				WorkValue = 25.00f;
+				JobIcon = GD.Load<AtlasTexture>("res://resources/knife.tres");
+				WorkDoneProgressBar.MaxValue = WorkValue;
+				IdleProgressBar.Visible = false;
+				break;
+			case Type.Register:
+				JobIcon = GD.Load<AtlasTexture>("res://resources/register.tres");
+				IdleProgressBar.Visible = false;
+				Fire.Emitting = false;
+				WorkDoneProgressBar.Visible = false;
 				break;
 		}
 

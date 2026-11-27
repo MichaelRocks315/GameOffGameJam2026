@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://c6cbip2mnbc3o"]
+
+[ext_resource type="Texture2D" uid="uid://bqd62sopcyytl" path="res://assets/sprites/Restaurant TileMap.png" id="1_g3n7j"]
+[ext_resource type="Script" uid="uid://byfypi47tj51f" path="res://scripts/level/BarDoor.cs" id="2_2asgt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2asgt"]
+atlas = ExtResource("1_g3n7j")
+region = Rect2(32, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5avjv"]
+atlas = ExtResource("1_g3n7j")
+region = Rect2(32, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vyrc8"]
+atlas = ExtResource("1_g3n7j")
+region = Rect2(32, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ib31f"]
+atlas = ExtResource("1_g3n7j")
+region = Rect2(32, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwylt"]
+atlas = ExtResource("1_g3n7j")
+region = Rect2(32, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvpet"]
+atlas = ExtResource("1_g3n7j")
+region = Rect2(32, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3iok2"]
+atlas = ExtResource("1_g3n7j")
+region = Rect2(32, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fixru"]
+atlas = ExtResource("1_g3n7j")
+region = Rect2(32, 96, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qq81q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2asgt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5avjv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vyrc8")
+}],
+"loop": 0,
+"name": &"close",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ib31f")
+}],
+"loop": 0,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pwylt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvpet")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3iok2")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fixru")
+}],
+"loop": 0,
+"name": &"opened",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qq81q"]
+size = Vector2(16, 32)
+
+[node name="BarDoor" type="AnimatedSprite2D" unique_id=1588469368]
+sprite_frames = SubResource("SpriteFrames_qq81q")
+animation = &"closed"
+autoplay = "closed"
+script = ExtResource("2_2asgt")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=51544986]
+unique_name_in_owner = true
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1701475981]
+shape = SubResource("RectangleShape2D_qq81q")

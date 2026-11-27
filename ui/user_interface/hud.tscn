@@ -3,8 +3,6 @@
 [ext_resource type="Script" uid="uid://dpnty5qxy8qla" path="res://ui/user_interface/Hud.cs" id="1_pbkg1"]
 [ext_resource type="Theme" uid="uid://dycqh5g1nx7eu" path="res://themes/GameOff.tres" id="1_qcx6r"]
 [ext_resource type="PackedScene" uid="uid://c1eq762vkxtoo" path="res://autoload/health_bar.tscn" id="2_pbkg1"]
-[ext_resource type="Texture2D" uid="uid://dhteeg284qer1" path="res://resources/chef.tres" id="3_shlom"]
-[ext_resource type="Texture2D" uid="uid://dikhnighayrpo" path="res://resources/question.tres" id="4_f6qnu"]
 [ext_resource type="Texture2D" uid="uid://bdu7ntwyxyggd" path="res://resources/burgers.tres" id="5_tu06g"]
 [ext_resource type="Texture2D" uid="uid://dfjqrtjym0nh" path="res://resources/person.tres" id="6_fu7e2"]
 [ext_resource type="Texture2D" uid="uid://bqd62sopcyytl" path="res://assets/sprites/Restaurant TileMap.png" id="8_tu06g"]
@@ -12,6 +10,18 @@
 [ext_resource type="Texture2D" uid="uid://rfhyehh1dxdn" path="res://resources/eating.tres" id="10_p8g1p"]
 [ext_resource type="Texture2D" uid="uid://cr04fakdih5o" path="res://assets/sprites/Icons.png" id="10_tk7a7"]
 [ext_resource type="Texture2D" uid="uid://bqk4cfvucbd5p" path="res://resources/fries.tres" id="11_j1d6j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ps316"]
+atlas = ExtResource("10_tk7a7")
+region = Rect2(0, 6, 5, 8)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xfhgn"]
+load_path = "res://.godot/imported/Icons.png-8cc9ac6a9b46ba45bbbece837d849020.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qaoes"]
+resource_local_to_scene = true
+atlas = SubResource("CompressedTexture2D_xfhgn")
+region = Rect2(6, 17, 7, 5)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qq81q"]
 atlas = ExtResource("8_tu06g")
@@ -59,7 +69,7 @@ layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/GeneralStats/HBoxContainer/WorkingEmployees" unique_id=327396236]
 layout_mode = 2
-texture = ExtResource("3_shlom")
+texture = SubResource("AtlasTexture_ps316")
 expand_mode = 2
 
 [node name="WorkingCustomerCount" type="Label" parent="VBoxContainer/GeneralStats/HBoxContainer/WorkingEmployees" unique_id=1485774350]
@@ -73,7 +83,7 @@ layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/GeneralStats/HBoxContainer/FreeEmployees" unique_id=272343517]
 layout_mode = 2
-texture = ExtResource("4_f6qnu")
+texture = SubResource("AtlasTexture_qaoes")
 expand_mode = 2
 
 [node name="FreeEmployeeCount" type="Label" parent="VBoxContainer/GeneralStats/HBoxContainer/FreeEmployees" unique_id=334561397]
@@ -147,11 +157,13 @@ layout_mode = 2
 texture = SubResource("AtlasTexture_p8g1p")
 expand_mode = 2
 
-[node name="DishesCount" type="Label" parent="VBoxContainer/WorkstationStats/HBoxContainer/Dishes" unique_id=192333833]
+[node name="DishesCount" type="RichTextLabel" parent="VBoxContainer/WorkstationStats/HBoxContainer/Dishes" unique_id=1059451950]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(32, 0)
 layout_mode = 2
+bbcode_enabled = true
 text = "Dishes"
+scroll_active = false
 
 [node name="Burgers" type="HBoxContainer" parent="VBoxContainer/WorkstationStats/HBoxContainer" unique_id=555181661]
 layout_mode = 2
