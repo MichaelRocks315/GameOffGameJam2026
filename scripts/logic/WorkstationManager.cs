@@ -11,7 +11,9 @@ public partial class WorkstationManager : CharacterManager
 	public List<Workstation> Stations { get; private set; }
 	private PackedScene playableScene = GD.Load<PackedScene>("res://scripts/npc/playable.tscn");
 
+
 	private const int STARTINGEMPLOYEECOUNT = 2;
+	private Timer ShiftTimer;
 
 	public int Likes { get; set; } = 10;
 	public int Dislikes { get; set; } = 0;
@@ -32,6 +34,9 @@ public partial class WorkstationManager : CharacterManager
 		Spawns = Global.FindAllOfType<Spawn>(this);
 		Stations = Global.FindAllOfType<Workstation>(this);
 
+		ShiftTimer = new Timer();
+		ShiftTimer.WaitTime = 720;
+		ShiftTimer.Autostart = true;
 
 		foreach (Workstation.Type type in Enum.GetValues<Workstation.Type>())
 		{
@@ -84,11 +89,12 @@ public partial class WorkstationManager : CharacterManager
 		Playable character = playableScene.Instantiate<Playable>();
 		character.CharacterType = Playable.Type.Employee;
 		character.GlobalPosition = Spawns[GD.RandRange(0, Spawns.Count - 1)].GlobalPosition;
+		AddChild(character);
 
 		Workstation station = Stations.Where(s => s.currentWorkers.Count < s.MaxWorkers).OrderBy(s => s.currentWorkers.Count).FirstOrDefault();
 		station?.AddToStation(character);
+		
 		// register
-		AddChild(character);
 		Characters.Add(character);
 	}
 
@@ -96,12 +102,18 @@ public partial class WorkstationManager : CharacterManager
 	{
 		character.Workstation?.RemoveFromStation(character);
 		Characters.Remove(character);
+
+		if (character.IsPossessed)
+		{
+			Global.Instance.Player.UnPossess();
+		}
+
 		if (character.IsQueuedForDeletion()) return;
 		character.QueueFree();
 	}
 
 	public void ManageShifts()
 	{
-
+		
 	}
 }

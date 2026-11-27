@@ -1,0 +1,6 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://b7wfsckf275k0"]
+
+[ext_resource type="Texture2D" uid="uid://b64yr8kn7g4ij" path="res://assets/sprites/mustarg.png" id="1_rpnwu"]
+
+[resource]
+atlas = ExtResource("1_rpnwu")

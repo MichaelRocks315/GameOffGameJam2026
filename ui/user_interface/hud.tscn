@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" uid="uid://rfhyehh1dxdn" path="res://resources/eating.tres" id="10_p8g1p"]
 [ext_resource type="Texture2D" uid="uid://cr04fakdih5o" path="res://assets/sprites/Icons.png" id="10_tk7a7"]
 [ext_resource type="Texture2D" uid="uid://bqk4cfvucbd5p" path="res://resources/fries.tres" id="11_j1d6j"]
-[ext_resource type="PackedScene" uid="uid://baqhhvagvt3ng" path="res://scenes/employee_timecard.tscn" id="13_p8g1p"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qq81q"]
 atlas = ExtResource("8_tu06g")
@@ -196,19 +195,18 @@ custom_minimum_size = Vector2(32, 0)
 layout_mode = 2
 text = "Orders"
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=121746994]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1173940492]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 40.0
+offset_left = -160.0
+offset_bottom = 84.0
 grow_horizontal = 0
 
-[node name="EmployeeShifts" type="PanelContainer" parent="VBoxContainer2" unique_id=1746775104]
-custom_minimum_size = Vector2(300, 100)
+[node name="EmployeeShifts" type="VBoxContainer" parent="PanelContainer" unique_id=121746994]
+unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
-
-[node name="EmployeeTimecard" parent="VBoxContainer2/EmployeeShifts" unique_id=459931149 instance=ExtResource("13_p8g1p")]
-layout_mode = 2
+theme = ExtResource("1_qcx6r")

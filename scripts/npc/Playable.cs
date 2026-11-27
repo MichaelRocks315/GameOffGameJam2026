@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using game.ui.user_interface;
 using game.scripts.logic;
 using Godot;
 
@@ -75,6 +76,8 @@ public partial class Playable : CharacterBody2D
 	public IndicatorManager IndicatorManager { get; private set; }
 	public Area2D Hitbox { get; private set; }
 
+	private PackedScene EmployeeTimecard = GD.Load<PackedScene>("res://scenes/employee_timecard.tscn");
+	public EmployeeTimecard Timecard { get; private set; }
 	// visuals
 	private ShaderMaterial damageMat;
 	private Tween damageTween;
@@ -112,6 +115,11 @@ public partial class Playable : CharacterBody2D
 				HoursWorked.Autostart = true;
 				AddChild(HoursWorked);
 				HoursWorked.Timeout += ShiftEnd;
+
+				Timecard = EmployeeTimecard.Instantiate<EmployeeTimecard>();
+				Timecard.Init(this);
+				UserInterface.Instance.Hud.GetNode<Control>("%EmployeeShifts").AddChild(Timecard);
+
 				break;
 			case Type.Enemy:
 				Workable = false;
@@ -164,6 +172,7 @@ public partial class Playable : CharacterBody2D
 
 	public void ShiftEnd()
 	{
+		Timecard.ClockOut();
 		Global.Instance.Main.WorkstationManager.DespawnEmployee(this);
 	}
 
@@ -319,6 +328,13 @@ public partial class Playable : CharacterBody2D
 			workstation.RemoveFromCandidates(this);
 		}
 	}
+
+	public void UpdateJob(Resource icon)
+	{
+		GetNode<Sprite2D>("%JobIcon").Show();
+		GetNode<Sprite2D>("%JobIcon").Texture = icon as Texture2D;
+		Timecard.UpdateJobIcon(icon);
+	} 
 
 	public void PathfindWorkstation()
 	{

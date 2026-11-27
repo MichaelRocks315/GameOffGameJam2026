@@ -1,8 +1,10 @@
-[gd_resource type="AtlasTexture" format=3 uid="uid://dikhnighayrpo"]
+[gd_resource type="AtlasTexture" format=3 uid="uid://77u3eoyqkp76"]
 
 [ext_resource type="Texture2D" uid="uid://cr04fakdih5o" path="res://assets/sprites/Icons.png" id="1_dqqkk"]
 
-[resource]
-resource_local_to_scene = true
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfhgn"]
 atlas = ExtResource("1_dqqkk")
 region = Rect2(0, 6, 5, 8)
+
+[resource]
+atlas = SubResource("AtlasTexture_xfhgn")

@@ -52,6 +52,7 @@ public partial class Workstation : StaticBody2D
 	protected Timer Timer;
 	protected GpuParticles2D Fire;
 
+	public Resource JobIcon;
 	public Sprite2D Circle;
 	protected AtlasTexture RedCircle;
 	protected AtlasTexture GreenCircle;
@@ -102,25 +103,30 @@ public partial class Workstation : StaticBody2D
 				WorkDoneProgressBar.MaxValue = WorkValue;
 				needsDishes = true;
 				needsInventory = true;
+				JobIcon = GD.Load<AtlasTexture>("res://resources/eating.tres");
 				break;
 			case Type.Fries:
 				WorkValue = 10.00f;
 				WorkDoneProgressBar.MaxValue = WorkValue;
 				needsDishes = false;
 				needsInventory = true;
+				JobIcon = GD.Load<AtlasTexture>("res://resources/fries.tres");
 				break;
 			case Type.Dishes:
 				WorkValue = 10.00f;
 				WorkDoneProgressBar.MaxValue = WorkValue;
+				JobIcon = GD.Load<AtlasTexture>("res://resources/sink.tres");
 				break;
 			case Type.Janitor:
 				IdleProgressBar.Visible = false;
 				WorkDoneProgressBar.Visible = false;
+				JobIcon = GD.Load<AtlasTexture>("res://resources/broom.tres");
 				break;
 			case Type.Condiments:
 				WorkValue = 10.00f;
 				IdleProgressBar.Visible = false;
 				WorkDoneProgressBar.Visible = false;
+				JobIcon = GD.Load<AtlasTexture>("res://resources/mustard.tres");
 				break;
 			case Type.Breakroom:
 				WorkValue = 10000.00f;
@@ -128,6 +134,10 @@ public partial class Workstation : StaticBody2D
 				WorkDoneProgressBar.Visible = false;
 				GetNode<CollisionShape2D>("CollisionShape2D").Disabled = true;
 				Fire.Emitting = false;
+				JobIcon = GD.Load<AtlasTexture>("res://resources/question.tres");
+				break;
+			case Type.Server:
+				JobIcon = GD.Load<AtlasTexture>("res://resources/plate.tres");
 				break;
 		}
 
@@ -241,6 +251,7 @@ public partial class Workstation : StaticBody2D
 		character.RemoveFromGroup(Global.NodeGroup.FreeEmployee.ToString());
 		//visuals
 		Circle.Texture = RedCircle;
+		character.UpdateJob(JobIcon);
 
 		// type specific code goes here
 		switch (WorkstationType)
@@ -278,6 +289,7 @@ public partial class Workstation : StaticBody2D
 
 		//visuals
 		Circle.Texture = GreenCircle;
+		character.UpdateJob(GD.Load<AtlasTexture>("res://resources/question.tres"));
 	}
 
 	public void AddToCandidates(Playable character)
