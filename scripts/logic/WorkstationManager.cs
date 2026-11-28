@@ -28,6 +28,8 @@ public partial class WorkstationManager : CharacterManager
 	public int Burgers { get; set; } = 0;
 	public int Fries { get; set; } = 0;
 	public int Orders { get; set; } = 0;
+	public int Potatoes { get; set; } = 0;
+	public int Beef { get; set; } = 0;
 
 
 	private Dictionary<Workstation.Type, List<Workstation>> WorkstationsByType = new();
@@ -39,7 +41,7 @@ public partial class WorkstationManager : CharacterManager
 		Exits = Global.FindAllOfType<Exit>(this);
 
 		ShiftTimer = new Timer();
-		ShiftTimer.WaitTime = 30;
+		ShiftTimer.WaitTime = 22;
 		ShiftTimer.Autostart = true;
 		ShiftTimer.Timeout += ManageShifts;
 		AddChild(ShiftTimer);
@@ -88,6 +90,12 @@ public partial class WorkstationManager : CharacterManager
 					Station.ResourceVisual.Show();
 				}
 				break;
+			
+			case Workstation.Type.FoodPrep:
+				Potatoes++;
+				Beef++;
+				break;
+			
 			default:
 				return;
 		}

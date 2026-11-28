@@ -157,7 +157,7 @@ unique_name_in_owner = true
 material = SubResource("ShaderMaterial_n4g7w")
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_qq81q")
-animation = &"walk_backward"
+animation = &"walk"
 
 [node name="CollisionHitbox" type="CollisionShape2D" parent="." unique_id=2008068879]
 unique_name_in_owner = true

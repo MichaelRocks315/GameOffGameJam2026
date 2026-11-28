@@ -9,7 +9,6 @@ public partial class CustomerManager : CharacterManager
 	public List<Exit> Exits { get; private set; }
 	public List<CustomerStation> Stations { get; private set; }
 	public Queue<Playable> Orders { get; private set; } = [];
-
 	public Queue<Trash> Trash { get; private set; } = [];
 
 	private readonly PackedScene playableScene = GD.Load<PackedScene>("res://scripts/npc/playable.tscn");
@@ -40,6 +39,9 @@ public partial class CustomerManager : CharacterManager
 				if (station.IsFull()) openStations.Remove(station);
 			}
 		}
+		//Update variable for HUD
+		Global.Instance.Main.WorkstationManager.Orders = Orders.Count;
+		// TODO: affects score somehow
 	}
 
 	public void SpawnCustomer()

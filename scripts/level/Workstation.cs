@@ -41,8 +41,14 @@ public partial class Workstation : StaticBody2D
 	public int Dishes => Global.Instance.Main.WorkstationManager.Dishes;
 	public int Inventory => Global.Instance.Main.WorkstationManager.Inventory;
 
+	public int Potatoes => Global.Instance.Main.WorkstationManager.Potatoes;
+	public int Beef => Global.Instance.Main.WorkstationManager.Beef;
+
 	public bool needsDishes = false;
 	public bool needsInventory = false;
+
+	public bool needsPotatoes = false;
+	public bool needsBeef = false;
 
 	public WorkstationArea WorkstationArea { get; private set; }
 	public Vector2I GridCoordinate { get; private set; }
@@ -105,6 +111,7 @@ public partial class Workstation : StaticBody2D
 				WorkDoneProgressBar.MaxValue = WorkValue;
 				needsDishes = true;
 				needsInventory = true;
+				needsBeef = true;
 				JobIcon = GD.Load<AtlasTexture>("res://resources/eating.tres");
 				break;
 			case Type.Fries:
@@ -112,6 +119,7 @@ public partial class Workstation : StaticBody2D
 				WorkDoneProgressBar.MaxValue = WorkValue;
 				needsDishes = false;
 				needsInventory = true;
+				needsPotatoes = true;
 				JobIcon = GD.Load<AtlasTexture>("res://resources/fries.tres");
 				break;
 			case Type.Dishes:
@@ -205,11 +213,27 @@ public partial class Workstation : StaticBody2D
 
 			return;
 		}
+
+		if (needsPotatoes && Potatoes <= 0)
+		{
+			GD.Print("No Potatoes");
+
+			return;
+		}
+
+		if (needsBeef && Beef <= 0)
+		{
+			GD.Print("No Beef");
+
+			return;
+		}
+		
 		if (needsInventory && Inventory <= 0)
 		{
 			GD.Print("No Inventory Space");
 			return;
 		}
+
 		if (WorkstationType == Type.Dishes && Dishes == Global.Instance.Main.WorkstationManager.MaxDishes)
 		{
 			//cannot complete dishes if max dishes is reached
@@ -297,6 +321,19 @@ public partial class Workstation : StaticBody2D
 			case Type.Condiments:
 				character.JobStateMachine = EmployeeAI.Condiments(character);
 				break;
+			case Type.Dishes:
+				character.JobStateMachine = EmployeeAI.InitTest(character);
+				break;
+			case Type.FoodPrep:
+				character.JobStateMachine = EmployeeAI.InitTest(character);
+				break;
+			case Type.Register:
+				character.JobStateMachine = EmployeeAI.InitTest(character);
+				break;
+			case Type.Breakroom:
+				character.JobStateMachine = EmployeeAI.InitTest(character);
+				break;
+			
 		}
 	}
 
