@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://pgeyi3y4t3n6"
-path="res://.godot/imported/Kobold.png-eba524c8f0e23b5b776a954c65c6b17e.ctex"
+uid="uid://237hjij3rhb4"
+path="res://.godot/imported/kobold.png-d02b589cb32579f424a3d9e030e4e902.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/Kobold.png"
-dest_files=["res://.godot/imported/Kobold.png-eba524c8f0e23b5b776a954c65c6b17e.ctex"]
+source_file="res://assets/sprites/kobold.png"
+dest_files=["res://.godot/imported/kobold.png-d02b589cb32579f424a3d9e030e4e902.ctex"]
 
 [params]
 

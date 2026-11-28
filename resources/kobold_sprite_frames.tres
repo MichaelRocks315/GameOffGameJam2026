@@ -1,0 +1,58 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://357j44hd01vn"]
+
+[ext_resource type="Texture2D" uid="uid://237hjij3rhb4" path="res://assets/sprites/kobold.png" id="1_u1yho"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cgrhv"]
+atlas = ExtResource("1_u1yho")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tqnnm"]
+atlas = ExtResource("1_u1yho")
+region = Rect2(32, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t0ia3"]
+atlas = ExtResource("1_u1yho")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_loqaj"]
+atlas = ExtResource("1_u1yho")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ls5ro"]
+atlas = ExtResource("1_u1yho")
+region = Rect2(32, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6nakq"]
+atlas = ExtResource("1_u1yho")
+region = Rect2(48, 0, 16, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cgrhv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tqnnm")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t0ia3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_loqaj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ls5ro")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6nakq")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]

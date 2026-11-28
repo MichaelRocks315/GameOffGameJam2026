@@ -77,6 +77,7 @@ process_material = SubResource("ParticleProcessMaterial_qq81q")
 
 [node name="IdleProgressBar" type="TextureProgressBar" parent="." unique_id=1942851336]
 unique_name_in_owner = true
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -100,9 +101,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -28.0
-offset_top = -20.0
+offset_top = -25.0
 offset_right = 29.0
-offset_bottom = -13.0
+offset_bottom = -18.0
 grow_horizontal = 2
 grow_vertical = 2
 value = 70.0
@@ -132,5 +133,9 @@ script = ExtResource("3_hs6r8")
 unique_name_in_owner = true
 shape = SubResource("CircleShape2D_qq81q")
 debug_color = Color(0.5921237, 0.37612724, 1, 0.41960785)
+
+[node name="ResourceVisual" type="Sprite2D" parent="." unique_id=394600696]
+unique_name_in_owner = true
+position = Vector2(0, -39)
 
 [editable path="EmployeeAI"]

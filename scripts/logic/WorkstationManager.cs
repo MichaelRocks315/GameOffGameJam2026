@@ -83,6 +83,10 @@ public partial class WorkstationManager : CharacterManager
 
 			case Workstation.Type.Dishes:
 				Dishes++;
+				if(Dishes < MaxDishes)
+				{
+					Station.ResourceVisual.Show();
+				}
 				break;
 			default:
 				return;

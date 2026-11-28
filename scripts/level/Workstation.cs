@@ -57,6 +57,7 @@ public partial class Workstation : StaticBody2D
 	public Sprite2D Circle;
 	protected AtlasTexture RedCircle;
 	protected AtlasTexture GreenCircle;
+	public Sprite2D ResourceVisual;
 
 	private class Candidate(Playable character)
 	{
@@ -117,6 +118,9 @@ public partial class Workstation : StaticBody2D
 				WorkValue = 20.00f;
 				WorkDoneProgressBar.MaxValue = WorkValue;
 				JobIcon = GD.Load<AtlasTexture>("res://resources/sink.tres");
+				ResourceVisual = GetNode<Sprite2D>("%ResourceVisual");
+				ResourceVisual.Texture = GD.Load<AtlasTexture>("res://resources/dirty_dishes.tres");
+				ResourceVisual.Show();
 				break;
 			case Type.Janitor:
 				IdleProgressBar.Visible = false;
@@ -198,6 +202,7 @@ public partial class Workstation : StaticBody2D
 		if (needsDishes && Dishes <= 0)
 		{
 			GD.Print("No Dishes");
+
 			return;
 		}
 		if (needsInventory && Inventory <= 0)
@@ -207,6 +212,8 @@ public partial class Workstation : StaticBody2D
 		}
 		if (WorkstationType == Type.Dishes && Dishes == Global.Instance.Main.WorkstationManager.MaxDishes)
 		{
+			//cannot complete dishes if max dishes is reached
+			ResourceVisual.Hide();
 			return;
 		}
 
