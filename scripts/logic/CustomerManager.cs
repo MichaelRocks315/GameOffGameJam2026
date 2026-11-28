@@ -40,8 +40,6 @@ public partial class CustomerManager : CharacterManager
 				if (station.IsFull()) openStations.Remove(station);
 			}
 		}
-
-		// TODO: affects score somehow
 	}
 
 	public void SpawnCustomer()

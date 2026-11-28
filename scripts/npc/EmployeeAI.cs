@@ -178,12 +178,47 @@ public partial class EmployeeAI : Node2D
 		{
 			if (!customerFound && Global.Instance.Main.CustomerManager.Orders.Count > 0)
 			{
-				// peek to see if allowed to serve
-				Playable customer = Global.Instance.Main.CustomerManager.Orders.Peek();
-				// TODO: if allowed to serve order
-				// else, return
-				Global.Instance.Main.CustomerManager.Orders.Dequeue();
+				WorkstationManager workstationManager = Global.Instance.Main.WorkstationManager;
+				CustomerManager customerManager = Global.Instance.Main.CustomerManager;
 				PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
+
+				// peek to see if allowed to serve
+				Playable customer = customerManager.Orders.Peek();
+				if (customer.orderType is Playable.OrderType.Burger)
+				{
+					if (workstationManager.Burgers > 0)
+					{
+						workstationManager.Burgers -= 1;
+					}
+					else
+					{
+						return;
+					}
+				}
+				else if (customer.orderType is Playable.OrderType.Fries)
+				{
+					if (workstationManager.Fries > 0)
+					{
+						workstationManager.Fries -= 1;
+					}
+					else
+					{
+						return;
+					}
+				}
+				else if (customer.orderType is Playable.OrderType.BurgerAndFries)
+				{
+					if (workstationManager.Burgers > 0 && workstationManager.Fries > 0)
+					{
+						workstationManager.Burgers -= 1;
+						workstationManager.Fries -= 1;
+					}
+					else
+					{
+						return;
+					}
+				}
+				customerManager.Orders.Dequeue();
 				Vector2I from = playableLayer.TileAt(Character.GlobalPosition);
 				Vector2I to = customer.CustomerStation.GridCoordinate;
 
