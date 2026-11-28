@@ -72,6 +72,7 @@ public partial class Playable : CharacterBody2D
 
 	// nodes
 	public AnimatedSprite2D Sprite;
+	private SpriteFrames KoboldFrames = GD.Load<SpriteFrames>("res://resources/kobold_sprite_frames.tres");
 	public CollisionShape2D CollisionHitbox { get; private set; }
 	public PossessionArea PossessionArea { get; private set; }
 	public Area2D WorkArea { get; private set; }
@@ -130,6 +131,7 @@ public partial class Playable : CharacterBody2D
 				MaxHealth = 3;
 				break;
 			case Type.Customer:
+				Sprite.SpriteFrames = KoboldFrames;
 				Workable = false;
 				Possessable = false;
 				MaxHealth = 10;
