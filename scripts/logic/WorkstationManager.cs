@@ -115,9 +115,12 @@ public partial class WorkstationManager : CharacterManager
 			Global.Instance.Player.UnPossess();
 		}
 
-		if (character.IsQueuedForDeletion()) return;
-		character.QueueFree();
+		character.Despawn = true;
+		PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
+		Vector2I ExitTile = playableLayer.TileAt(Global.Instance.Main.WorkstationManager.GetRandomExitGP());
+		character.NavigationPath = playableLayer.FindPath(character.CurrentGridPosition, ExitTile);
 	}
+
 
 	public void ManageShifts()
 	{

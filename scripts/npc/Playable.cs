@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using game.ui.user_interface;
 using game.scripts.logic;
+using game.ui.user_interface;
 using Godot;
 
 public partial class Playable : CharacterBody2D
@@ -67,6 +67,8 @@ public partial class Playable : CharacterBody2D
 	public EnemyAI.EnemyStateMachine EnemyStateMachine { get; set; }
 
 	public bool OrderServed { get; set; }
+	public bool Despawn { get; set; } = false;
+	public bool ReadyToDie { get; set; } = false;
 
 	// nodes
 	public AnimatedSprite2D Sprite;
@@ -168,6 +170,18 @@ public partial class Playable : CharacterBody2D
 		IndicatorManager.MakeVisible(GetIndicator());
 		UpdateAnimation(GetAnimation());
 		if (!(CharacterType is Type.Customer && IsSeated)) UpdateFacing();
+
+
+		// walking out of store and despawning
+		if (Despawn)
+		{
+			FollowPath(delta);
+			if (NavigationPath.Count == 0)
+			{
+				if (IsQueuedForDeletion()) return;
+				QueueFree();
+			}
+		}
 	}
 
 	public void ShiftEnd()
@@ -334,7 +348,7 @@ public partial class Playable : CharacterBody2D
 		GetNode<Sprite2D>("%JobIcon").Show();
 		GetNode<Sprite2D>("%JobIcon").Texture = icon as Texture2D;
 		Timecard.UpdateJobIcon(icon);
-	} 
+	}
 
 	public void PathfindWorkstation()
 	{
