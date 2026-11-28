@@ -9,6 +9,7 @@ public partial class WorkstationManager : CharacterManager
 {
 	public List<Spawn> Spawns { get; private set; }
 	public List<Workstation> Stations { get; private set; }
+	public List<Exit> Exits { get; private set; }
 	private PackedScene playableScene = GD.Load<PackedScene>("res://scripts/npc/playable.tscn");
 
 
@@ -35,6 +36,7 @@ public partial class WorkstationManager : CharacterManager
 		// register
 		Spawns = Global.FindAllOfType<Spawn>(this);
 		Stations = Global.FindAllOfType<Workstation>(this);
+		Exits = Global.FindAllOfType<Exit>(this);
 
 		ShiftTimer = new Timer();
 		ShiftTimer.WaitTime = 30;
@@ -98,7 +100,7 @@ public partial class WorkstationManager : CharacterManager
 
 		Workstation station = Stations.Where(s => s.currentWorkers.Count < s.MaxWorkers).OrderBy(s => s.currentWorkers.Count).FirstOrDefault();
 		station?.AddToStation(character);
-		
+
 		// register
 		Characters.Add(character);
 	}
@@ -122,18 +124,21 @@ public partial class WorkstationManager : CharacterManager
 		int EmployeeCount = GetTree().GetNodesInGroup(Global.NodeGroup.WorkingEmployee.ToString()).Count +
 		GetTree().GetNodesInGroup(Global.NodeGroup.FreeEmployee.ToString()).Count;
 
-		if (EmployeeCount >= MAXEMPLOYEECOUNT){return;}
+		if (EmployeeCount >= MAXEMPLOYEECOUNT) { return; }
 		else if (EmployeeCount <= MINEMPLOYEECOUNT)
 		{
 			SpawnEmployee();
 			return;
 		}
 
-		float SpawnChance = 1f - ((float)EmployeeCount/MAXEMPLOYEECOUNT);
+		float SpawnChance = 1f - ((float)EmployeeCount / MAXEMPLOYEECOUNT);
 		if (GD.Randf() <= SpawnChance)
 		{
 			SpawnEmployee();
 		}
 
 	}
+
+	public Vector2 GetRandomExitGP() => Exits[GD.RandRange(0, Exits.Count - 1)].GlobalPosition;
+
 }

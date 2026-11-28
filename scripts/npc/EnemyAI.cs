@@ -208,4 +208,26 @@ public partial class EnemyAI : Node2D
 			}
 		}
 	}
+
+	public class ExitRestaurant(Playable character) : CustomerState(character)
+	{
+		public override void Enter()
+		{
+			PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
+			Vector2I ExitTile = playableLayer.TileAt(Global.Instance.Main.WorkstationManager.GetRandomExitGP());
+			Character.NavigationPath = playableLayer.FindPath(Character.CurrentGridPosition, ExitTile);
+		}
+
+		public override void Update(double delta)
+		{
+			Character.FollowPath(delta);
+		}
+
+		public override void Exit()
+		{
+			// do something
+		}
+
+		public override bool IsComplete => Character.NavigationPath.Count == 0;
+	}
 }
