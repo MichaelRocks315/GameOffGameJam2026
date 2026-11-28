@@ -160,7 +160,7 @@ public partial class Playable : CharacterBody2D
 		}
 
 		// if no movement slow to a stop
-		if (!movedThisFrame && !IsPossessed)
+		if (!movedThisFrame && !IsPossessed && !Despawn)
 		{
 			Velocity = Velocity.MoveToward(Vector2.Zero, Acceleration * (float)delta);
 			MoveAndSlide();

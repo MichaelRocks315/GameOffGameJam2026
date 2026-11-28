@@ -116,6 +116,8 @@ public partial class WorkstationManager : CharacterManager
 		}
 
 		character.Despawn = true;
+		character.Workable = false;
+		character.Possessable = false;
 		PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
 		Vector2I ExitTile = playableLayer.TileAt(Global.Instance.Main.WorkstationManager.GetRandomExitGP());
 		character.NavigationPath = playableLayer.FindPath(character.CurrentGridPosition, ExitTile);
