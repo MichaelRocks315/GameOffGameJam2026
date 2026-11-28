@@ -13,6 +13,12 @@ public partial class Playable : CharacterBody2D
 		Enemy,
 		Customer
 	}
+	public enum OrderType
+	{
+		Burger,
+		Fries,
+		BurgerAndFries
+	}
 	// data (could convert back Arch ECS)
 	[ExportGroup("Movement")]
 	[Export]
@@ -67,6 +73,7 @@ public partial class Playable : CharacterBody2D
 	public EnemyAI.EnemyStateMachine EnemyStateMachine { get; set; }
 
 	public bool OrderServed { get; set; }
+	public OrderType orderType { get; set; } = OrderType.Burger;
 	public bool Despawn { get; set; } = false;
 	public bool ReadyToDie { get; set; } = false;
 

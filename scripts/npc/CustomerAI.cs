@@ -93,6 +93,8 @@ public partial class CustomerAI : Node2D
 
 		public override void Exit()
 		{
+			// random order enum
+			Character.orderType = (Playable.OrderType)GD.RandRange(0, 2);
 			Global.Instance.Main.CustomerManager.Orders.Enqueue(Character);
 			Character.OrderServed = false;
 		}
@@ -102,9 +104,17 @@ public partial class CustomerAI : Node2D
 
 	public class WaitForOrder(Playable character) : CustomerState(character)
 	{
+		public double timer;
 		public override bool IsComplete => Character.OrderServed == true;
+		public override void Enter()
+		{
+			timer = 0;
+		}
 
-		public override void Update(double delta) { }
+		public override void Update(double delta)
+		{
+			timer += delta;
+		}
 
 		public override void Exit()
 		{

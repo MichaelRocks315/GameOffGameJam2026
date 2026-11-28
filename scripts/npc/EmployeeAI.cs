@@ -178,7 +178,11 @@ public partial class EmployeeAI : Node2D
 		{
 			if (!customerFound && Global.Instance.Main.CustomerManager.Orders.Count > 0)
 			{
-				Playable customer = Global.Instance.Main.CustomerManager.Orders.Dequeue();
+				// peek to see if allowed to serve
+				Playable customer = Global.Instance.Main.CustomerManager.Orders.Peek();
+				// TODO: if allowed to serve order
+				// else, return
+				Global.Instance.Main.CustomerManager.Orders.Dequeue();
 				PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
 				Vector2I from = playableLayer.TileAt(Character.GlobalPosition);
 				Vector2I to = customer.CustomerStation.GridCoordinate;
