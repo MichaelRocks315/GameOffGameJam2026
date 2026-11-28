@@ -36,6 +36,8 @@ public partial class WorkstationManager : CharacterManager
 	private Dictionary<Workstation.Type, List<Workstation>> WorkstationsByType = new();
 	public override void _Ready()
 	{
+		UserInterface.Instance.Hud.Show();
+
 		// register
 		Spawns = Global.FindAllOfType<Spawn>(this);
 		Stations = Global.FindAllOfType<Workstation>(this);

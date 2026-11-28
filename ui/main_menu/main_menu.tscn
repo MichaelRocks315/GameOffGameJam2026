@@ -92,28 +92,36 @@ offset_bottom = 254.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Goblin" type="TextureRect" parent="Container" unique_id=1256785882]
-layout_mode = 0
-offset_left = -20.0
-offset_top = -7.0
-offset_right = 37.0
-offset_bottom = 96.5
-texture = SubResource("AtlasTexture_uuv0r")
-
 [node name="Label" type="Label" parent="Container" unique_id=607835235]
 layout_mode = 0
-offset_left = 55.0
-offset_top = 41.0
-offset_right = 286.0
-offset_bottom = 64.0
+offset_left = 72.0
+offset_top = 123.0
+offset_right = 303.0
+offset_bottom = 146.0
 text = "Assign employees to stations"
+
+[node name="Goblin" type="TextureRect" parent="Container/Label" unique_id=1256785882]
+layout_mode = 0
+offset_left = -75.0
+offset_top = -48.0
+offset_right = -18.0
+offset_bottom = 55.5
+texture = SubResource("AtlasTexture_uuv0r")
+
+[node name="Workstations" type="TextureRect" parent="Container/Label" unique_id=613948991]
+layout_mode = 0
+offset_left = 250.0
+offset_top = -20.0
+offset_right = 392.0
+offset_bottom = 51.0
+texture = SubResource("AtlasTexture_espe2")
 
 [node name="Label4" type="Label" parent="Container" unique_id=1262580263]
 layout_mode = 0
 offset_left = 5.0
-offset_top = 140.0
+offset_top = 193.0
 offset_right = 402.0
-offset_bottom = 206.0
+offset_bottom = 259.0
 text = "Some stations need resources
 Some stations produce resources
 Other stations complete tasks in the restaurant"
@@ -166,62 +174,54 @@ offset_right = 353.0
 offset_bottom = 21.0
 texture = ExtResource("9_qao3l")
 
-[node name="Workstations" type="TextureRect" parent="Container" unique_id=613948991]
-layout_mode = 0
-offset_left = 305.0
-offset_top = 21.0
-offset_right = 447.0
-offset_bottom = 92.0
-texture = SubResource("AtlasTexture_espe2")
-
 [node name="Label2" type="Label" parent="Container" unique_id=2096412080]
 layout_mode = 0
-offset_left = 52.0
-offset_top = 283.0
-offset_right = 306.0
-offset_bottom = 306.0
+offset_left = 83.0
+offset_top = 314.0
+offset_right = 337.0
+offset_bottom = 337.0
 text = "Customers will come in and order"
 
-[node name="Kobold" type="TextureRect" parent="Container" unique_id=211615010]
+[node name="Kobold" type="TextureRect" parent="Container/Label2" unique_id=211615010]
 layout_mode = 0
-offset_left = -11.0
-offset_top = 239.0
-offset_right = 38.0
-offset_bottom = 337.0
+offset_left = -63.0
+offset_top = -44.0
+offset_right = -14.0
+offset_bottom = 54.0
 texture = SubResource("AtlasTexture_cclyl")
 
-[node name="TextureRect2" type="TextureRect" parent="Container" unique_id=1104137766]
+[node name="TextureRect2" type="TextureRect" parent="Container/Label2" unique_id=1104137766]
 layout_mode = 0
-offset_left = 338.0
-offset_top = 282.0
-offset_right = 394.0
-offset_bottom = 310.0
+offset_left = 286.0
+offset_top = -1.0
+offset_right = 342.0
+offset_bottom = 27.0
 texture = ExtResource("7_xio0d")
-
-[node name="PanelContainer" type="PanelContainer" parent="Container" unique_id=1921540804]
-layout_mode = 0
-offset_left = -8.0
-offset_top = 394.0
-offset_right = 172.0
-offset_bottom = 454.0
-
-[node name="HealthBar" parent="Container/PanelContainer" unique_id=15386140 instance=ExtResource("8_tf5ef")]
-layout_mode = 2
 
 [node name="Label3" type="Label" parent="Container" unique_id=2114164941]
 layout_mode = 0
-offset_left = 183.0
-offset_top = 395.0
-offset_right = 437.0
-offset_bottom = 461.0
+offset_left = 185.0
+offset_top = 373.0
+offset_right = 439.0
+offset_bottom = 439.0
 text = "Customers leave reviews.
 Five likes and you win!
 Five Dislikes and you lose!"
 
+[node name="PanelContainer" type="PanelContainer" parent="Container/Label3" unique_id=1921540804]
+layout_mode = 0
+offset_left = -191.0
+offset_top = -1.0
+offset_right = -11.0
+offset_bottom = 59.0
+
+[node name="HealthBar" parent="Container/Label3/PanelContainer" unique_id=15386140 instance=ExtResource("8_tf5ef")]
+layout_mode = 2
+
 [node name="Label5" type="Label" parent="Container" unique_id=1710256979]
 layout_mode = 0
-offset_left = -110.0
-offset_top = 509.0
-offset_right = 535.0
-offset_bottom = 529.0
+offset_left = -100.0
+offset_top = 464.0
+offset_right = 545.0
+offset_bottom = 484.0
 text = "Reviews are based on order time, scared customers, and trash in the restaurant"

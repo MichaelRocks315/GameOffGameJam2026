@@ -62,7 +62,7 @@ public partial class Hud : Control
 		TrashCountLabel = this.GetNode<Label>("%TrashCount");
 
 		HealthBar = this.GetNode<TextureRect>("%HealthBar");
-
+		// Hide();
 	}
 
 	public void updateHUDHealth()
