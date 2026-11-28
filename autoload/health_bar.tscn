@@ -58,6 +58,7 @@ stretch_mode = 2
 
 [node name="Like3" type="TextureRect" parent="." unique_id=2143335914]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0
 anchor_left = 0.34090912
 anchor_right = 0.43181822
@@ -70,6 +71,7 @@ stretch_mode = 2
 
 [node name="Like4" type="TextureRect" parent="." unique_id=793105564]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0
 anchor_left = 0.45454547
 anchor_right = 0.54545456
@@ -94,6 +96,7 @@ stretch_mode = 2
 
 [node name="Dislike1" type="TextureRect" parent="." unique_id=1527380257]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0
 anchor_left = 0.79545456
 anchor_right = 0.8863636
@@ -106,6 +109,7 @@ stretch_mode = 2
 
 [node name="Dislike2" type="TextureRect" parent="." unique_id=91751645]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0
 anchor_left = 0.6818182
 anchor_right = 0.77272725
@@ -118,6 +122,7 @@ stretch_mode = 2
 
 [node name="Dislike3" type="TextureRect" parent="." unique_id=115978697]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0
 anchor_left = 0.5681818
 anchor_right = 0.65909094
@@ -130,6 +135,7 @@ stretch_mode = 2
 
 [node name="Dislike4" type="TextureRect" parent="." unique_id=735367227]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0
 anchor_left = 0.45454547
 anchor_right = 0.54545456
