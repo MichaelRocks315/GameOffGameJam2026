@@ -5,11 +5,14 @@
 [ext_resource type="PackedScene" uid="uid://c1eq762vkxtoo" path="res://autoload/health_bar.tscn" id="2_pbkg1"]
 [ext_resource type="Texture2D" uid="uid://bdu7ntwyxyggd" path="res://resources/burgers.tres" id="5_tu06g"]
 [ext_resource type="Texture2D" uid="uid://dfjqrtjym0nh" path="res://resources/person.tres" id="6_fu7e2"]
+[ext_resource type="Texture2D" uid="uid://bdi70lqtaa3x3" path="res://assets/sprites/trashbag.png" id="6_p8g1p"]
 [ext_resource type="Texture2D" uid="uid://bqd62sopcyytl" path="res://assets/sprites/Restaurant TileMap.png" id="8_tu06g"]
 [ext_resource type="Texture2D" uid="uid://d05wsopdrqo4t" path="res://assets/sprites/workstations.png" id="9_fu7e2"]
+[ext_resource type="Texture2D" uid="uid://dw73rrjlh5jlb" path="res://resources/beef.tres" id="10_fu7e2"]
 [ext_resource type="Texture2D" uid="uid://rfhyehh1dxdn" path="res://resources/eating.tres" id="10_p8g1p"]
 [ext_resource type="Texture2D" uid="uid://cr04fakdih5o" path="res://assets/sprites/Icons.png" id="10_tk7a7"]
 [ext_resource type="Texture2D" uid="uid://bqk4cfvucbd5p" path="res://resources/fries.tres" id="11_j1d6j"]
+[ext_resource type="Texture2D" uid="uid://b0w5sfnp7nudo" path="res://resources/potato.tres" id="11_tk7a7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ps316"]
 atlas = ExtResource("10_tk7a7")
@@ -23,17 +26,17 @@ resource_local_to_scene = true
 atlas = SubResource("CompressedTexture2D_xfhgn")
 region = Rect2(6, 17, 7, 5)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qq81q"]
-atlas = ExtResource("8_tu06g")
-region = Rect2(144, 112, 16, 16)
+[sub_resource type="AtlasTexture" id="AtlasTexture_innov"]
+atlas = ExtResource("10_tk7a7")
+region = Rect2(12, 0, 5, 5)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p8g1p"]
 atlas = ExtResource("9_fu7e2")
 region = Rect2(17, 0, 14, 15)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_innov"]
-atlas = ExtResource("10_tk7a7")
-region = Rect2(12, 0, 5, 5)
+[sub_resource type="AtlasTexture" id="AtlasTexture_qq81q"]
+atlas = ExtResource("8_tu06g")
+region = Rect2(144, 112, 16, 16)
 
 [node name="Hud" type="Control" unique_id=470383194]
 layout_mode = 3
@@ -93,6 +96,7 @@ layout_mode = 2
 text = "Employees"
 
 [node name="EmptyWorkstations" type="HBoxContainer" parent="VBoxContainer/GeneralStats/HBoxContainer" unique_id=603992200]
+visible = false
 layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/GeneralStats/HBoxContainer/EmptyWorkstations" unique_id=1176903984]
@@ -106,6 +110,22 @@ custom_minimum_size = Vector2(32, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Empty Stations"
+metadata/_edit_use_anchors_ = true
+
+[node name="Trash" type="HBoxContainer" parent="VBoxContainer/GeneralStats/HBoxContainer" unique_id=1389890764]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/GeneralStats/HBoxContainer/Trash" unique_id=585462438]
+layout_mode = 2
+texture = ExtResource("6_p8g1p")
+expand_mode = 2
+
+[node name="TrashCount" type="Label" parent="VBoxContainer/GeneralStats/HBoxContainer/Trash" unique_id=157321538]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Trash"
 metadata/_edit_use_anchors_ = true
 
 [node name="Customers" type="HBoxContainer" parent="VBoxContainer/GeneralStats/HBoxContainer" unique_id=694320019]
@@ -135,35 +155,19 @@ theme = ExtResource("1_qcx6r")
 layout_mode = 2
 theme_override_constants/separation = 32
 
-[node name="Inventory" type="HBoxContainer" parent="VBoxContainer/WorkstationStats/HBoxContainer" unique_id=1254760434]
+[node name="Orders" type="HBoxContainer" parent="VBoxContainer/WorkstationStats/HBoxContainer" unique_id=585961256]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/WorkstationStats/HBoxContainer/Inventory" unique_id=1006596360]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/WorkstationStats/HBoxContainer/Orders" unique_id=1782372510]
 layout_mode = 2
-texture = SubResource("AtlasTexture_qq81q")
+texture = SubResource("AtlasTexture_innov")
 expand_mode = 2
 
-[node name="InventoryCount" type="Label" parent="VBoxContainer/WorkstationStats/HBoxContainer/Inventory" unique_id=2085583158]
+[node name="OrderCount" type="Label" parent="VBoxContainer/WorkstationStats/HBoxContainer/Orders" unique_id=789401476]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(32, 0)
 layout_mode = 2
-text = "Employees"
-
-[node name="Dishes" type="HBoxContainer" parent="VBoxContainer/WorkstationStats/HBoxContainer" unique_id=1898248624]
-layout_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/WorkstationStats/HBoxContainer/Dishes" unique_id=1842484937]
-layout_mode = 2
-texture = SubResource("AtlasTexture_p8g1p")
-expand_mode = 2
-
-[node name="DishesCount" type="RichTextLabel" parent="VBoxContainer/WorkstationStats/HBoxContainer/Dishes" unique_id=1059451950]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(32, 0)
-layout_mode = 2
-bbcode_enabled = true
-text = "Dishes"
-scroll_active = false
+text = "Orders"
 
 [node name="Burgers" type="HBoxContainer" parent="VBoxContainer/WorkstationStats/HBoxContainer" unique_id=555181661]
 layout_mode = 2
@@ -193,19 +197,63 @@ custom_minimum_size = Vector2(32, 0)
 layout_mode = 2
 text = "Fries"
 
-[node name="Orders" type="HBoxContainer" parent="VBoxContainer/WorkstationStats/HBoxContainer" unique_id=585961256]
+[node name="Beef" type="HBoxContainer" parent="VBoxContainer/WorkstationStats/HBoxContainer" unique_id=1621131177]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/WorkstationStats/HBoxContainer/Orders" unique_id=1782372510]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/WorkstationStats/HBoxContainer/Beef" unique_id=626061658]
 layout_mode = 2
-texture = SubResource("AtlasTexture_innov")
+texture = ExtResource("10_fu7e2")
 expand_mode = 2
 
-[node name="OrderCount" type="Label" parent="VBoxContainer/WorkstationStats/HBoxContainer/Orders" unique_id=789401476]
+[node name="BeefCount" type="Label" parent="VBoxContainer/WorkstationStats/HBoxContainer/Beef" unique_id=542865615]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(32, 0)
 layout_mode = 2
-text = "Orders"
+text = "Beef"
+
+[node name="Potatoes" type="HBoxContainer" parent="VBoxContainer/WorkstationStats/HBoxContainer" unique_id=1860120271]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/WorkstationStats/HBoxContainer/Potatoes" unique_id=132272498]
+layout_mode = 2
+texture = ExtResource("11_tk7a7")
+expand_mode = 2
+
+[node name="PotatoCount" type="Label" parent="VBoxContainer/WorkstationStats/HBoxContainer/Potatoes" unique_id=15647319]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+text = "Potatoes"
+
+[node name="Dishes" type="HBoxContainer" parent="VBoxContainer/WorkstationStats/HBoxContainer" unique_id=1898248624]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/WorkstationStats/HBoxContainer/Dishes" unique_id=1842484937]
+layout_mode = 2
+texture = SubResource("AtlasTexture_p8g1p")
+expand_mode = 2
+
+[node name="DishesCount" type="RichTextLabel" parent="VBoxContainer/WorkstationStats/HBoxContainer/Dishes" unique_id=1059451950]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+bbcode_enabled = true
+text = "Dishes"
+scroll_active = false
+
+[node name="Inventory" type="HBoxContainer" parent="VBoxContainer/WorkstationStats/HBoxContainer" unique_id=1254760434]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/WorkstationStats/HBoxContainer/Inventory" unique_id=1006596360]
+layout_mode = 2
+texture = SubResource("AtlasTexture_qq81q")
+expand_mode = 2
+
+[node name="InventoryCount" type="Label" parent="VBoxContainer/WorkstationStats/HBoxContainer/Inventory" unique_id=2085583158]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+text = "Inventory"
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1173940492]
 unique_name_in_owner = true

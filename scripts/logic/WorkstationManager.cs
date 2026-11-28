@@ -30,6 +30,7 @@ public partial class WorkstationManager : CharacterManager
 	public int Orders { get; set; } = 0;
 	public int Potatoes { get; set; } = 0;
 	public int Beef { get; set; } = 0;
+	public int Trash { get; set; } = 0;
 
 
 	private Dictionary<Workstation.Type, List<Workstation>> WorkstationsByType = new();
@@ -41,7 +42,7 @@ public partial class WorkstationManager : CharacterManager
 		Exits = Global.FindAllOfType<Exit>(this);
 
 		ShiftTimer = new Timer();
-		ShiftTimer.WaitTime = 22;
+		ShiftTimer.WaitTime = 30;
 		ShiftTimer.Autostart = true;
 		ShiftTimer.Timeout += ManageShifts;
 		AddChild(ShiftTimer);
@@ -65,7 +66,6 @@ public partial class WorkstationManager : CharacterManager
 
 	public override void _Process(double delta)
 	{
-
 	}
 
 	public void IncrementWorkstationScore(Workstation Station)
@@ -133,6 +133,12 @@ public partial class WorkstationManager : CharacterManager
 		PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
 		Vector2I ExitTile = playableLayer.TileAt(Global.Instance.Main.WorkstationManager.GetRandomExitGP());
 		character.NavigationPath = playableLayer.FindPath(character.CurrentGridPosition, ExitTile);
+
+		int EmployeeCount = GetTree().GetNodesInGroup(Global.NodeGroup.WorkingEmployee.ToString()).Count +
+		GetTree().GetNodesInGroup(Global.NodeGroup.FreeEmployee.ToString()).Count;
+
+		//Increase chance to spawn employee when one leaves. Also gurantees employeecount will not go past the minimum
+		ManageShifts();
 	}
 
 

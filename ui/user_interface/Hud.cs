@@ -15,6 +15,9 @@ public partial class Hud : Control
 	public RichTextLabel DishesCountLabel;
 	public Label FriesCountLabel;
 	public Label OrderCountLabel;
+	public Label PotatoCountLabel;
+	public Label BeefCountLabel;
+	public Label TrashCountLabel;
 
 	private WorkstationManager StationManager => Global.Instance.Main.WorkstationManager;
 
@@ -36,8 +39,10 @@ public partial class Hud : Control
 	public int Inventory => StationManager.Inventory;
 	public int Burgers => StationManager.Burgers;
 	public int Fries => StationManager.Fries;
-	//uh this is probably not going to come from stationmanager
 	public int Orders => StationManager.Orders;
+	public int Potatoes => StationManager.Potatoes;
+	public int Beef => StationManager.Beef;
+	public int Trash => StationManager.Trash;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -52,6 +57,9 @@ public partial class Hud : Control
 		DishesCountLabel = this.GetNode<RichTextLabel>("%DishesCount");
 		FriesCountLabel = this.GetNode<Label>("%FriesCount");
 		OrderCountLabel = this.GetNode<Label>("%OrderCount");
+		BeefCountLabel = this.GetNode<Label>("%BeefCount");
+		PotatoCountLabel = this.GetNode<Label>("%PotatoCount");
+		TrashCountLabel = this.GetNode<Label>("%TrashCount");
 
 		HealthBar = this.GetNode<TextureRect>("%HealthBar");
 
@@ -85,6 +93,8 @@ public partial class Hud : Control
 		}
 		FriesCountLabel.Text = Fries.ToString();
 		OrderCountLabel.Text = Orders.ToString();
+		PotatoCountLabel.Text = Potatoes.ToString();
+		BeefCountLabel.Text = Beef.ToString();
 	}
 
 	public void updateHUDStationStats()
@@ -93,6 +103,7 @@ public partial class Hud : Control
 		EmptyStationCount.Text = (GetTree().GetNodesInGroup("Workstation").Count).ToString();
 		CustomerCount.Text = (GetTree().GetNodesInGroup("Customer").Count).ToString(); ;
 		FreeEmployeeCount.Text = (GetTree().GetNodesInGroup("FreeEmployee").Count).ToString();
+		TrashCountLabel.Text = Trash.ToString();
 	}
 
 	//generic update all elements of HUD b/c im a lazy ass

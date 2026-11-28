@@ -41,6 +41,7 @@ public partial class CustomerManager : CharacterManager
 		}
 		//Update variable for HUD
 		Global.Instance.Main.WorkstationManager.Orders = Orders.Count;
+		Global.Instance.Main.WorkstationManager.Trash = Trash.Count;
 		// TODO: affects score somehow
 	}
 
