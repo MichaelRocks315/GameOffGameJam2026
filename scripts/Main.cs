@@ -8,6 +8,7 @@ using Godot;
 public partial class Main : Node2D
 {
 	public PlayableLayer PlayableLayer { get; private set; }
+	public TileMapLayer GhostLayer { get; private set; }
 	public CustomerManager CustomerManager { get; private set; }
 	public WorkstationManager WorkstationManager { get; private set; }
 	public EnemyManager EnemyManager { get; private set; }
@@ -29,6 +30,7 @@ public partial class Main : Node2D
 		UserInterface.Instance.Logic = this;
 
 		PlayableLayer = GetNode<PlayableLayer>("%PlayableLayer");
+		GhostLayer = GetNode<TileMapLayer>("%GhostLayer");
 		CustomerManager = GetNode<CustomerManager>("%CustomerManager");
 		WorkstationManager = GetNode<WorkstationManager>("%WorkstationManager");
 		EnemyManager = GetNode<EnemyManager>("%EnemyManager");

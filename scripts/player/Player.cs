@@ -13,6 +13,7 @@ public partial class Player : CharacterBody2D
 	public float Friction { get; private set; } = 2000f;
 
 	public AnimatedSprite2D Sprite { get; private set; }
+	public TileMapLayer GhostLayerCopy { get; private set; }
 	public Vector2I PreviousGridPosition { get; private set; } = Vector2I.Zero;
 	public Vector2I CurrentGridPosition { get; private set; } = Vector2I.Zero;
 
@@ -41,6 +42,16 @@ public partial class Player : CharacterBody2D
 		ProcessPriority = 0;
 
 		Sprite = GetNode<AnimatedSprite2D>("%AnimatedSprite2D");
+		Sprite.SelfModulate = Sprite.SelfModulate with { A = 0.75f };
+		Sprite.ClipChildren = ClipChildrenMode.AndDraw;
+
+		GhostLayerCopy = new TileMapLayer
+		{
+			TileSet = Global.Instance.Main.GhostLayer.TileSet,
+			TileMapData = Global.Instance.Main.GhostLayer.TileMapData,
+		};
+		Sprite.AddChild(GhostLayerCopy);
+
 		PossessionArea = GetNode<PossessionArea>("%PossessionArea");
 		PossessionArea.AreaEntered += OnAreaEntered;
 		PossessionArea.AreaExited += OnAreaExited;
@@ -154,6 +165,20 @@ public partial class Player : CharacterBody2D
 
 		// visuals
 		UpdateFacing();
+		GhostLayerCopy.GlobalTransform = Global.Instance.Main.GhostLayer.GlobalTransform;
+
+		// idk about this effect
+		// if (CurrentGridPosition != PreviousGridPosition)
+		// {
+		// 	if (playableLayer.IsPlayable(CurrentGridPosition))
+		// 	{
+		// 		CreateTween().TweenProperty(Sprite, "self_modulate:a", finalVal: 0.75f, 0.25);
+		// 	}
+		// 	else
+		// 	{
+		// 		CreateTween().TweenProperty(Sprite, "self_modulate:a", finalVal: 0.4f, 0.25);
+		// 	}
+		// }
 		DrawPossesionTargeting = Possessed is null && possesionCandidates.Count > 0 && playableLayer.IsPlayable(CurrentGridPosition);
 		DrawAssignmentTargeting = Possessed is not null;
 		// maybe check if needed if its too expensive, idk its 1 node doing it its probably fine
