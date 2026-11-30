@@ -128,6 +128,11 @@ public partial class WorkstationManager : CharacterManager
 			Global.Instance.Player.UnPossess();
 		}
 
+		if (character.JobStateMachine?.Current is EmployeeAI.ServeCustomer)
+		{
+			Global.Instance.Main.CustomerManager.Orders.Enqueue(((EmployeeAI.ServeCustomer)character.JobStateMachine.Current).context.Customer);
+		}
+
 		character.Despawn = true;
 		character.Workable = false;
 		character.Possessable = false;
@@ -171,7 +176,7 @@ public partial class WorkstationManager : CharacterManager
 
 	public void WinLoseCondition()
 	{
-		if(Likes > ScoreToWin)
+		if (Likes > ScoreToWin)
 		{
 			//win
 			GD.Print("You Win!");

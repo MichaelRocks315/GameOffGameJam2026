@@ -167,6 +167,7 @@ public partial class EmployeeAI : Node2D
 
 	public class ServeCustomer(Playable character, ServerContext context) : EmployeeState(character)
 	{
+		public ServerContext context = context;
 		private bool customerFound;
 		public override void Enter()
 		{
