@@ -38,6 +38,8 @@ public partial class Workstation : StaticBody2D
 	public virtual float WorkValue { get; private set; } = 100.00f;
 	public virtual int TimesCompleted { get; set; } = 0;
 
+	public WorkstationManager StationManager => Global.Instance.Main.WorkstationManager;
+
 	public int Dishes => Global.Instance.Main.WorkstationManager.Dishes;
 	public int Inventory => Global.Instance.Main.WorkstationManager.Inventory;
 
@@ -220,11 +222,22 @@ public partial class Workstation : StaticBody2D
 
 			return;
 		}
+		if (WorkstationType == Type.Fries && StationManager.Fries == StationManager.MaxFries)
+		{
+			GD.Print("Maximum Fries");
+			return;
+		}
+
 
 		if (needsBeef && Beef <= 0)
 		{
 			//GD.Print("No Beef");
 
+			return;
+		}
+		if (WorkstationType == Type.Burger && StationManager.Burgers == StationManager.MaxBurgers)
+		{
+			GD.Print("Maximum Burgers");
 			return;
 		}
 		

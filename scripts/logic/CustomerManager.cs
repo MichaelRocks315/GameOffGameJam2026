@@ -109,7 +109,7 @@ public partial class CustomerManager : CharacterManager
 		//this is a jank solution to know if the timer ranout for this customer
 		if(character.Happiness < 3)
 		{
-			//Global.Instance.PopupText.DisplayPopup("Slow Service", Global.Instance.Player.GetNode<Node2D>("%DamageNumbersOrigin").GlobalPosition, false);
+			//PopupText.DisplayPopup("Slow Service", Global.Instance.Player.GetNode<Node2D>("%DamageNumbersOrigin").GlobalPosition, false);
 		}
 
 		if (workstationManager.Trash > 2)
