@@ -20,7 +20,7 @@ public partial class Player : CharacterBody2D
 	// possession
 	public Playable Possessed { get; set; }
 	public PossessionArea PossessionArea { get; private set; }
-	private readonly List<Playable> possesionCandidates = [];
+	public readonly List<Playable> possesionCandidates = [];
 	public bool DrawPossesionTargeting { get; set; } = false;
 	public bool DrawAssignmentTargeting { get; set; } = false;
 

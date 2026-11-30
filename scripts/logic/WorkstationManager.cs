@@ -87,17 +87,17 @@ public partial class WorkstationManager : CharacterManager
 
 			case Workstation.Type.Dishes:
 				Dishes++;
-				if(Dishes < MaxDishes)
+				if (Dishes < MaxDishes)
 				{
 					Station.ResourceVisual.Show();
 				}
 				break;
-			
+
 			case Workstation.Type.FoodPrep:
 				Potatoes++;
 				Beef++;
 				break;
-			
+
 			default:
 				return;
 		}
@@ -132,6 +132,10 @@ public partial class WorkstationManager : CharacterManager
 		character.Despawn = true;
 		character.Workable = false;
 		character.Possessable = false;
+		if (Global.Instance.Player.possesionCandidates.Contains(character))
+		{
+			Global.Instance.Player.possesionCandidates.Remove(character);
+		}
 		PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
 		Vector2I ExitTile = playableLayer.TileAt(Global.Instance.Main.WorkstationManager.GetRandomExitGP());
 		character.NavigationPath = playableLayer.FindPath(character.CurrentGridPosition, ExitTile);
