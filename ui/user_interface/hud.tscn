@@ -3,20 +3,17 @@
 [ext_resource type="Script" uid="uid://dpnty5qxy8qla" path="res://ui/user_interface/Hud.cs" id="1_pbkg1"]
 [ext_resource type="Theme" uid="uid://dycqh5g1nx7eu" path="res://themes/GameOff.tres" id="1_qcx6r"]
 [ext_resource type="PackedScene" uid="uid://c1eq762vkxtoo" path="res://autoload/health_bar.tscn" id="2_pbkg1"]
+[ext_resource type="Texture2D" uid="uid://dhteeg284qer1" path="res://resources/chef.tres" id="4_j1d6j"]
 [ext_resource type="Texture2D" uid="uid://bdu7ntwyxyggd" path="res://resources/burgers.tres" id="5_tu06g"]
 [ext_resource type="Texture2D" uid="uid://dfjqrtjym0nh" path="res://resources/person.tres" id="6_fu7e2"]
 [ext_resource type="Texture2D" uid="uid://bdi70lqtaa3x3" path="res://assets/sprites/trashbag.png" id="6_p8g1p"]
+[ext_resource type="Texture2D" uid="uid://dqmm0erw0fg8p" path="res://resources/burger.tres" id="8_p8g1p"]
 [ext_resource type="Texture2D" uid="uid://bqd62sopcyytl" path="res://assets/sprites/Restaurant TileMap.png" id="8_tu06g"]
 [ext_resource type="Texture2D" uid="uid://d05wsopdrqo4t" path="res://assets/sprites/workstations.png" id="9_fu7e2"]
 [ext_resource type="Texture2D" uid="uid://dw73rrjlh5jlb" path="res://resources/beef.tres" id="10_fu7e2"]
-[ext_resource type="Texture2D" uid="uid://rfhyehh1dxdn" path="res://resources/eating.tres" id="10_p8g1p"]
 [ext_resource type="Texture2D" uid="uid://cr04fakdih5o" path="res://assets/sprites/Icons.png" id="10_tk7a7"]
 [ext_resource type="Texture2D" uid="uid://bqk4cfvucbd5p" path="res://resources/fries.tres" id="11_j1d6j"]
 [ext_resource type="Texture2D" uid="uid://b0w5sfnp7nudo" path="res://resources/potato.tres" id="11_tk7a7"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ps316"]
-atlas = ExtResource("10_tk7a7")
-region = Rect2(0, 6, 5, 8)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xfhgn"]
 load_path = "res://.godot/imported/Icons.png-8cc9ac6a9b46ba45bbbece837d849020.ctex"
@@ -72,7 +69,7 @@ layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/GeneralStats/HBoxContainer/WorkingEmployees" unique_id=327396236]
 layout_mode = 2
-texture = SubResource("AtlasTexture_ps316")
+texture = ExtResource("4_j1d6j")
 expand_mode = 2
 
 [node name="WorkingCustomerCount" type="Label" parent="VBoxContainer/GeneralStats/HBoxContainer/WorkingEmployees" unique_id=1485774350]
@@ -82,6 +79,7 @@ layout_mode = 2
 text = "Employees"
 
 [node name="FreeEmployees" type="HBoxContainer" parent="VBoxContainer/GeneralStats/HBoxContainer" unique_id=1129506529]
+visible = false
 layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/GeneralStats/HBoxContainer/FreeEmployees" unique_id=272343517]
@@ -174,7 +172,7 @@ layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/WorkstationStats/HBoxContainer/Burgers" unique_id=1157302666]
 layout_mode = 2
-texture = ExtResource("10_p8g1p")
+texture = ExtResource("8_p8g1p")
 expand_mode = 2
 
 [node name="BurgerCount" type="Label" parent="VBoxContainer/WorkstationStats/HBoxContainer/Burgers" unique_id=207539525]
@@ -242,6 +240,7 @@ text = "Dishes"
 scroll_active = false
 
 [node name="Inventory" type="HBoxContainer" parent="VBoxContainer/WorkstationStats/HBoxContainer" unique_id=1254760434]
+visible = false
 layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/WorkstationStats/HBoxContainer/Inventory" unique_id=1006596360]
@@ -257,7 +256,7 @@ text = "Inventory"
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1173940492]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -270,3 +269,9 @@ grow_horizontal = 0
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("1_qcx6r")
+
+[node name="Label" type="Label" parent="PanelContainer/EmployeeShifts" unique_id=1608962078]
+layout_mode = 2
+size_flags_vertical = 0
+text = "TimeCards"
+horizontal_alignment = 1

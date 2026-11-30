@@ -12,6 +12,7 @@ texture_margin_bottom = 24.0
 
 [resource]
 default_font = ExtResource("2_nb31s")
+default_font_size = 18
 MarginContainer/constants/margin_bottom = 10
 MarginContainer/constants/margin_left = 10
 MarginContainer/constants/margin_right = 10

@@ -18,10 +18,9 @@ public partial class WorkstationManager : CharacterManager
 	private const int MINEMPLOYEECOUNT = 2;
 	private Timer ShiftTimer;
 
-	public int Likes { get; set; } = 10;
+	public int Likes { get; set; } = 0;
 	public int Dislikes { get; set; } = 0;
 	public int ScoreToWin { get; set; } = 5;
-	public int Score { get; set; } = 0;
 	public int MaxDishes { get; set; } = 10;
 	public int Dishes { get; set; } = 10;
 	public int Inventory { get; set; } = 20;
@@ -44,7 +43,7 @@ public partial class WorkstationManager : CharacterManager
 		Exits = Global.FindAllOfType<Exit>(this);
 
 		ShiftTimer = new Timer();
-		ShiftTimer.WaitTime = 30;
+		ShiftTimer.WaitTime = 25;
 		ShiftTimer.Autostart = true;
 		ShiftTimer.Timeout += ManageShifts;
 		AddChild(ShiftTimer);
@@ -77,12 +76,12 @@ public partial class WorkstationManager : CharacterManager
 			case Workstation.Type.Burger:
 				Burgers++;
 				Dishes--;
-				Inventory--;
+				//Inventory--;
 				break;
 
 			case Workstation.Type.Fries:
 				Fries++;
-				Inventory--;
+				//Inventory--;
 				break;
 
 			case Workstation.Type.Dishes:
@@ -170,4 +169,16 @@ public partial class WorkstationManager : CharacterManager
 
 	public Vector2 GetRandomExitGP() => Exits[GD.RandRange(0, Exits.Count - 1)].GlobalPosition;
 
+	public void WinLoseCondition()
+	{
+		if(Likes > ScoreToWin)
+		{
+			//win
+			GD.Print("You Win!");
+		}
+		else if (Dislikes > ScoreToWin)
+		{
+			GD.Print("You Lose!");
+		}
+	}
 }

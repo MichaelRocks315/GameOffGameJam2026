@@ -34,7 +34,6 @@ public partial class Hud : Control
 		}
 
 	public int ScoreToWin => StationManager.ScoreToWin;
-	public int Score => StationManager.Score;
 	public int Dishes => StationManager.Dishes;
 	public int Inventory => StationManager.Inventory;
 	public int Burgers => StationManager.Burgers;

@@ -93,8 +93,6 @@ public partial class CustomerAI : Node2D
 
 		public override void Exit()
 		{
-			// random order enum
-			Character.orderType = (Playable.OrderType)GD.RandRange(0, 2);
 			Global.Instance.Main.CustomerManager.Orders.Enqueue(Character);
 			Character.OrderServed = false;
 		}
@@ -104,20 +102,32 @@ public partial class CustomerAI : Node2D
 
 	public class WaitForOrder(Playable character) : CustomerState(character)
 	{
-		public double timer;
-		public override bool IsComplete => Character.OrderServed == true;
+		public int MaxWaitTime = 30;
+		public Timer TimeoutTimer = new Timer();
 		public override void Enter()
 		{
-			timer = 0;
-		}
+			TimeoutTimer.WaitTime = MaxWaitTime;
+			TimeoutTimer.Timeout += WaitTooLong;
+			character.AddChild(TimeoutTimer);
+			TimeoutTimer.Start();
 
-		public override void Update(double delta)
-		{
-			timer += delta;
+		}
+		public override bool IsComplete => Character.OrderServed == true;
+
+		public override void Update(double delta) { }
+
+
+		//TODO this should be in CustomerManager instead but honest to god i have no clue how to get a reference to
+		public void WaitTooLong()
+		{	
+			//I dont love doing this here
+			//GD.Print("Waited too long");
+			character.Happiness--;
 		}
 
 		public override void Exit()
 		{
+			TimeoutTimer.Stop();
 			Character.OrderServed = false;
 		}
 	}
@@ -143,6 +153,7 @@ public partial class CustomerAI : Node2D
 			PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
 			var tiles = playableLayer.PlayableTilesAround(Character.CustomerStation.GridCoordinate, 3);
 			var trash_tile = tiles[GD.RandRange(0, tiles.Count - 1)];
+			Global.Instance.Main.CustomerManager.LeaveReview(character);
 			Global.Instance.Main.CustomerManager.SpawnTrash(trash_tile);
 
 			// TODO: connect it to score

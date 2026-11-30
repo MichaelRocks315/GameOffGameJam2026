@@ -77,4 +77,63 @@ public partial class CustomerManager : CharacterManager
 		AddChild(trash);
 		Trash.Enqueue(trash);
 	}
+
+	public void LeaveReview(Playable character)
+	{
+		WorkstationManager workstationManager = Global.Instance.Main.WorkstationManager;
+		int ScaredCount = 0;
+
+		//1 in every 4 customers should leave a review
+		if (GD.RandRange(1, 4) != 1)
+		{
+			//not leaving review
+			return;
+		}
+		//Happiness is effected by trash count, scared customer count, and order time
+		//also if the reviewing customer is scared, if thats possible
+
+		//order timer in CustomerAI already decrements for that factor
+
+
+		if (workstationManager.Trash > 2)
+		{
+			character.Happiness--;
+		}
+
+		if (character.Scared)
+		{
+			character.Happiness--;
+		}
+
+		foreach (Playable customer in GetTree().GetNodesInGroup(Global.NodeGroup.Customer.ToString()))
+		{
+			if (customer.Scared)
+			{
+				ScaredCount++;
+			}
+		}
+		
+		if (ScaredCount > 3)
+		{
+			character.Happiness--;
+		}
+
+		if (character.Happiness < 2)
+		{
+			workstationManager.Dislikes++;
+		}
+		else
+		{
+			workstationManager.Likes++;
+		}
+
+		// GD.Print("Scared customers = " + ScaredCount.ToString());
+		// GD.Print("Is scared " + character.Scared.ToString());
+		// GD.Print("Trash " + workstationManager.Trash.ToString());
+		// GD.Print("Happiness " + character.Happiness.ToString());
+
+		workstationManager.WinLoseCondition();
+
+	}
+
 }

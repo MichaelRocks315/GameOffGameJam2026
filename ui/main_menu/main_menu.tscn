@@ -110,10 +110,10 @@ texture = SubResource("AtlasTexture_uuv0r")
 
 [node name="Workstations" type="TextureRect" parent="Container/Label" unique_id=613948991]
 layout_mode = 0
-offset_left = 250.0
-offset_top = -20.0
-offset_right = 392.0
-offset_bottom = 51.0
+offset_left = 286.0
+offset_top = -24.0
+offset_right = 428.0
+offset_bottom = 47.0
 texture = SubResource("AtlasTexture_espe2")
 
 [node name="Label4" type="Label" parent="Container" unique_id=1262580263]
@@ -129,50 +129,51 @@ horizontal_alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="Container/Label4" unique_id=478302889]
 layout_mode = 0
-offset_left = 420.0
-offset_top = 10.0
-offset_right = 460.0
-offset_bottom = 74.0
+offset_left = 455.0
+offset_top = 35.0
+offset_right = 495.0
+offset_bottom = 99.0
 texture = ExtResource("5_s4pem")
+
+[node name="TextureRect3" type="TextureRect" parent="Container/Label4" unique_id=1750327735]
+layout_mode = 0
+offset_left = 369.0
+offset_top = 2.0
+offset_right = 389.0
+offset_bottom = 22.0
+texture = ExtResource("9_qao3l")
 
 [node name="TextureRect2" type="TextureRect" parent="Container/Label4" unique_id=49552414]
 layout_mode = 0
-offset_left = 365.0
-offset_top = 2.0
-offset_right = 384.0
-offset_bottom = 21.0
+offset_left = 401.0
+offset_top = 3.0
+offset_right = 420.0
+offset_bottom = 22.0
 texture = ExtResource("6_xio0d")
 
 [node name="TextureRect4" type="TextureRect" parent="Container/Label4" unique_id=218755451]
 layout_mode = 0
-offset_left = 394.0
-offset_right = 416.0
-offset_bottom = 22.0
+offset_left = 430.0
+offset_top = 1.0
+offset_right = 452.0
+offset_bottom = 23.0
 texture = ExtResource("7_tf5ef")
 
 [node name="TextureRect5" type="TextureRect" parent="Container/Label4" unique_id=1540396115]
 layout_mode = 0
-offset_left = 339.0
-offset_top = 25.0
-offset_right = 361.0
-offset_bottom = 47.0
+offset_left = 380.0
+offset_top = 28.0
+offset_right = 402.0
+offset_bottom = 50.0
 texture = ExtResource("7_tf5ef")
 
 [node name="TextureRect6" type="TextureRect" parent="Container/Label4" unique_id=1484538858]
 layout_mode = 0
-offset_left = 365.0
-offset_top = 27.0
-offset_right = 401.0
-offset_bottom = 45.0
+offset_left = 406.0
+offset_top = 30.0
+offset_right = 442.0
+offset_bottom = 48.0
 texture = ExtResource("7_xio0d")
-
-[node name="TextureRect3" type="TextureRect" parent="Container/Label4" unique_id=1750327735]
-layout_mode = 0
-offset_left = 333.0
-offset_top = 1.0
-offset_right = 353.0
-offset_bottom = 21.0
-texture = ExtResource("9_qao3l")
 
 [node name="Label2" type="Label" parent="Container" unique_id=2096412080]
 layout_mode = 0
@@ -220,8 +221,10 @@ layout_mode = 2
 
 [node name="Label5" type="Label" parent="Container" unique_id=1710256979]
 layout_mode = 0
-offset_left = -100.0
-offset_top = 464.0
-offset_right = 545.0
-offset_bottom = 484.0
-text = "Reviews are based on order time, scared customers, and trash in the restaurant"
+offset_left = 5.0
+offset_top = 474.0
+offset_right = 464.0
+offset_bottom = 523.0
+text = "Reviews are based on order time,
+ scared customers, and trash in the restaurant"
+horizontal_alignment = 1

@@ -77,6 +77,8 @@ public partial class Playable : CharacterBody2D
 	public bool Despawn { get; set; } = false;
 	public bool ReadyToDie { get; set; } = false;
 
+	public int Happiness = 3;
+
 	// nodes
 	public AnimatedSprite2D Sprite;
 	private SpriteFrames KoboldFrames = GD.Load<SpriteFrames>("res://resources/kobold_sprite_frames.tres");
@@ -415,6 +417,9 @@ public partial class Playable : CharacterBody2D
 		IsPossessed = true;
 		JobStateMachine?.Reset();
 		NavigationPath.Clear();
+
+		//visuals
+		GetNode<Sprite2D>("%JobIcon").Show();
 	}
 
 	public void UnPossessMe()
@@ -424,6 +429,9 @@ public partial class Playable : CharacterBody2D
 		JobStateMachine?.Reset();
 		// calculate path when dropped
 		PathfindWorkstation();
+
+		//visuals
+		GetNode<Sprite2D>("%JobIcon").Hide();
 
 		// possibly prevent work progress until they return into station hitbox
 	}

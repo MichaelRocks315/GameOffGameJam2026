@@ -112,7 +112,7 @@ public partial class Workstation : StaticBody2D
 				needsDishes = true;
 				needsInventory = true;
 				needsBeef = true;
-				JobIcon = GD.Load<AtlasTexture>("res://resources/eating.tres");
+				JobIcon = GD.Load<AtlasTexture>("res://resources/burger.tres");
 				break;
 			case Type.Fries:
 				WorkValue = 40.00f;
@@ -216,23 +216,23 @@ public partial class Workstation : StaticBody2D
 
 		if (needsPotatoes && Potatoes <= 0)
 		{
-			GD.Print("No Potatoes");
+			//GD.Print("No Potatoes");
 
 			return;
 		}
 
 		if (needsBeef && Beef <= 0)
 		{
-			GD.Print("No Beef");
+			//GD.Print("No Beef");
 
 			return;
 		}
 		
-		if (needsInventory && Inventory <= 0)
-		{
-			GD.Print("No Inventory Space");
-			return;
-		}
+		// if (needsInventory && Inventory <= 0)
+		// {
+		// 	GD.Print("No Inventory Space");
+		// 	return;
+		// }
 
 		if (WorkstationType == Type.Dishes && Dishes == Global.Instance.Main.WorkstationManager.MaxDishes)
 		{

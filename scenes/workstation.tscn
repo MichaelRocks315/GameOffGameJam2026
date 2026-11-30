@@ -106,7 +106,6 @@ offset_right = 29.0
 offset_bottom = -18.0
 grow_horizontal = 2
 grow_vertical = 2
-value = 70.0
 texture_under = SubResource("AtlasTexture_cclyl")
 texture_progress = SubResource("AtlasTexture_espe2")
 
