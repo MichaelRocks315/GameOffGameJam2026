@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel.DataAnnotations;
 using Godot;
 
 public partial class Hud : Control
@@ -11,10 +12,10 @@ public partial class Hud : Control
 	public TextureRect HealthBar;
 
 	public Label InventoryCountLabel;
-	public Label BurgerCountLabel;
+	public RichTextLabel BurgerCountLabel;
 	public RichTextLabel DishesCountLabel;
-	public Label FriesCountLabel;
-	public Label OrderCountLabel;
+	public RichTextLabel FriesCountLabel;
+	public RichTextLabel OrderCountLabel;
 	public Label PotatoCountLabel;
 	public Label BeefCountLabel;
 	public Label TrashCountLabel;
@@ -52,10 +53,10 @@ public partial class Hud : Control
 		FreeEmployeeCount = this.GetNode<Label>("%FreeEmployeeCount");
 
 		InventoryCountLabel = this.GetNode<Label>("%InventoryCount");
-		BurgerCountLabel = this.GetNode<Label>("%BurgerCount");
+		BurgerCountLabel = this.GetNode<RichTextLabel>("%BurgerCount");
 		DishesCountLabel = this.GetNode<RichTextLabel>("%DishesCount");
-		FriesCountLabel = this.GetNode<Label>("%FriesCount");
-		OrderCountLabel = this.GetNode<Label>("%OrderCount");
+		FriesCountLabel = this.GetNode<RichTextLabel>("%FriesCount");
+		OrderCountLabel = this.GetNode<RichTextLabel>("%OrderCount");
 		BeefCountLabel = this.GetNode<Label>("%BeefCount");
 		PotatoCountLabel = this.GetNode<Label>("%PotatoCount");
 		TrashCountLabel = this.GetNode<Label>("%TrashCount");
@@ -82,18 +83,26 @@ public partial class Hud : Control
 	public void updateHUDStats()
 	{
 		InventoryCountLabel.Text = Inventory.ToString();
-		BurgerCountLabel.Text = Burgers.ToString();
-		if (Dishes >= StationManager.MaxDishes)
-		{
-			DishesCountLabel.Text = "[color=green]" + Dishes.ToString() + "[/color]";
-		}
-		else {
-			DishesCountLabel.Text = Dishes.ToString();
-		}
-		FriesCountLabel.Text = Fries.ToString();
-		OrderCountLabel.Text = Orders.ToString();
+		coloredLabel(Dishes, StationManager.MaxDishes, DishesCountLabel);
+		coloredLabel(Burgers, StationManager.MaxBurgers, BurgerCountLabel);
+		coloredLabel(Fries, StationManager.MaxFries, FriesCountLabel);
+		coloredLabel(Orders, StationManager.MaxOrders, OrderCountLabel);
 		PotatoCountLabel.Text = Potatoes.ToString();
 		BeefCountLabel.Text = Beef.ToString();
+	}
+
+	public void coloredLabel(int Count, int MaxCount, RichTextLabel HUDLabel)
+	{
+		if (Count >= MaxCount)
+		{
+			HUDLabel.Text = "[color=green]" + Count.ToString() + "[/color]";
+		}
+		else if (Count <= 0){
+			HUDLabel.Text = "[color=red]" + Count.ToString() + "[/color]";
+		}
+		else {
+			HUDLabel.Text = Count.ToString();
+		}
 	}
 
 	public void updateHUDStationStats()

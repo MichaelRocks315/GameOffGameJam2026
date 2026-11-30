@@ -24,8 +24,11 @@ public partial class WorkstationManager : CharacterManager
 	public int MaxDishes { get; set; } = 10;
 	public int Dishes { get; set; } = 10;
 	public int Inventory { get; set; } = 20;
+	public int MaxBurgers { get; set; } = 10;
 	public int Burgers { get; set; } = 0;
+	public int MaxFries { get; set; } = 5;
 	public int Fries { get; set; } = 0;
+	public int MaxOrders { get; set; } = 16;
 	public int Orders { get; set; } = 0;
 	public int Potatoes { get; set; } = 0;
 	public int Beef { get; set; } = 0;

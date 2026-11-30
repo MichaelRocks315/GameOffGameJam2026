@@ -1,7 +1,20 @@
 [gd_resource type="Theme" format=3 uid="uid://dycqh5g1nx7eu"]
 
+[ext_resource type="Texture2D" uid="uid://csxru5besgpi3" path="res://assets/sprites/slider.png" id="1_nb31s"]
 [ext_resource type="Texture2D" uid="uid://bamjupwh88jqd" path="res://assets/sprites/9PatchRect3x-export.png" id="1_p57ug"]
 [ext_resource type="FontFile" uid="uid://g5wp5g4lmeb4" path="res://assets/fonts/PixelifySans-Regular.ttf" id="2_nb31s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f2x4c"]
+atlas = ExtResource("1_nb31s")
+region = Rect2(3, 0, 9, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pu65w"]
+atlas = ExtResource("1_nb31s")
+region = Rect2(20, 0, 9, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nkwjh"]
+atlas = ExtResource("1_nb31s")
+region = Rect2(20, 0, 9, 16)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p57ug"]
 texture = ExtResource("1_p57ug")
@@ -13,6 +26,9 @@ texture_margin_bottom = 24.0
 [resource]
 default_font = ExtResource("2_nb31s")
 default_font_size = 18
+HSlider/icons/grabber = SubResource("AtlasTexture_f2x4c")
+HSlider/icons/grabber_disabled = SubResource("AtlasTexture_pu65w")
+HSlider/icons/grabber_highlight = SubResource("AtlasTexture_nkwjh")
 MarginContainer/constants/margin_bottom = 10
 MarginContainer/constants/margin_left = 10
 MarginContainer/constants/margin_right = 10

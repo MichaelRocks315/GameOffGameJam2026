@@ -3,18 +3,18 @@
 [ext_resource type="Theme" uid="uid://dycqh5g1nx7eu" path="res://themes/GameOff.tres" id="1_6mijq"]
 [ext_resource type="Script" uid="uid://djbe1i2r7lsw5" path="res://ui/main_menu/StartGameButton.cs" id="1_mu8pm"]
 [ext_resource type="Script" uid="uid://dwpwfcxvw8nl1" path="res://ui/main_menu/ExitButton.cs" id="1_uhj5c"]
-[ext_resource type="Texture2D" uid="uid://c0pq7jdgksrvl" path="res://assets/sprites/Goblin.png" id="4_w2r0d"]
+[ext_resource type="Texture2D" uid="uid://kl6hn3yy5oqi" path="res://assets/sprites/goby.png" id="4_xio0d"]
 [ext_resource type="Texture2D" uid="uid://d05wsopdrqo4t" path="res://assets/sprites/workstations.png" id="5_4e78x"]
 [ext_resource type="Texture2D" uid="uid://b5demfi6jcwaq" path="res://assets/broom.png" id="5_s4pem"]
 [ext_resource type="Texture2D" uid="uid://b88qylqxpm8am" path="res://assets/sprites/Kobold.png" id="6_s4pem"]
 [ext_resource type="Texture2D" uid="uid://b0w5sfnp7nudo" path="res://resources/potato.tres" id="6_xio0d"]
 [ext_resource type="Texture2D" uid="uid://dsly0bm3dfma2" path="res://resources/plate.tres" id="7_tf5ef"]
 [ext_resource type="Texture2D" uid="uid://dbdlvgmfd0juh" path="res://resources/burger_and_fries.tres" id="7_xio0d"]
-[ext_resource type="PackedScene" uid="uid://c1eq762vkxtoo" path="res://autoload/health_bar.tscn" id="8_tf5ef"]
+[ext_resource type="PackedScene" uid="uid://c1eq762vkxtoo" path="res://ui/user_interface/health_bar.tscn" id="8_tf5ef"]
 [ext_resource type="Texture2D" uid="uid://dw73rrjlh5jlb" path="res://resources/beef.tres" id="9_qao3l"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uuv0r"]
-atlas = ExtResource("4_w2r0d")
+atlas = ExtResource("4_xio0d")
 region = Rect2(0, 0, 16, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_espe2"]
@@ -94,11 +94,13 @@ grow_vertical = 2
 
 [node name="Label" type="Label" parent="Container" unique_id=607835235]
 layout_mode = 0
-offset_left = 72.0
-offset_top = 123.0
-offset_right = 303.0
-offset_bottom = 146.0
-text = "Assign employees to stations"
+offset_left = 73.0
+offset_top = 84.0
+offset_right = 365.0
+offset_bottom = 133.0
+text = "Assign employees to stations
+It takes a few seconds to assign"
+horizontal_alignment = 1
 
 [node name="Goblin" type="TextureRect" parent="Container/Label" unique_id=1256785882]
 layout_mode = 0
@@ -110,18 +112,27 @@ texture = SubResource("AtlasTexture_uuv0r")
 
 [node name="Workstations" type="TextureRect" parent="Container/Label" unique_id=613948991]
 layout_mode = 0
-offset_left = 286.0
-offset_top = -24.0
-offset_right = 428.0
-offset_bottom = 47.0
+offset_left = 321.0
+offset_top = -23.0
+offset_right = 463.0
+offset_bottom = 48.0
 texture = SubResource("AtlasTexture_espe2")
+
+[node name="Label6" type="Label" parent="Container" unique_id=1869672305]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 150.0
+offset_right = 481.0
+offset_bottom = 199.0
+text = "Possess Employees to fight angry customers"
+horizontal_alignment = 1
 
 [node name="Label4" type="Label" parent="Container" unique_id=1262580263]
 layout_mode = 0
-offset_left = 5.0
-offset_top = 193.0
-offset_right = 402.0
-offset_bottom = 259.0
+offset_left = 18.0
+offset_top = 187.0
+offset_right = 464.0
+offset_bottom = 262.0
 text = "Some stations need resources
 Some stations produce resources
 Other stations complete tasks in the restaurant"
@@ -177,10 +188,10 @@ texture = ExtResource("7_xio0d")
 
 [node name="Label2" type="Label" parent="Container" unique_id=2096412080]
 layout_mode = 0
-offset_left = 83.0
-offset_top = 314.0
-offset_right = 337.0
-offset_bottom = 337.0
+offset_left = 86.0
+offset_top = 304.0
+offset_right = 372.0
+offset_bottom = 327.0
 text = "Customers will come in and order"
 
 [node name="Kobold" type="TextureRect" parent="Container/Label2" unique_id=211615010]
@@ -193,18 +204,18 @@ texture = SubResource("AtlasTexture_cclyl")
 
 [node name="TextureRect2" type="TextureRect" parent="Container/Label2" unique_id=1104137766]
 layout_mode = 0
-offset_left = 286.0
-offset_top = -1.0
-offset_right = 342.0
-offset_bottom = 27.0
+offset_left = 297.0
+offset_top = -2.0
+offset_right = 353.0
+offset_bottom = 26.0
 texture = ExtResource("7_xio0d")
 
 [node name="Label3" type="Label" parent="Container" unique_id=2114164941]
 layout_mode = 0
 offset_left = 185.0
-offset_top = 373.0
+offset_top = 363.0
 offset_right = 439.0
-offset_bottom = 439.0
+offset_bottom = 438.0
 text = "Customers leave reviews.
 Five likes and you win!
 Five Dislikes and you lose!"
@@ -221,10 +232,10 @@ layout_mode = 2
 
 [node name="Label5" type="Label" parent="Container" unique_id=1710256979]
 layout_mode = 0
-offset_left = 5.0
-offset_top = 474.0
-offset_right = 464.0
-offset_bottom = 523.0
+offset_left = 6.0
+offset_top = 461.0
+offset_right = 465.0
+offset_bottom = 510.0
 text = "Reviews are based on order time,
  scared customers, and trash in the restaurant"
 horizontal_alignment = 1

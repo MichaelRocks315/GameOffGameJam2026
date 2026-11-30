@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using Godot;
 
 public partial class CustomerManager : CharacterManager
@@ -14,6 +16,9 @@ public partial class CustomerManager : CharacterManager
 	private readonly PackedScene playableScene = GD.Load<PackedScene>("res://scripts/npc/playable.tscn");
 	private readonly PackedScene trashScene = GD.Load<PackedScene>("res://scenes/trash.tscn");
 
+	//TODO this should dynamically be based on how many seats in the restaurant there are
+	private const int MAXCUSTOMERCOUNT = 16;
+	private Timer CustomerTimer;
 
 	public override void _Ready()
 	{
@@ -21,6 +26,13 @@ public partial class CustomerManager : CharacterManager
 		Spawns = Global.FindAllOfType<Spawn>(this);
 		Exits = Global.FindAllOfType<Exit>(this);
 		Stations = Global.FindAllOfType<CustomerStation>(this);
+
+		CustomerTimer = new Timer();
+		CustomerTimer.WaitTime = 15; //this is initial wait time
+		CustomerTimer.Autostart = false;
+		CustomerTimer.Timeout += () => _ = ManageCustomers();
+		AddChild(CustomerTimer);
+		CustomerTimer.Start();
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -94,6 +106,11 @@ public partial class CustomerManager : CharacterManager
 
 		//order timer in CustomerAI already decrements for that factor
 
+		//this is a jank solution to know if the timer ranout for this customer
+		if(character.Happiness < 3)
+		{
+			//Global.Instance.PopupText.DisplayPopup("Slow Service", Global.Instance.Player.GetNode<Node2D>("%DamageNumbersOrigin").GlobalPosition, false);
+		}
 
 		if (workstationManager.Trash > 2)
 		{
@@ -133,6 +150,34 @@ public partial class CustomerManager : CharacterManager
 		// GD.Print("Happiness " + character.Happiness.ToString());
 
 		workstationManager.WinLoseCondition();
+
+	}
+
+	public async Task ManageCustomers()
+	{	
+		int CustomerCount = GetTree().GetNodesInGroup(Global.NodeGroup.Customer.ToString()).Count;
+
+		if (CustomerCount >= MAXCUSTOMERCOUNT) { return; }
+
+		float SpawnChance = 1f - ((float)CustomerCount / MAXCUSTOMERCOUNT);
+		if (GD.Randf() <= SpawnChance)
+		{
+			int GroupSize = GD.RandRange(1, 4);
+			for (int i = 0; i < GroupSize; i++)
+			{
+				SpawnCustomer();
+
+				await ToSignal(
+				GetTree().CreateTimer(0.3),
+				SceneTreeTimer.SignalName.Timeout
+			);
+
+			}
+
+		}
+
+		CustomerTimer.WaitTime = GD.RandRange(15, 25);
+		CustomerTimer.Start();
 
 	}
 

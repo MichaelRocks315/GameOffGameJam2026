@@ -1,9 +1,26 @@
 [gd_scene format=3 uid="uid://cyyo3d8dlhuro"]
 
+[ext_resource type="Theme" uid="uid://dycqh5g1nx7eu" path="res://themes/GameOff.tres" id="1_b4b0p"]
+[ext_resource type="Shader" uid="uid://x7mh8kly4ea5" path="res://assets/shaders/BLURRY.gdshader" id="1_jbgdu"]
 [ext_resource type="Script" uid="uid://crkm2jl2nprj5" path="res://ui/pause_menu/Unpause.cs" id="1_mnjdh"]
+[ext_resource type="PackedScene" uid="uid://bbkrwnnqetgjb" path="res://ui/pause_menu/volume_slider.tscn" id="4_c3jo5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_le02u"]
+shader = ExtResource("1_jbgdu")
+shader_parameter/amount = 1.0000000475
 
 [node name="PauseMenu" type="Control" unique_id=1028359007]
 layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_b4b0p")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1471695700]
+material = SubResource("ShaderMaterial_le02u")
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -29,3 +46,144 @@ grow_vertical = 2
 layout_mode = 2
 text = "Resume"
 script = ExtResource("1_mnjdh")
+
+[node name="Sound" type="PanelContainer" parent="." unique_id=117852785]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1120.0
+offset_top = -604.0
+offset_right = -744.0
+offset_bottom = -469.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="Sound" unique_id=765745049]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Sound"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Sound" unique_id=1357477948]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 10
+
+[node name="Master" type="HBoxContainer" parent="Sound/VBoxContainer" unique_id=1857597263]
+visible = false
+layout_mode = 2
+
+[node name="Master" type="Label" parent="Sound/VBoxContainer/Master" unique_id=1626025365]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Master"
+
+[node name="MasterNumberLabel" type="Label" parent="Sound/VBoxContainer/Master" unique_id=705115885]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "1.0"
+
+[node name="SFX" type="HBoxContainer" parent="Sound/VBoxContainer" unique_id=594711258]
+layout_mode = 2
+
+[node name="SFXLabel" type="Label" parent="Sound/VBoxContainer/SFX" unique_id=846029389]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "SFX"
+
+[node name="volume_slider" parent="Sound/VBoxContainer/SFX" unique_id=557119661 instance=ExtResource("4_c3jo5")]
+layout_mode = 2
+BusName = "SFX"
+
+[node name="Music" type="HBoxContainer" parent="Sound/VBoxContainer" unique_id=1782136767]
+visible = false
+layout_mode = 2
+
+[node name="MusicLabel" type="Label" parent="Sound/VBoxContainer/Music" unique_id=1675371180]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Music"
+
+[node name="MusicNumberLabel" type="Label" parent="Sound/VBoxContainer/Music" unique_id=2049629610]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "1.0"
+
+[node name="Controls" type="PanelContainer" parent="." unique_id=59692135]
+layout_mode = 0
+offset_left = 690.0
+offset_top = 65.0
+offset_right = 1121.0
+offset_bottom = 296.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Controls" unique_id=1389093268]
+layout_mode = 2
+
+[node name="TopLabel" type="Label" parent="Controls/VBoxContainer" unique_id=122257052]
+layout_mode = 2
+text = "Controls:
+"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="Controls/VBoxContainer" unique_id=1256738421]
+layout_mode = 2
+text = "WASD to Move"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Controls/VBoxContainer" unique_id=1492182943]
+layout_mode = 2
+text = "SPACE to Possess and Unpossess"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="Controls/VBoxContainer" unique_id=748873802]
+layout_mode = 2
+text = "Left Click to Attack"
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="Controls/VBoxContainer" unique_id=1710362259]
+layout_mode = 2
+text = "Cursor to aim
+"
+horizontal_alignment = 1
+
+[node name="Tips" type="PanelContainer" parent="." unique_id=1387579041]
+layout_mode = 0
+offset_left = 691.0
+offset_top = 306.0
+offset_right = 1124.0
+offset_bottom = 537.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Tips" unique_id=1458322759]
+layout_mode = 2
+
+[node name="TopLabel" type="Label" parent="Tips/VBoxContainer" unique_id=1388155380]
+layout_mode = 2
+text = "Tips:
+"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="Tips/VBoxContainer" unique_id=462810402]
+layout_mode = 2
+text = "Cutting Board prepares potatoes and beef"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Tips/VBoxContainer" unique_id=1946718299]
+layout_mode = 2
+text = "Stovetop produces Burgers"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="Tips/VBoxContainer" unique_id=324927447]
+layout_mode = 2
+text = "Fryvat produces Fries"
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="Tips/VBoxContainer" unique_id=769473054]
+layout_mode = 2
+text = "Possess Employees to fight angry customers"
+horizontal_alignment = 1

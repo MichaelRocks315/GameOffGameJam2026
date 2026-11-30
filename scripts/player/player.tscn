@@ -80,4 +80,8 @@ shape = SubResource("CircleShape2D_kai5h")
 unique_name_in_owner = true
 position = Vector2(0, -16)
 
+[node name="DamageNumbersOrigin" type="Node2D" parent="." unique_id=931415216]
+unique_name_in_owner = true
+position = Vector2(0, -51)
+
 [editable path="PossessionArea"]
