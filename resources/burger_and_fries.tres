@@ -3,5 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://cr04fakdih5o" path="res://assets/sprites/Icons.png" id="1_g14bj"]
 
 [resource]
+resource_local_to_scene = true
 atlas = ExtResource("1_g14bj")
 region = Rect2(6, 6, 11, 5)

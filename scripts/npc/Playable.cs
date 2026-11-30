@@ -208,10 +208,23 @@ public partial class Playable : CharacterBody2D
 			?? (object)JobStateMachine?.Current
 			?? EnemyStateMachine?.Current;
 
+		Sprite2D orderIndicator = IndicatorManager.BurgerIndicator;
+		switch (orderType)
+		{
+			case OrderType.Fries:
+				orderIndicator = IndicatorManager.FriesIndicator;
+				break;
+
+			case OrderType.BurgerAndFries:
+				orderIndicator = IndicatorManager.BFIndicator;
+				break;
+		}
+
 		return state switch
 		{
 			CustomerAI.OrderAtStation => IndicatorManager.QuestionIndicator,
 			CustomerAI.EatingFood => IndicatorManager.EatingIndicator,
+			CustomerAI.WaitForOrder => orderIndicator,
 			EnemyAI.LookForTarget => IndicatorManager.QuestionIndicator,
 			EnemyAI.TrackTarget => IndicatorManager.ScaringIndicator,
 			_ => null,

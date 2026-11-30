@@ -7,11 +7,14 @@
 [ext_resource type="Script" uid="uid://cavb1pi3o7fq2" path="res://scripts/npc/IndicatorManager.cs" id="4_f44bn"]
 [ext_resource type="Texture2D" uid="uid://dka506tr7vka3" path="res://resources/possession.tres" id="5_f44bn"]
 [ext_resource type="Texture2D" uid="uid://rfhyehh1dxdn" path="res://resources/eating.tres" id="7_1pvk0"]
-[ext_resource type="Texture2D" uid="uid://77u3eoyqkp76" path="res://resources/question.tres" id="7_jr0h8"]
+[ext_resource type="Texture2D" uid="uid://dikhnighayrpo" path="res://resources/question.tres" id="7_jr0h8"]
 [ext_resource type="Texture2D" uid="uid://5j2idw8jjsku" path="res://resources/excla.tres" id="8_d1hd4"]
+[ext_resource type="Texture2D" uid="uid://dbdlvgmfd0juh" path="res://resources/burger_and_fries.tres" id="8_hkdf4"]
 [ext_resource type="Script" uid="uid://dea30go0u65so" path="res://scripts/npc/Hitbox.cs" id="8_spgf0"]
 [ext_resource type="Texture2D" uid="uid://doa7yjrhyvxhb" path="res://resources/scaring.tres" id="9_n4g7w"]
 [ext_resource type="Texture2D" uid="uid://cr04fakdih5o" path="res://assets/sprites/Icons.png" id="11_jr0h8"]
+[ext_resource type="Texture2D" uid="uid://dqmm0erw0fg8p" path="res://resources/burger.tres" id="12_471we"]
+[ext_resource type="Texture2D" uid="uid://bqk4cfvucbd5p" path="res://resources/fries.tres" id="13_hkdf4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_n4g7w"]
 resource_local_to_scene = true
@@ -126,7 +129,7 @@ animations = [{
 resource_local_to_scene = true
 size = Vector2(11, 3)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_471we"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_jr0h8"]
 resource_local_to_scene = true
 radius = 25.0
 
@@ -163,7 +166,7 @@ unique_name_in_owner = true
 position = Vector2(0, -16)
 
 [node name="Circle" parent="PossessionArea" index="0" unique_id=372965249]
-shape = SubResource("CircleShape2D_471we")
+shape = SubResource("CircleShape2D_jr0h8")
 
 [node name="WorkArea" type="Area2D" parent="." unique_id=2074416574]
 unique_name_in_owner = true
@@ -201,6 +204,18 @@ texture = ExtResource("9_n4g7w")
 [node name="JobIcon" type="Sprite2D" parent="IndicatorManager" unique_id=1721988856]
 unique_name_in_owner = true
 texture = SubResource("AtlasTexture_5uyc6")
+
+[node name="BurgerIndicator" type="Sprite2D" parent="IndicatorManager" unique_id=1421509854]
+unique_name_in_owner = true
+texture = ExtResource("12_471we")
+
+[node name="FriesIndicator" type="Sprite2D" parent="IndicatorManager" unique_id=1094804352]
+unique_name_in_owner = true
+texture = ExtResource("13_hkdf4")
+
+[node name="BFIndicator" type="Sprite2D" parent="IndicatorManager" unique_id=1279536151]
+unique_name_in_owner = true
+texture = ExtResource("8_hkdf4")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1372735255]
 unique_name_in_owner = true

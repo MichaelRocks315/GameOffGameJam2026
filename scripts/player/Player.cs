@@ -49,6 +49,9 @@ public partial class Player : CharacterBody2D
 		{
 			TileSet = Global.Instance.Main.GhostLayer.TileSet,
 			TileMapData = Global.Instance.Main.GhostLayer.TileMapData,
+			CollisionEnabled = false,
+			NavigationEnabled = false,
+			OcclusionEnabled = false,
 		};
 		Sprite.AddChild(GhostLayerCopy);
 
