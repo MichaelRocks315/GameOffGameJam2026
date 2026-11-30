@@ -187,3 +187,8 @@ horizontal_alignment = 1
 layout_mode = 2
 text = "Possess Employees to fight angry customers"
 horizontal_alignment = 1
+
+[node name="Label5" type="Label" parent="Tips/VBoxContainer" unique_id=1656838543]
+layout_mode = 2
+text = "Green HUD items are capped!"
+horizontal_alignment = 1
