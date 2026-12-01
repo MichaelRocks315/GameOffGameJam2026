@@ -257,13 +257,11 @@ public partial class Playable : CharacterBody2D
 
 	public void UpdateFacing()
 	{
-		Vector2 mousePos = GetGlobalMousePosition() - GlobalPosition;
 		if (IsPossessed)
 		{
-			const float deadzone = 5f;
-			if (Mathf.Abs(mousePos.X) < deadzone) return;
+			Vector2 aim = Global.Instance.Player.GetAim();
 
-			if (mousePos.X <= 0)
+			if (aim.X <= 0)
 			{
 				Sprite.FlipH = true;
 			}
@@ -285,7 +283,6 @@ public partial class Playable : CharacterBody2D
 				Sprite.FlipH = false;
 			}
 		}
-
 	}
 
 	public void FollowPath(double delta, Vector2? directTarget = null)

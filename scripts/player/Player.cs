@@ -29,6 +29,12 @@ public partial class Player : CharacterBody2D
 	private Vector2 attackOriginalPos;
 	private float attackRadius;
 
+	// controller support
+	private float gap = 150f;
+	private float deadzone = 0.2f;
+	private bool usingController = false;
+	private Vector2 prevAim = Vector2.Zero;
+
 	public override void _EnterTree()
 	{
 		base._EnterTree();
@@ -67,6 +73,51 @@ public partial class Player : CharacterBody2D
 		}
 	}
 
+	public override void _Input(InputEvent @event)
+	{
+		switch (@event)
+		{
+			case InputEventMouseMotion:
+			case InputEventMouseButton:
+				usingController = false;
+				break;
+			case InputEventJoypadButton:
+				usingController = true;
+				break;
+			case InputEventJoypadMotion motion when Mathf.Abs(motion.AxisValue) > deadzone:
+				usingController = true;
+				break;
+		}
+		// this line from my idle game to prevent memory leak
+		// trigger GC (memory leak https://github.com/godotengine/godot/issues/78065)
+		@event.Dispose();
+	}
+
+	public Vector2 GetAimPosition()
+	{
+		if (usingController)
+		{
+			Vector2 input_dir = Input.GetVector(
+				Global.UserControls.MoveLeft.ToString(),
+				Global.UserControls.MoveRight.ToString(),
+				Global.UserControls.MoveUp.ToString(),
+				Global.UserControls.MoveDown.ToString(),
+				deadzone
+			);
+			if (input_dir != Vector2.Zero)
+				prevAim = input_dir.Normalized();
+
+			return GlobalPosition + prevAim * gap;
+		}
+
+		return GetGlobalMousePosition();
+	}
+
+	public Vector2 GetAim()
+	{
+		return GlobalPosition.DirectionTo(GetAimPosition());
+	}
+
 	public override void _PhysicsProcess(double delta)
 	{
 		PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
@@ -77,10 +128,10 @@ public partial class Player : CharacterBody2D
 
 		// movement
 		Vector2 input_dir = Input.GetVector(
-			Global.UserControls.MoveDown.ToString(),
+			Global.UserControls.MoveLeft.ToString(),
 			 Global.UserControls.MoveRight.ToString(),
 			Global.UserControls.MoveUp.ToString(),
-			Global.UserControls.MoveLeft.ToString()
+			Global.UserControls.MoveDown.ToString()
 		);
 
 		if (input_dir != Vector2.Zero)
@@ -100,8 +151,8 @@ public partial class Player : CharacterBody2D
 		}
 		this.MoveAndSlide();
 
-		// make character aim at mouse
-		Vector2 mousePos = GetGlobalMousePosition() - GlobalPosition;
+		// make character aim at mouse / controller
+		Vector2 mousePos = GetAim();
 		Vector2 aim = mousePos.Normalized();
 		if (mousePos == Vector2.Zero)
 		{

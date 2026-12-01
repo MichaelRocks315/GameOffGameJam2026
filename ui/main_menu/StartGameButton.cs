@@ -7,6 +7,7 @@ public partial class StartGameButton : Button
 	public override void _Ready()
 	{
 		this.Pressed += OnPressed;
+		GrabFocus();
 	}
 
 	private void OnPressed()
