@@ -28,6 +28,7 @@ public partial class Main : Node2D
 		Global.Instance.AttachMain(this);
 
 		UserInterface.Instance.Logic = this;
+		UserInterface.Instance.Show();
 
 		PlayableLayer = GetNode<PlayableLayer>("%PlayableLayer");
 		GhostLayer = GetNode<TileMapLayer>("%GhostLayer");
