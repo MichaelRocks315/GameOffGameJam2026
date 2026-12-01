@@ -49,4 +49,14 @@ public partial class SeatsManager : Node2D
 		}
 		return false;
 	}
+
+	public void RemoveFromSeat(Playable character)
+	{
+		foreach (Seat seat in Seats)
+		{
+			if (seat.character == character)
+				seat.character = null;
+		}
+		character.IsSeated = false;
+	}
 }

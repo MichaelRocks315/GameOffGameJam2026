@@ -53,6 +53,8 @@ public partial class CustomerStation : StaticBody2D
 	public void RemoveCustomer(Playable character)
 	{
 		currentCustomers.Remove(character);
+		SeatsManager.RemoveFromSeat(character);
+		if (character.CustomerStation == this) character.CustomerStation = null;
 		character.QuitCustomerAI();
 	}
 
