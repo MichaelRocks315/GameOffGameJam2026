@@ -67,23 +67,25 @@ texture = SubResource("AtlasTexture_qq81q")
 [node name="AGameByText" type="Label" parent="." unique_id=569227537]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 414.28674
-offset_top = 168.17581
+offset_left = 414.2867
+offset_top = 65.629585
 offset_right = 1351.2867
-offset_bottom = 218.17581
+offset_bottom = 168.62958
 scale = Vector2(0.69338375, 0.69338375)
 theme_override_font_sizes/font_size = 41
-text = "A Game by BagelBox"
+text = "A Game by 
+Drew-1771, BagelBox, 
+and M1tchH"
 horizontal_alignment = 1
 
 [node name="BagelBox" type="TextureRect" parent="AGameByText" unique_id=481350053]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(512, 512)
 layout_mode = 0
-offset_left = 210.66646
-offset_top = 22.254211
-offset_right = 722.66644
-offset_bottom = 534.2542
+offset_left = 212.96518
+offset_top = 141.97675
+offset_right = 724.9652
+offset_bottom = 653.97675
 size_flags_horizontal = 4
 size_flags_vertical = 4
 texture = ExtResource("2_gplpo")
