@@ -11,7 +11,6 @@ script = ExtResource("1_pjpiv")
 [node name="Hud" parent="." unique_id=46260002 instance=ExtResource("2_402pk")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 128)
-offset_right = 0.0
 offset_bottom = 128.0
 
 [node name="Debug" parent="." unique_id=800142232 instance=ExtResource("3_h1gkh")]

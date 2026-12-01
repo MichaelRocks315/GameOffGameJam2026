@@ -61,6 +61,7 @@ namespace game.ui.user_interface
 		public override void _EnterTree()
 		{
 			Instance = this;
+			Hide();
 		}
 
 		// Called when the node enters the scene tree for the first time.

@@ -16,9 +16,9 @@ public partial class Hud : Control
 	public RichTextLabel DishesCountLabel;
 	public RichTextLabel FriesCountLabel;
 	public RichTextLabel OrderCountLabel;
-	public Label PotatoCountLabel;
-	public Label BeefCountLabel;
-	public Label TrashCountLabel;
+	public RichTextLabel PotatoCountLabel;
+	public RichTextLabel BeefCountLabel;
+	public RichTextLabel TrashCountLabel;
 
 	private WorkstationManager StationManager => Global.Instance.Main.WorkstationManager;
 
@@ -57,9 +57,9 @@ public partial class Hud : Control
 		DishesCountLabel = this.GetNode<RichTextLabel>("%DishesCount");
 		FriesCountLabel = this.GetNode<RichTextLabel>("%FriesCount");
 		OrderCountLabel = this.GetNode<RichTextLabel>("%OrderCount");
-		BeefCountLabel = this.GetNode<Label>("%BeefCount");
-		PotatoCountLabel = this.GetNode<Label>("%PotatoCount");
-		TrashCountLabel = this.GetNode<Label>("%TrashCount");
+		BeefCountLabel = this.GetNode<RichTextLabel>("%BeefCount");
+		PotatoCountLabel = this.GetNode<RichTextLabel>("%PotatoCount");
+		TrashCountLabel = this.GetNode<RichTextLabel>("%TrashCount");
 
 		HealthBar = this.GetNode<TextureRect>("%HealthBar");
 		// Hide();

@@ -3,27 +3,8 @@
 [ext_resource type="Theme" uid="uid://dycqh5g1nx7eu" path="res://themes/GameOff.tres" id="1_6mijq"]
 [ext_resource type="Script" uid="uid://djbe1i2r7lsw5" path="res://ui/main_menu/StartGameButton.cs" id="1_mu8pm"]
 [ext_resource type="Script" uid="uid://dwpwfcxvw8nl1" path="res://ui/main_menu/ExitButton.cs" id="1_uhj5c"]
-[ext_resource type="Texture2D" uid="uid://kl6hn3yy5oqi" path="res://assets/sprites/goby.png" id="4_xio0d"]
-[ext_resource type="Texture2D" uid="uid://d05wsopdrqo4t" path="res://assets/sprites/workstations.png" id="5_4e78x"]
-[ext_resource type="Texture2D" uid="uid://b5demfi6jcwaq" path="res://assets/broom.png" id="5_s4pem"]
-[ext_resource type="Texture2D" uid="uid://b88qylqxpm8am" path="res://assets/sprites/Kobold.png" id="6_s4pem"]
-[ext_resource type="Texture2D" uid="uid://b0w5sfnp7nudo" path="res://resources/potato.tres" id="6_xio0d"]
-[ext_resource type="Texture2D" uid="uid://dsly0bm3dfma2" path="res://resources/plate.tres" id="7_tf5ef"]
-[ext_resource type="Texture2D" uid="uid://dbdlvgmfd0juh" path="res://resources/burger_and_fries.tres" id="7_xio0d"]
-[ext_resource type="PackedScene" uid="uid://c1eq762vkxtoo" path="res://ui/user_interface/health_bar.tscn" id="8_tf5ef"]
-[ext_resource type="Texture2D" uid="uid://dw73rrjlh5jlb" path="res://resources/beef.tres" id="9_qao3l"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_uuv0r"]
-atlas = ExtResource("4_xio0d")
-region = Rect2(0, 0, 16, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_espe2"]
-atlas = ExtResource("5_4e78x")
-region = Rect2(0, 0, 64, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cclyl"]
-atlas = ExtResource("6_s4pem")
-region = Rect2(0, 0, 16, 32)
+[ext_resource type="Texture2D" uid="uid://cmyeyhtufs22a" path="res://assets/sprites/TYitle_screen.png" id="2_tf5ef"]
+[ext_resource type="Script" uid="uid://dismoyry8j64s" path="res://ui/main_menu/TutorialButton.cs" id="3_tf5ef"]
 
 [node name="MainMenu" type="Control" unique_id=152384580]
 layout_mode = 3
@@ -43,15 +24,25 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.27387273, 0.27387273, 0.27387273, 1)
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=808311153]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_tf5ef")
+
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=348696346]
 custom_minimum_size = Vector2(200, 300)
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_top = -150.0
-offset_right = 300.0
-offset_bottom = 150.0
+offset_left = 709.0
+offset_top = 58.0
+offset_right = 1019.0
+offset_bottom = 378.0
 grow_vertical = 2
 theme_override_constants/margin_left = 100
 
@@ -59,13 +50,20 @@ theme_override_constants/margin_left = 100
 custom_minimum_size = Vector2(200, 300)
 layout_mode = 2
 
-[node name="StartGame" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1719749514]
+[node name="Tutorial" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1719749514]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-text = "Start Game"
+text = "Tutorial"
+script = ExtResource("3_tf5ef")
+
+[node name="Start" type="Button" parent="MarginContainer/VBoxContainer" unique_id=2021316655]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "Start"
 script = ExtResource("1_mu8pm")
 
 [node name="Settings" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1517445320]
+visible = false
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 disabled = true
@@ -77,165 +75,3 @@ layout_mode = 2
 text = "Exit
 "
 script = ExtResource("1_uhj5c")
-
-[node name="Container" type="Control" parent="." unique_id=1927882876]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -250.0
-offset_right = 484.0
-offset_bottom = 254.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="Container" unique_id=607835235]
-layout_mode = 0
-offset_left = 73.0
-offset_top = 84.0
-offset_right = 365.0
-offset_bottom = 133.0
-text = "Assign employees to stations
-It takes a few seconds to assign"
-horizontal_alignment = 1
-
-[node name="Goblin" type="TextureRect" parent="Container/Label" unique_id=1256785882]
-layout_mode = 0
-offset_left = -75.0
-offset_top = -48.0
-offset_right = -18.0
-offset_bottom = 55.5
-texture = SubResource("AtlasTexture_uuv0r")
-
-[node name="Workstations" type="TextureRect" parent="Container/Label" unique_id=613948991]
-layout_mode = 0
-offset_left = 321.0
-offset_top = -23.0
-offset_right = 463.0
-offset_bottom = 48.0
-texture = SubResource("AtlasTexture_espe2")
-
-[node name="Label6" type="Label" parent="Container" unique_id=1869672305]
-layout_mode = 0
-offset_left = 22.0
-offset_top = 150.0
-offset_right = 481.0
-offset_bottom = 199.0
-text = "Possess Employees to fight angry customers"
-horizontal_alignment = 1
-
-[node name="Label4" type="Label" parent="Container" unique_id=1262580263]
-layout_mode = 0
-offset_left = 18.0
-offset_top = 187.0
-offset_right = 464.0
-offset_bottom = 262.0
-text = "Some stations need resources
-Some stations produce resources
-Other stations complete tasks in the restaurant"
-horizontal_alignment = 1
-
-[node name="TextureRect" type="TextureRect" parent="Container/Label4" unique_id=478302889]
-layout_mode = 0
-offset_left = 455.0
-offset_top = 35.0
-offset_right = 495.0
-offset_bottom = 99.0
-texture = ExtResource("5_s4pem")
-
-[node name="TextureRect3" type="TextureRect" parent="Container/Label4" unique_id=1750327735]
-layout_mode = 0
-offset_left = 369.0
-offset_top = 2.0
-offset_right = 389.0
-offset_bottom = 22.0
-texture = ExtResource("9_qao3l")
-
-[node name="TextureRect2" type="TextureRect" parent="Container/Label4" unique_id=49552414]
-layout_mode = 0
-offset_left = 401.0
-offset_top = 3.0
-offset_right = 420.0
-offset_bottom = 22.0
-texture = ExtResource("6_xio0d")
-
-[node name="TextureRect4" type="TextureRect" parent="Container/Label4" unique_id=218755451]
-layout_mode = 0
-offset_left = 430.0
-offset_top = 1.0
-offset_right = 452.0
-offset_bottom = 23.0
-texture = ExtResource("7_tf5ef")
-
-[node name="TextureRect5" type="TextureRect" parent="Container/Label4" unique_id=1540396115]
-layout_mode = 0
-offset_left = 380.0
-offset_top = 28.0
-offset_right = 402.0
-offset_bottom = 50.0
-texture = ExtResource("7_tf5ef")
-
-[node name="TextureRect6" type="TextureRect" parent="Container/Label4" unique_id=1484538858]
-layout_mode = 0
-offset_left = 406.0
-offset_top = 30.0
-offset_right = 442.0
-offset_bottom = 48.0
-texture = ExtResource("7_xio0d")
-
-[node name="Label2" type="Label" parent="Container" unique_id=2096412080]
-layout_mode = 0
-offset_left = 86.0
-offset_top = 304.0
-offset_right = 372.0
-offset_bottom = 327.0
-text = "Customers will come in and order"
-
-[node name="Kobold" type="TextureRect" parent="Container/Label2" unique_id=211615010]
-layout_mode = 0
-offset_left = -63.0
-offset_top = -44.0
-offset_right = -14.0
-offset_bottom = 54.0
-texture = SubResource("AtlasTexture_cclyl")
-
-[node name="TextureRect2" type="TextureRect" parent="Container/Label2" unique_id=1104137766]
-layout_mode = 0
-offset_left = 297.0
-offset_top = -2.0
-offset_right = 353.0
-offset_bottom = 26.0
-texture = ExtResource("7_xio0d")
-
-[node name="Label3" type="Label" parent="Container" unique_id=2114164941]
-layout_mode = 0
-offset_left = 185.0
-offset_top = 363.0
-offset_right = 439.0
-offset_bottom = 438.0
-text = "Customers leave reviews.
-Five likes and you win!
-Five Dislikes and you lose!"
-
-[node name="PanelContainer" type="PanelContainer" parent="Container/Label3" unique_id=1921540804]
-layout_mode = 0
-offset_left = -191.0
-offset_top = -1.0
-offset_right = -11.0
-offset_bottom = 59.0
-
-[node name="HealthBar" parent="Container/Label3/PanelContainer" unique_id=15386140 instance=ExtResource("8_tf5ef")]
-layout_mode = 2
-
-[node name="Label5" type="Label" parent="Container" unique_id=1710256979]
-layout_mode = 0
-offset_left = 6.0
-offset_top = 461.0
-offset_right = 465.0
-offset_bottom = 510.0
-text = "Reviews are based on order time,
- scared customers, and trash in the restaurant"
-horizontal_alignment = 1

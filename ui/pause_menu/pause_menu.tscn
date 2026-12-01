@@ -143,12 +143,12 @@ horizontal_alignment = 1
 
 [node name="Label3" type="Label" parent="Controls/VBoxContainer" unique_id=748873802]
 layout_mode = 2
-text = "Left Click to Attack"
+text = "LEFT CLICK to Attack (While Possessing)"
 horizontal_alignment = 1
 
 [node name="Label4" type="Label" parent="Controls/VBoxContainer" unique_id=1710362259]
 layout_mode = 2
-text = "Cursor to aim
+text = "CURSOR to aim
 "
 horizontal_alignment = 1
 

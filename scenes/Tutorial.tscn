@@ -1,0 +1,248 @@
+[gd_scene format=3 uid="uid://b6rdtladdy86n"]
+
+[ext_resource type="Theme" uid="uid://dycqh5g1nx7eu" path="res://themes/GameOff.tres" id="1_hf6er"]
+[ext_resource type="Script" uid="uid://djbe1i2r7lsw5" path="res://ui/main_menu/StartGameButton.cs" id="2_calcg"]
+[ext_resource type="Script" uid="uid://dwpwfcxvw8nl1" path="res://ui/main_menu/ExitButton.cs" id="3_lyiqi"]
+[ext_resource type="Texture2D" uid="uid://kl6hn3yy5oqi" path="res://assets/sprites/goby.png" id="4_l206y"]
+[ext_resource type="Texture2D" uid="uid://d05wsopdrqo4t" path="res://assets/sprites/workstations.png" id="5_ei5ly"]
+[ext_resource type="Texture2D" uid="uid://b5demfi6jcwaq" path="res://assets/broom.png" id="6_m6ekv"]
+[ext_resource type="Texture2D" uid="uid://dw73rrjlh5jlb" path="res://resources/beef.tres" id="7_cjgls"]
+[ext_resource type="Texture2D" uid="uid://b0w5sfnp7nudo" path="res://resources/potato.tres" id="8_f11s7"]
+[ext_resource type="Texture2D" uid="uid://dsly0bm3dfma2" path="res://resources/plate.tres" id="9_wl8cv"]
+[ext_resource type="Texture2D" uid="uid://cr04fakdih5o" path="res://assets/sprites/Icons.png" id="10_npjuv"]
+[ext_resource type="Texture2D" uid="uid://b88qylqxpm8am" path="res://assets/sprites/Kobold.png" id="11_v5f6i"]
+[ext_resource type="PackedScene" uid="uid://c1eq762vkxtoo" path="res://ui/user_interface/health_bar.tscn" id="12_jw24r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_feaue"]
+atlas = ExtResource("4_l206y")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_210s6"]
+atlas = ExtResource("5_ei5ly")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5qvs7"]
+resource_local_to_scene = true
+atlas = ExtResource("10_npjuv")
+region = Rect2(6, 6, 11, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qbchm"]
+atlas = ExtResource("11_v5f6i")
+region = Rect2(0, 0, 16, 32)
+
+[node name="Tutorial" type="Control" unique_id=1340394797]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_hf6er")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=178394465]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.27387273, 0.27387273, 0.27387273, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1270569509]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 708.0
+offset_top = -71.0
+offset_right = 1018.0
+offset_bottom = 249.0
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=796039904]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+
+[node name="StartGame" type="Button" parent="MarginContainer/VBoxContainer" unique_id=720513712]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "Start Game"
+script = ExtResource("2_calcg")
+
+[node name="Settings" type="Button" parent="MarginContainer/VBoxContainer" unique_id=653869253]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+disabled = true
+text = "Settings"
+
+[node name="Exit" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1834366927]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "Exit
+"
+script = ExtResource("3_lyiqi")
+
+[node name="Container" type="Control" parent="." unique_id=448016254]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -481.99997
+offset_top = -255.0
+offset_right = 22.0
+offset_bottom = 248.99994
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.0012292, 1.0012292)
+
+[node name="Label" type="Label" parent="Container" unique_id=318772584]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 84.0
+offset_right = 365.0
+offset_bottom = 133.0
+text = "Assign employees to stations
+It takes a few seconds to assign"
+horizontal_alignment = 1
+
+[node name="Goblin" type="TextureRect" parent="Container/Label" unique_id=1841328886]
+layout_mode = 0
+offset_left = -75.0
+offset_top = -48.0
+offset_right = -18.0
+offset_bottom = 55.5
+texture = SubResource("AtlasTexture_feaue")
+
+[node name="Workstations" type="TextureRect" parent="Container/Label" unique_id=2015330284]
+layout_mode = 0
+offset_left = 321.0
+offset_top = -23.0
+offset_right = 463.0
+offset_bottom = 48.0
+texture = SubResource("AtlasTexture_210s6")
+
+[node name="Label6" type="Label" parent="Container" unique_id=1409245773]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 150.0
+offset_right = 481.0
+offset_bottom = 199.0
+text = "Possess Employees to fight angry customers"
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="Container" unique_id=1180268231]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 187.0
+offset_right = 464.0
+offset_bottom = 262.0
+text = "Some stations need resources
+Some stations produce resources
+Other stations complete tasks in the restaurant"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Container/Label4" unique_id=1580212502]
+layout_mode = 0
+offset_left = 455.0
+offset_top = 35.0
+offset_right = 495.0
+offset_bottom = 99.0
+texture = ExtResource("6_m6ekv")
+
+[node name="TextureRect3" type="TextureRect" parent="Container/Label4" unique_id=1928642282]
+layout_mode = 0
+offset_left = 369.0
+offset_top = 2.0
+offset_right = 389.0
+offset_bottom = 22.0
+texture = ExtResource("7_cjgls")
+
+[node name="TextureRect2" type="TextureRect" parent="Container/Label4" unique_id=378705743]
+layout_mode = 0
+offset_left = 401.0
+offset_top = 3.0
+offset_right = 420.0
+offset_bottom = 22.0
+texture = ExtResource("8_f11s7")
+
+[node name="TextureRect4" type="TextureRect" parent="Container/Label4" unique_id=876397516]
+layout_mode = 0
+offset_left = 430.0
+offset_top = 1.0
+offset_right = 452.0
+offset_bottom = 23.0
+texture = ExtResource("9_wl8cv")
+
+[node name="TextureRect5" type="TextureRect" parent="Container/Label4" unique_id=1313045456]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 28.0
+offset_right = 402.0
+offset_bottom = 50.0
+texture = ExtResource("9_wl8cv")
+
+[node name="TextureRect6" type="TextureRect" parent="Container/Label4" unique_id=1560002902]
+layout_mode = 0
+offset_left = 406.0
+offset_top = 30.0
+offset_right = 442.0
+offset_bottom = 48.0
+texture = SubResource("AtlasTexture_5qvs7")
+
+[node name="Label2" type="Label" parent="Container" unique_id=711399435]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 304.0
+offset_right = 372.0
+offset_bottom = 327.0
+text = "Customers will come in and order"
+
+[node name="Kobold" type="TextureRect" parent="Container/Label2" unique_id=233622997]
+layout_mode = 0
+offset_left = -63.0
+offset_top = -44.0
+offset_right = -14.0
+offset_bottom = 54.0
+texture = SubResource("AtlasTexture_qbchm")
+
+[node name="TextureRect2" type="TextureRect" parent="Container/Label2" unique_id=734653698]
+layout_mode = 0
+offset_left = 297.0
+offset_top = -2.0
+offset_right = 353.0
+offset_bottom = 26.0
+texture = SubResource("AtlasTexture_5qvs7")
+
+[node name="Label3" type="Label" parent="Container" unique_id=1499060881]
+layout_mode = 0
+offset_left = 185.0
+offset_top = 363.0
+offset_right = 439.0
+offset_bottom = 438.0
+text = "Customers leave reviews.
+Five likes and you win!
+Five Dislikes and you lose!"
+
+[node name="PanelContainer" type="PanelContainer" parent="Container/Label3" unique_id=1791392731]
+layout_mode = 0
+offset_left = -191.0
+offset_top = -1.0
+offset_right = -11.0
+offset_bottom = 59.0
+
+[node name="HealthBar" parent="Container/Label3/PanelContainer" unique_id=15386140 instance=ExtResource("12_jw24r")]
+layout_mode = 2
+
+[node name="Label5" type="Label" parent="Container" unique_id=326055292]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 461.0
+offset_right = 465.0
+offset_bottom = 510.0
+text = "Reviews are based on order time,
+ scared customers, and trash in the restaurant"
+horizontal_alignment = 1

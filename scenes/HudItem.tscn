@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b2qloe3qq0s53"]
+
+[ext_resource type="Texture2D" uid="uid://cr04fakdih5o" path="res://assets/sprites/Icons.png" id="1_1hlo7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_innov"]
+atlas = ExtResource("1_1hlo7")
+region = Rect2(12, 0, 5, 5)
+
+[node name="HudItem" type="HBoxContainer" unique_id=1824953027]
+custom_minimum_size = Vector2(16, 16)
+
+[node name="HudPhoto" type="TextureRect" parent="." unique_id=1311351493]
+layout_mode = 2
+texture = SubResource("AtlasTexture_innov")
+expand_mode = 2
+
+[node name="Count" type="RichTextLabel" parent="." unique_id=1437472950]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+custom_maximum_size = Vector2(64, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+text = "Orders"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1

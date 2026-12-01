@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://b4g60gkoj7yli"]
+
+[ext_resource type="Theme" uid="uid://dycqh5g1nx7eu" path="res://themes/GameOff.tres" id="1_io7xl"]
+[ext_resource type="Texture2D" uid="uid://b8n4nrfnbjmua" path="res://bagel_box/BagelBox.png" id="2_gplpo"]
+[ext_resource type="Script" uid="uid://dgbbt86oxoxlh" path="res://scripts/ThanksForPlaying.cs" id="2_io7xl"]
+[ext_resource type="Texture2D" uid="uid://cmyeyhtufs22a" path="res://assets/sprites/TYitle_screen.png" id="3_lb54g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qq81q"]
+atlas = ExtResource("3_lb54g")
+region = Rect2(166, 2, 147, 84)
+
+[node name="ThanksForPlaying" type="Control" unique_id=129967426]
+layout_mode = 3
+anchors_preset = 0
+scale = Vector2(0.24379249, 0.24379249)
+theme = ExtResource("1_io7xl")
+script = ExtResource("2_io7xl")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=891801637]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -467.32327
+offset_top = -409.31073
+offset_right = 469.67673
+offset_bottom = 209.68927
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="ThankYouForPlaying" type="Label" parent="VBoxContainer" unique_id=247200378]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 82
+text = "Thank You For Playing"
+horizontal_alignment = 1
+
+[node name="TYFPTimer" type="Timer" parent="VBoxContainer/ThankYouForPlaying" unique_id=1232450312]
+unique_name_in_owner = true
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[node name="TitleText" type="Label" parent="VBoxContainer" unique_id=1759916209]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 135
+text = "Ghost Kitchen"
+horizontal_alignment = 1
+
+[node name="TitleTimer" type="Timer" parent="VBoxContainer/TitleText" unique_id=1034287541]
+unique_name_in_owner = true
+wait_time = 6.0
+one_shot = true
+autostart = true
+
+[node name="Title" type="TextureRect" parent="VBoxContainer" unique_id=210810548]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 2
+texture = SubResource("AtlasTexture_qq81q")
+
+[node name="AGameByText" type="Label" parent="." unique_id=569227537]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 414.28674
+offset_top = 168.17581
+offset_right = 1351.2867
+offset_bottom = 218.17581
+scale = Vector2(0.69338375, 0.69338375)
+theme_override_font_sizes/font_size = 41
+text = "A Game by BagelBox"
+horizontal_alignment = 1
+
+[node name="BagelBox" type="TextureRect" parent="AGameByText" unique_id=481350053]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(512, 512)
+layout_mode = 0
+offset_left = 210.66646
+offset_top = 22.254211
+offset_right = 722.66644
+offset_bottom = 534.2542
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_gplpo")
+
+[node name="ImageTimer" type="Timer" parent="AGameByText/BagelBox" unique_id=1484243809]
+unique_name_in_owner = true
+wait_time = 11.0
+one_shot = true
+autostart = true
+
+[node name="GameByTimer" type="Timer" parent="AGameByText" unique_id=709785671]
+unique_name_in_owner = true
+wait_time = 9.0
+one_shot = true
+autostart = true

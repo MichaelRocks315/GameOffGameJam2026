@@ -79,11 +79,13 @@ public partial class WorkstationManager : CharacterManager
 			case Workstation.Type.Burger:
 				Burgers++;
 				Dishes--;
+				Beef--;
 				//Inventory--;
 				break;
 
 			case Workstation.Type.Fries:
 				Fries++;
+				Potatoes--;
 				//Inventory--;
 				break;
 
@@ -179,14 +181,20 @@ public partial class WorkstationManager : CharacterManager
 
 	public void WinLoseCondition()
 	{
-		if (Likes > ScoreToWin)
+		bool playerWon = Likes >= ScoreToWin;
+		if (!playerWon && Dislikes < ScoreToWin)
 		{
-			//win
-			GD.Print("You Win!");
+			return;
 		}
-		else if (Dislikes > ScoreToWin)
-		{
-			GD.Print("You Lose!");
-		}
+
+		var packedScene = GD.Load<PackedScene>("res://scenes/win_screen.tscn");
+		var newScene = packedScene.Instantiate<WinScreen>();
+
+		GetTree().Root.AddChild(newScene);
+
+		GetTree().CurrentScene.QueueFree();
+		GetTree().CurrentScene = newScene;
+
+		newScene.Init(playerWon);
 	}
 }
