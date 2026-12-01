@@ -78,6 +78,7 @@ public partial class CustomerManager : CharacterManager
 
 	public void DespawnCustomer(Playable character)
 	{
+		character.CustomerStation?.RemoveCustomer(character);
 		Characters.Remove(character);
 		if (character.IsQueuedForDeletion()) return;
 		character.QueueFree();
