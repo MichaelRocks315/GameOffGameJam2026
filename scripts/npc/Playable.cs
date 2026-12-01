@@ -32,6 +32,8 @@ public partial class Playable : CharacterBody2D
 	public bool Possessable { get; set; } = true;
 	[Export]
 	public bool Workable { get; set; } = true;
+	[Export]
+	public bool Scareable { get; set; } = true;
 	[ExportGroup("Stats")]
 	[Export]
 	public int MaxHealth { get; private set; } = 100;
@@ -76,7 +78,6 @@ public partial class Playable : CharacterBody2D
 	public OrderType orderType { get; set; } = OrderType.Burger;
 	public bool Despawn { get; set; } = false;
 	public bool ReadyToDie { get; set; } = false;
-	public bool EndShift { get; set; } = false;
 	public int Happiness = 3;
 
 	// nodes
@@ -136,6 +137,7 @@ public partial class Playable : CharacterBody2D
 			case Type.Enemy:
 				Workable = false;
 				Possessable = false;
+				Scareable = false;
 				Speed = 50;
 				MaxHealth = 3;
 				break;
@@ -186,34 +188,37 @@ public partial class Playable : CharacterBody2D
 		// walking out of store and despawning
 		if (Despawn)
 		{
-			FollowPath(delta);
+			bool despawnme = false;
+			Vector2I ExitTile = playableLayer.TileAt(Global.Instance.Main.WorkstationManager.Exits[0].GlobalPosition);
 			if (NavigationPath.Count == 0)
+			{
+				NavigationPath = playableLayer.FindPath(CurrentGridPosition, ExitTile);
+				if (NavigationPath.Count == 0)
+				{
+					despawnme = true;
+				}
+			}
+
+			FollowPath(delta);
+
+			if (CurrentGridPosition == ExitTile)
+			{
+				despawnme = true;
+			}
+
+			if (despawnme)
 			{
 				if (IsQueuedForDeletion()) return;
 				QueueFree();
-			}
-		}
-		// serving a customer, finish and then end shift
-		if (EndShift)
-		{
-			if (!(JobStateMachine?.Current is EmployeeAI.ServeCustomer))
-			{
-				ShiftEnd();
 			}
 		}
 	}
 
 	public void ShiftEnd()
 	{
-		if (JobStateMachine?.Current is EmployeeAI.ServeCustomer)
-		{
-			EndShift = true;
-			return;
-		}
 		if (IsInstanceValid(Timecard) && !Timecard.IsQueuedForDeletion())
 		{
 			Timecard.ClockOut();
-
 		}
 		Global.Instance.Main.WorkstationManager.DespawnEmployee(this);
 	}
@@ -387,7 +392,7 @@ public partial class Playable : CharacterBody2D
 	{
 		GetNode<Sprite2D>("%JobIcon").Show();
 		GetNode<Sprite2D>("%JobIcon").Texture = icon as Texture2D;
-		Timecard.UpdateJobIcon(icon);
+		if (IsInstanceValid(Timecard)) Timecard.UpdateJobIcon(icon);
 	}
 
 	public void PathfindWorkstation()
@@ -432,6 +437,12 @@ public partial class Playable : CharacterBody2D
 		// logic
 		IsPossessed = true;
 		JobStateMachine?.Reset();
+
+		if (JobStateMachine?.Current is EmployeeAI.ServeCustomer)
+		{
+			Global.Instance.Main.CustomerManager.Orders.Enqueue(((EmployeeAI.ServeCustomer)character.JobStateMachine.Current).context.Customer);
+		}
+
 		NavigationPath.Clear();
 
 		//visuals

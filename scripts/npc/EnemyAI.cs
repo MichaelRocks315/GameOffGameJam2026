@@ -108,7 +108,7 @@ public partial class EnemyAI : Node2D
 		{
 			foreach (Playable playable in source)
 			{
-				if (IsValidCandidate(playable, rangeSq))
+				if (IsValidCandidate(playable, rangeSq) && playable.Scareable)
 				{
 					candidates.Add(playable);
 				}

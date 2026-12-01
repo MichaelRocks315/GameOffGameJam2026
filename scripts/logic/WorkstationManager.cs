@@ -141,13 +141,14 @@ public partial class WorkstationManager : CharacterManager
 		character.Despawn = true;
 		character.Workable = false;
 		character.Possessable = false;
-		if (Global.Instance.Player.possesionCandidates.Contains(character))
+
+		// unscare and immune to scare if needed
+		if (IsInstanceValid(character.ScaredBy))
 		{
-			Global.Instance.Player.possesionCandidates.Remove(character);
+			character.ScaredBy.EnemyStateMachine.ChangeState(character.ScaredBy.EnemyStateMachine.LookForTarget);
 		}
+		character.ScaredBy = null;
 		PlayableLayer playableLayer = Global.Instance.Main.PlayableLayer;
-		Vector2I ExitTile = playableLayer.TileAt(Global.Instance.Main.WorkstationManager.GetRandomExitGP());
-		character.NavigationPath = playableLayer.FindPath(character.CurrentGridPosition, ExitTile);
 
 		int EmployeeCount = GetTree().GetNodesInGroup(Global.NodeGroup.WorkingEmployee.ToString()).Count +
 		GetTree().GetNodesInGroup(Global.NodeGroup.FreeEmployee.ToString()).Count;
