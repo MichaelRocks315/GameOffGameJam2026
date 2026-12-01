@@ -4,6 +4,7 @@
 [ext_resource type="Shader" uid="uid://x7mh8kly4ea5" path="res://assets/shaders/BLURRY.gdshader" id="1_jbgdu"]
 [ext_resource type="Script" uid="uid://crkm2jl2nprj5" path="res://ui/pause_menu/Unpause.cs" id="1_mnjdh"]
 [ext_resource type="PackedScene" uid="uid://bbkrwnnqetgjb" path="res://ui/pause_menu/volume_slider.tscn" id="4_c3jo5"]
+[ext_resource type="Texture2D" uid="uid://doa7yjrhyvxhb" path="res://resources/scaring.tres" id="5_c3jo5"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_le02u"]
 shader = ExtResource("1_jbgdu")
@@ -183,12 +184,35 @@ layout_mode = 2
 text = "Fryvat produces Fries"
 horizontal_alignment = 1
 
+[node name="Label6" type="Label" parent="Tips/VBoxContainer" unique_id=377696235]
+layout_mode = 2
+text = "Sink cleans Dishes"
+horizontal_alignment = 1
+
+[node name="Label7" type="Label" parent="Tips/VBoxContainer" unique_id=2020043244]
+layout_mode = 2
+text = "Plates serve customers"
+horizontal_alignment = 1
+
+[node name="Label8" type="Label" parent="Tips/VBoxContainer" unique_id=1435502952]
+layout_mode = 2
+text = "Broom cleans Trash"
+horizontal_alignment = 1
+
 [node name="Label4" type="Label" parent="Tips/VBoxContainer" unique_id=769473054]
 layout_mode = 2
-text = "Possess Employees to fight angry customers"
+text = "Possess Employees to fight angry Goblins"
 horizontal_alignment = 1
 
 [node name="Label5" type="Label" parent="Tips/VBoxContainer" unique_id=1656838543]
 layout_mode = 2
 text = "Green HUD items are capped!"
 horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1014457988]
+layout_mode = 0
+offset_left = 1091.0
+offset_top = 548.0
+offset_right = 1106.0
+offset_bottom = 566.0
+texture = ExtResource("5_c3jo5")

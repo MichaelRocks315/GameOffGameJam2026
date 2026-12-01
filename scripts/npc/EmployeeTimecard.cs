@@ -30,6 +30,12 @@ public partial class EmployeeTimecard : HBoxContainer
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+		if (!GodotObject.IsInstanceValid(EmployeeTimer))
+			return;
+
+		if (EmployeeTimer.IsQueuedForDeletion())
+			return;
+
 		TimerLabel.Text = "Off in " + ((int)EmployeeTimer.TimeLeft).ToString();
 	}
 

@@ -13,6 +13,8 @@ public partial class PopupText : Node
 //then when you want the effect to happen do:
 //PopupText.DisplayPopup(Text, PopupTextOrigin.GlobalPosition, IsCritical)
 
+private int PopupCount = 0;
+
 public void DisplayPopup(String Text, Vector2 Position, bool IsCritical = false)
 	{
 		Label Popup = new Label();
@@ -21,6 +23,9 @@ public void DisplayPopup(String Text, Vector2 Position, bool IsCritical = false)
 		Popup.Text = Text.ToString();
 		Popup.ZIndex = 5;
 		Popup.Theme = GD.Load<Theme>("res://themes/GameOff.tres");
+		Popup.Position = Position + new Vector2(0, -(PopupCount * 24));
+
+		PopupCount++;
 
 		LabelSettings Settings = new LabelSettings();
 
@@ -67,11 +72,15 @@ public void DisplayPopup(String Text, Vector2 Position, bool IsCritical = false)
 			"scale",
 			Vector2.Zero,
 			0.25
-		).SetEase(Tween.EaseType.In).SetDelay(0.5);
+		).SetEase(Tween.EaseType.In).SetDelay(2.5);
 
 		// Remove label after animation
-		tween.TweenCallback(Callable.From(Popup.QueueFree))
-			.SetDelay(0.75);
+		tween.TweenCallback(Callable.From(() =>
+		{
+			Popup.QueueFree();
+			PopupCount--;
+		})).SetDelay(3);
+
 
 	}
 

@@ -103,8 +103,6 @@ public partial class CustomerManager : CharacterManager
 		WorkstationManager workstationManager = Global.Instance.Main.WorkstationManager;
 		int ScaredCount = 0;
 
-		GetNode<PopupText>("/root/PopupText").DisplayPopup("Slow Service", Global.Instance.Player.GetNode<Node2D>("%PopupTextOrigin").GlobalPosition, false);
-
 		//1 in every 3 customers should leave a review
 		if (GD.RandRange(1, 3) != 1)
 		{
@@ -119,13 +117,13 @@ public partial class CustomerManager : CharacterManager
 		//this is a jank solution to know if the timer ranout for this customer
 		if (character.Happiness < 3)
 		{
-			GetNode<PopupText>("/root/PopupText").DisplayPopup("Slow Service", Global.Instance.Player.GetNode<Node2D>("%PopupTextOrigin").GlobalPosition, false);
+			GetNode<PopupText>("/root/PopupText").DisplayPopup("Slow Service", Global.Instance.Player.GetNode<Node2D>("%PopupTextOrigin").GlobalPosition, true);
 		}
 
 		if (workstationManager.Trash > 2)
 		{
 			character.Happiness--;
-			GetNode<PopupText>("/root/PopupText").DisplayPopup("Lots of Trash", Global.Instance.Player.GetNode<Node2D>("%PopupTextOrigin").GlobalPosition, false);
+			GetNode<PopupText>("/root/PopupText").DisplayPopup("Lots of Trash", Global.Instance.Player.GetNode<Node2D>("%PopupTextOrigin").GlobalPosition, true);
 		}
 
 		if (character.Scared)
@@ -144,7 +142,7 @@ public partial class CustomerManager : CharacterManager
 		if (ScaredCount > 3)
 		{
 			character.Happiness--;
-			GetNode<PopupText>("/root/PopupText").DisplayPopup("Scared Customers", Global.Instance.Player.GetNode<Node2D>("%PopupTextOrigin").GlobalPosition, false);
+			GetNode<PopupText>("/root/PopupText").DisplayPopup("Scared Customers", Global.Instance.Player.GetNode<Node2D>("%PopupTextOrigin").GlobalPosition, true);
 		}
 
 		if (character.Happiness < 2)

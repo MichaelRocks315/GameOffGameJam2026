@@ -23,13 +23,17 @@ public partial class Score : HSlider
 	{
 		if (nodeName == "Likes")
 		{
+			Global.Instance.Main.WorkstationManager.Likes = (int)value;
 			UserInterface.Instance.Hud.Likes = ((int)value);
 		}
 		if (nodeName == "Dislikes")
 		{
+			Global.Instance.Main.WorkstationManager.Dislikes = (int)value;
 			UserInterface.Instance.Hud.Dislikes = ((int)value);
+
 		}
 		UserInterface.Instance.Hud.updateHUDHealth();
+		Global.Instance.Main.WorkstationManager.WinLoseCondition();
 
 	}
 }

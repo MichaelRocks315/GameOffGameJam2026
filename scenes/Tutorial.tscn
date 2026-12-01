@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://b0w5sfnp7nudo" path="res://resources/potato.tres" id="8_f11s7"]
 [ext_resource type="Texture2D" uid="uid://dsly0bm3dfma2" path="res://resources/plate.tres" id="9_wl8cv"]
 [ext_resource type="Texture2D" uid="uid://cr04fakdih5o" path="res://assets/sprites/Icons.png" id="10_npjuv"]
-[ext_resource type="Texture2D" uid="uid://b88qylqxpm8am" path="res://assets/sprites/Kobold.png" id="11_v5f6i"]
+[ext_resource type="Texture2D" uid="uid://cyvkejjpcbnfi" path="res://assets/sprites/kobold.png" id="11_v5f6i"]
 [ext_resource type="PackedScene" uid="uid://c1eq762vkxtoo" path="res://ui/user_interface/health_bar.tscn" id="12_jw24r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_feaue"]

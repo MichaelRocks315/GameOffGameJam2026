@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dwpwfcxvw8nl1" path="res://ui/main_menu/ExitButton.cs" id="1_uhj5c"]
 [ext_resource type="Texture2D" uid="uid://cmyeyhtufs22a" path="res://assets/sprites/TYitle_screen.png" id="2_tf5ef"]
 [ext_resource type="Script" uid="uid://dismoyry8j64s" path="res://ui/main_menu/TutorialButton.cs" id="3_tf5ef"]
+[ext_resource type="Texture2D" uid="uid://b8n4nrfnbjmua" path="res://bagel_box/BagelBox.png" id="6_joh67"]
 
 [node name="MainMenu" type="Control" unique_id=152384580]
 layout_mode = 3
@@ -75,3 +76,12 @@ layout_mode = 2
 text = "Exit
 "
 script = ExtResource("1_uhj5c")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1407039967]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 540.0
+offset_right = 145.0
+offset_bottom = 668.0
+scale = Vector2(0.74696636, 0.74696636)
+texture = ExtResource("6_joh67")

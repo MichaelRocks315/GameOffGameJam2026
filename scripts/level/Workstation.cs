@@ -158,7 +158,7 @@ public partial class Workstation : StaticBody2D
 				Fire.Emitting = false;
 				break;
 			case Type.FoodPrep:
-				WorkValue = 25.00f;
+				WorkValue = 32.00f;
 				JobIcon = GD.Load<AtlasTexture>("res://resources/knife.tres");
 				WorkDoneProgressBar.MaxValue = WorkValue;
 				IdleProgressBar.Visible = false;
@@ -211,7 +211,7 @@ public partial class Workstation : StaticBody2D
 
 		if (needsDishes && Dishes <= 0)
 		{
-			GD.Print("No Dishes");
+			//GD.Print("No Dishes");
 
 			return;
 		}
@@ -224,7 +224,7 @@ public partial class Workstation : StaticBody2D
 		}
 		if (WorkstationType == Type.Fries && StationManager.Fries == StationManager.MaxFries)
 		{
-			GD.Print("Maximum Fries");
+			//GD.Print("Maximum Fries");
 			return;
 		}
 
@@ -237,7 +237,7 @@ public partial class Workstation : StaticBody2D
 		}
 		if (WorkstationType == Type.Burger && StationManager.Burgers == StationManager.MaxBurgers)
 		{
-			GD.Print("Maximum Burgers");
+			//GD.Print("Maximum Burgers");
 			return;
 		}
 		
@@ -253,6 +253,12 @@ public partial class Workstation : StaticBody2D
 			ResourceVisual.Hide();
 			return;
 		}
+
+		// if (WorkstationType == Type.FoodPrep && Potatoes == Global.Instance.Main.WorkstationManager.MaxPotatoes)
+		// {
+
+		// 	return;
+		// }
 
 		if (worked)
 		{

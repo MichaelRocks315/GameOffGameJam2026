@@ -31,7 +31,9 @@ public partial class WorkstationManager : CharacterManager
 	public int MaxOrders { get; set; } = 16;
 	public int Orders { get; set; } = 0;
 	public int Potatoes { get; set; } = 0;
+	public int MaxPotatoes { get; set; } = 0;
 	public int Beef { get; set; } = 0;
+	public int MaxBeef { get; set; } = 0;
 	public int Trash { get; set; } = 0;
 
 
