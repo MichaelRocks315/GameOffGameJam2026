@@ -1,6 +1,6 @@
+using System;
 using game.ui.user_interface;
 using Godot;
-using System;
 
 public partial class EmployeeTimecard : HBoxContainer
 {
@@ -41,6 +41,7 @@ public partial class EmployeeTimecard : HBoxContainer
 
 	public void ClockOut()
 	{
+		if (IsQueuedForDeletion()) return;
 		if (UserInterface.Instance.Hud.GetNode<Control>("%EmployeeShifts").GetChildCount() <= 1)
 		{
 			UserInterface.Instance.Hud.GetNode<Control>("%PanelContainer").Hide();

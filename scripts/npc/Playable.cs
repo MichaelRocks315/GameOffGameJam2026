@@ -76,7 +76,7 @@ public partial class Playable : CharacterBody2D
 	public OrderType orderType { get; set; } = OrderType.Burger;
 	public bool Despawn { get; set; } = false;
 	public bool ReadyToDie { get; set; } = false;
-
+	public bool EndShift { get; set; } = false;
 	public int Happiness = 3;
 
 	// nodes
@@ -193,10 +193,23 @@ public partial class Playable : CharacterBody2D
 				QueueFree();
 			}
 		}
+		// serving a customer, finish and then end shift
+		if (EndShift)
+		{
+			if (!(JobStateMachine?.Current is EmployeeAI.ServeCustomer))
+			{
+				ShiftEnd();
+			}
+		}
 	}
 
 	public void ShiftEnd()
 	{
+		if (JobStateMachine?.Current is EmployeeAI.ServeCustomer)
+		{
+			EndShift = true;
+			return;
+		}
 		Timecard.ClockOut();
 		Global.Instance.Main.WorkstationManager.DespawnEmployee(this);
 	}
@@ -246,7 +259,9 @@ public partial class Playable : CharacterBody2D
 
 		string anim = state switch
 		{
-			// CustomerAI. => "",
+			CustomerAI.OrderAtStation => "sit",
+			CustomerAI.WaitForOrder => "sit",
+			CustomerAI.EatingFood => "sit",
 			// EnemyAI. => "",
 			// Job.AtTable => "idle",
 			_ => null,
