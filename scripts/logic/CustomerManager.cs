@@ -63,6 +63,12 @@ public partial class CustomerManager : CharacterManager
 		character.CharacterType = Playable.Type.Customer;
 		character.GlobalPosition = Spawns[GD.RandRange(0, Spawns.Count - 1)].GlobalPosition;
 
+		// 1 in 5 customers spawns an enemy
+		if (GD.RandRange(1, 5) == 1)
+		{
+			Global.Instance.Main.EnemyManager.SpawnEnemy();
+		}
+
 		// register
 		AddChild(character);
 		Characters.Add(character);
@@ -107,7 +113,7 @@ public partial class CustomerManager : CharacterManager
 		//order timer in CustomerAI already decrements for that factor
 
 		//this is a jank solution to know if the timer ranout for this customer
-		if(character.Happiness < 3)
+		if (character.Happiness < 3)
 		{
 			//PopupText.DisplayPopup("Slow Service", Global.Instance.Player.GetNode<Node2D>("%DamageNumbersOrigin").GlobalPosition, false);
 		}
@@ -129,7 +135,7 @@ public partial class CustomerManager : CharacterManager
 				ScaredCount++;
 			}
 		}
-		
+
 		if (ScaredCount > 3)
 		{
 			character.Happiness--;
@@ -154,7 +160,7 @@ public partial class CustomerManager : CharacterManager
 	}
 
 	public async Task ManageCustomers()
-	{	
+	{
 		int CustomerCount = GetTree().GetNodesInGroup(Global.NodeGroup.Customer.ToString()).Count;
 
 		if (CustomerCount >= MAXCUSTOMERCOUNT) { return; }

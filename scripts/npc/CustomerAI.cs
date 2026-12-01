@@ -93,6 +93,8 @@ public partial class CustomerAI : Node2D
 
 		public override void Exit()
 		{
+			// random order enum
+			Character.orderType = (Playable.OrderType)GD.RandRange(0, 2);
 			Global.Instance.Main.CustomerManager.Orders.Enqueue(Character);
 			Character.OrderServed = false;
 		}
@@ -119,7 +121,7 @@ public partial class CustomerAI : Node2D
 
 		//TODO this should be in CustomerManager instead but honest to god i have no clue how to get a reference to
 		public void WaitTooLong()
-		{	
+		{
 			//I dont love doing this here
 			//GD.Print("Waited too long");
 			character.Happiness--;
