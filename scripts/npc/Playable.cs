@@ -127,7 +127,6 @@ public partial class Playable : CharacterBody2D
 				HoursWorked.OneShot = true;
 				HoursWorked.Autostart = true;
 				AddChild(HoursWorked);
-				HoursWorked.Timeout += ShiftEnd;
 
 				Timecard = EmployeeTimecard.Instantiate<EmployeeTimecard>();
 				Timecard.Init(this);
@@ -161,7 +160,7 @@ public partial class Playable : CharacterBody2D
 		movedThisFrame = false;
 		if (CharacterType is Type.Employee or Type.Customer)
 		{
-			if (!IsPossessed)
+			if (!IsPossessed && !Despawn)
 			{
 				JobStateMachine?.Update(delta);
 				CustomerStateMachine?.Update(delta);
@@ -177,6 +176,13 @@ public partial class Playable : CharacterBody2D
 		{
 			Velocity = Velocity.MoveToward(Vector2.Zero, Acceleration * (float)delta);
 			MoveAndSlide();
+		}
+
+		// let work finish
+		if (!Despawn && CharacterType is Type.Employee &&
+			(JobStateMachine is null || (JobStateMachine.Current is EmployeeAI.GoToWorkstation && HoursWorked.IsStopped())))
+		{
+			ShiftEnd();
 		}
 
 		// visuals
@@ -216,6 +222,8 @@ public partial class Playable : CharacterBody2D
 
 	public void ShiftEnd()
 	{
+		if (Despawn) return;
+
 		if (IsInstanceValid(Timecard) && !Timecard.IsQueuedForDeletion())
 		{
 			Timecard.ClockOut();
@@ -438,10 +446,11 @@ public partial class Playable : CharacterBody2D
 		IsPossessed = true;
 		JobStateMachine?.Reset();
 
-		if (JobStateMachine?.Current is EmployeeAI.ServeCustomer)
+		if (JobStateMachine?.Current is EmployeeAI.ServeCustomer serving && IsInstanceValid(serving.context.Customer))
 		{
-			Global.Instance.Main.CustomerManager.Orders.Enqueue(((EmployeeAI.ServeCustomer)character.JobStateMachine.Current).context.Customer);
+			Global.Instance.Main.CustomerManager.Orders.Enqueue(serving.context.Customer);
 		}
+		JobStateMachine?.Reset();
 
 		NavigationPath.Clear();
 

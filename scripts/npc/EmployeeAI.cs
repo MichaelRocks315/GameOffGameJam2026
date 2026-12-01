@@ -47,7 +47,7 @@ public partial class EmployeeAI : Node2D
 
 		var goToWorkstation = new GoToWorkstation(character);
 		var workAtStation = new WorkAtStation(character, ServerWorkAtStationDuration);
-		var serveCustomer = new ServeCustomer(character, context);
+		var serveCustomer = new ServeCustomer(character, context, goToWorkstation);
 		var atTable = new AtTable(character, context, ServerAtTableDuration);
 
 		goToWorkstation.Next = workAtStation;
@@ -165,18 +165,23 @@ public partial class EmployeeAI : Node2D
 	}
 
 
-	public class ServeCustomer(Playable character, ServerContext context) : EmployeeState(character)
+	public class ServeCustomer(Playable character, ServerContext context, EmployeeState goToWorkStation) : EmployeeState(character)
 	{
+		private EmployeeState gtw = goToWorkStation;
+		private double timer;
 		public ServerContext context = context;
 		private bool customerFound;
 		public override void Enter()
 		{
+			timer = 0;
 			customerFound = false;
 			Character.NavigationPath.Clear();
 		}
 
 		public override void Update(double delta)
 		{
+			timer += delta;
+
 			if (!customerFound && Global.Instance.Main.CustomerManager.Orders.Count > 0)
 			{
 				WorkstationManager workstationManager = Global.Instance.Main.WorkstationManager;
@@ -228,6 +233,11 @@ public partial class EmployeeAI : Node2D
 				customerFound = true;
 			}
 			Character.FollowPath(delta);
+
+			if (!customerFound && timer >= 5)
+			{
+				Character.JobStateMachine.ChangeState(gtw);
+			}
 		}
 
 		public override void Exit()
@@ -269,6 +279,7 @@ public partial class EmployeeAI : Node2D
 		private int count;
 		public override void Enter()
 		{
+			Character.Possessable = false;
 			trash = null;
 			count = 0;
 			Character.NavigationPath.Clear();
@@ -302,6 +313,7 @@ public partial class EmployeeAI : Node2D
 
 		public override void Exit()
 		{
+			Character.Possessable = true;
 			// if player possesses during pickup
 			if (trash is not null && !trash.IsQueuedForDeletion())
 			{
