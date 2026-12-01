@@ -210,7 +210,11 @@ public partial class Playable : CharacterBody2D
 			EndShift = true;
 			return;
 		}
-		Timecard.ClockOut();
+		if (IsInstanceValid(Timecard) && !Timecard.IsQueuedForDeletion())
+		{
+			Timecard.ClockOut();
+
+		}
 		Global.Instance.Main.WorkstationManager.DespawnEmployee(this);
 	}
 
