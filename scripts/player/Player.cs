@@ -295,7 +295,7 @@ public partial class Player : CharacterBody2D
 	public void UnPossess()
 	{
 		Possessed.UnPossessMe();
-
+		
 		// logic
 		Possessed = null;
 		// turn off collision

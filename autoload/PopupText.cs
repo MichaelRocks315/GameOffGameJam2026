@@ -11,15 +11,16 @@ public partial class PopupText : Node
 //how to use:
 //assign a DamageNumbersOrigin node2d to your player
 //then when you want the effect to happen do:
-//DamageNumbers.DisplayPopup(Text, DamageNumbersOrigin.GlobalPosition, IsCritical)
+//PopupText.DisplayPopup(Text, PopupTextOrigin.GlobalPosition, IsCritical)
 
-public async Task DisplayPopup(String Text, Vector2 Position, bool IsCritical = false)
+public void DisplayPopup(String Text, Vector2 Position, bool IsCritical = false)
 	{
 		Label Popup = new Label();
 
 		Popup.GlobalPosition = Position;
 		Popup.Text = Text.ToString();
 		Popup.ZIndex = 5;
+		Popup.Theme = GD.Load<Theme>("res://themes/GameOff.tres");
 
 		LabelSettings Settings = new LabelSettings();
 
@@ -37,7 +38,7 @@ public async Task DisplayPopup(String Text, Vector2 Position, bool IsCritical = 
 
 		AddChild(Popup);
 
-		await ToSignal(Popup, Control.SignalName.Resized);
+		ToSignal(Popup, Control.SignalName.Resized);
 
 		Popup.PivotOffset = Popup.Size/2;
 
@@ -71,6 +72,7 @@ public async Task DisplayPopup(String Text, Vector2 Position, bool IsCritical = 
 		// Remove label after animation
 		tween.TweenCallback(Callable.From(Popup.QueueFree))
 			.SetDelay(0.75);
+
 	}
 
 }

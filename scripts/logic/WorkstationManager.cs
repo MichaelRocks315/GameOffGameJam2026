@@ -13,9 +13,9 @@ public partial class WorkstationManager : CharacterManager
 	private PackedScene playableScene = GD.Load<PackedScene>("res://scripts/npc/playable.tscn");
 
 
-	private const int STARTINGEMPLOYEECOUNT = 2;
+	private const int STARTINGEMPLOYEECOUNT = 3;
 	private const int MAXEMPLOYEECOUNT = 7;
-	private const int MINEMPLOYEECOUNT = 2;
+	private const int MINEMPLOYEECOUNT = 3;
 	private Timer ShiftTimer;
 
 	public int Likes { get; set; } = 0;
